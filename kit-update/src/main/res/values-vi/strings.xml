@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">Cập nhật mới</string>
+    <string name="pandakit_update_badge_force">Cập nhật bắt buộc</string>
+    <string name="pandakit_update_default_title_flexible">Đã có phiên bản mới của %1$s</string>
+    <string name="pandakit_update_default_title_flexible_generic">Đã có bản cập nhật mới</string>
+    <string name="pandakit_update_default_title_force">Cập nhật %1$s để tiếp tục</string>
+    <string name="pandakit_update_default_title_force_generic">Yêu cầu cập nhật ứng dụng</string>
+    <string name="pandakit_update_default_description_flexible">Phiên bản mới giúp tăng hiệu năng, độ ổn định và trải nghiệm mượt mà hơn.</string>
+    <string name="pandakit_update_default_description_force">Phiên bản hiện tại đã ngừng hỗ trợ. Vui lòng cập nhật lên phiên bản mới nhất để tiếp tục sử dụng ứng dụng.</string>
+    <string name="pandakit_update_default_submit">Cập nhật ngay</string>
+    <string name="pandakit_update_default_cancel">Để sau</string>
+    <string name="pandakit_update_whats_new_header">Có gì mới</string>
+    <string name="pandakit_update_version_prefix">Phiên bản %1$s</string>
+    <string name="pandakit_update_logo_cd">Biểu tượng ứng dụng</string>
+</resources>

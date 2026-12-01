@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/pandakit_rate_ripple_primary">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:centerColor="@color/pandakit_rate_primary_cta_mid_bg"
+                android:endColor="@color/pandakit_rate_primary_cta_end_bg"
+                android:startColor="@color/pandakit_rate_primary_cta_bg"
+                android:type="linear" />
+            <corners android:radius="@dimen/pandakit_rate_button_corner_radius" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Bagaimana penilaian Anda untuk %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">Bagaimana penilaian Anda untuk aplikasi kami?</string>
+    <string name="pandakit_rate_title_star_1">Kami menghargai masukan Anda.</string>
+    <string name="pandakit_rate_title_star_2">Kami akan meningkatkan pengalaman Anda</string>
+    <string name="pandakit_rate_title_star_3">Kami berkomitmen membuatnya lebih baik lagi.</string>
+    <string name="pandakit_rate_title_star_4">Kami senang Anda menikmati aplikasi kami</string>
+    <string name="pandakit_rate_title_star_5">Kami sangat senang mendengar Anda menyukai aplikasi kami.</string>
+
+    <string name="pandakit_rate_best_hint">Nilai terbaik untuk kami :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Beri nilai</string>
+    <string name="pandakit_rate_cta_play_store">Beri nilai di Google Play</string>
+    <string name="pandakit_rate_default_cancel">Nanti</string>
+    <string name="pandakit_rate_close_cd">Tutup dialog penilaian</string>
+
+    <string name="pandakit_rate_default_title">Bagaimana penilaian Anda untuk %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">Bagaimana penilaian Anda untuk aplikasi kami?</string>
+    <string name="pandakit_rate_default_description">Nilai terbaik untuk kami :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Beri nilai di Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Ketuk bintang untuk memilih</string>
+    <string name="pandakit_rate_star_hint_1">Perlu ditingkatkan (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Cukup (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Bagus (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Mantap! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Suka banget! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d dari 5 bintang</string>
+    <string name="pandakit_rate_logo_cd">Ikon aplikasi</string>
+</resources>

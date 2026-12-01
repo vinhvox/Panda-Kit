@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">Góp ý</string>
+    <string name="pandakit_feedback_title">Giúp chúng tôi cải thiện</string>
+    <string name="pandakit_feedback_description">Hãy cho chúng tôi biết điều gì chưa ổn hoặc cần cải thiện.</string>
+    <string name="pandakit_feedback_reason_section_label">Chúng tôi có thể cải thiện điều gì?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">Chậm hoặc giật lag</string>
+    <string name="pandakit_feedback_reason_too_many_ads">Quá nhiều quảng cáo</string>
+    <string name="pandakit_feedback_reason_missing_feature">Thiếu tính năng</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">Lỗi hoặc thoát app</string>
+    <string name="pandakit_feedback_reason_hard_to_use">Khó sử dụng</string>
+    <string name="pandakit_feedback_message_hint">Chia sẻ thêm chi tiết (không bắt buộc)…</string>
+    <string name="pandakit_feedback_device_info_label">Gửi kèm thông tin thiết bị</string>
+    <string name="pandakit_feedback_submit_btn">Gửi góp ý</string>
+    <string name="pandakit_feedback_cancel_btn">Hủy</string>
+    <string name="pandakit_feedback_icon_cd">Góp ý</string>
+</resources>

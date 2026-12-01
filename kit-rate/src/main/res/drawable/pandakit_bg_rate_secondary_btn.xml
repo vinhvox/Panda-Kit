@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/pandakit_rate_ripple_secondary">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/pandakit_rate_secondary_btn_bg" />
+            <corners android:radius="@dimen/pandakit_rate_button_corner_radius" />
+            <stroke
+                android:width="@dimen/pandakit_rate_dialog_border_width"
+                android:color="@color/pandakit_rate_border" />
+        </shape>
+    </item>
+</ripple>

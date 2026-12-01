@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">有可用更新</string>
+    <string name="pandakit_update_badge_force">必要更新</string>
+    <string name="pandakit_update_default_title_flexible">%1$s 推出新版本</string>
+    <string name="pandakit_update_default_title_flexible_generic">有新版本可供更新</string>
+    <string name="pandakit_update_default_title_force">請更新 %1$s 以繼續使用</string>
+    <string name="pandakit_update_default_title_force_generic">需要更新應用程式</string>
+    <string name="pandakit_update_default_description_flexible">最新版本已準備就緒，提供效能提升與穩定性修正。</string>
+    <string name="pandakit_update_default_description_force">目前版本已不再支援，請更新至最新版本以繼續使用。</string>
+    <string name="pandakit_update_default_submit">立即更新</string>
+    <string name="pandakit_update_default_cancel">稍後再說</string>
+    <string name="pandakit_update_whats_new_header">最新功能</string>
+    <string name="pandakit_update_version_prefix">版本 %1$s</string>
+    <string name="pandakit_update_logo_cd">應用程式圖示</string>
+</resources>

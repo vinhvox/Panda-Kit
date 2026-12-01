@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">フィードバック</string>
+    <string name="pandakit_feedback_title">改善にご協力ください</string>
+    <string name="pandakit_feedback_description">お気づきの点や改善してほしい点をお知らせください。</string>
+    <string name="pandakit_feedback_reason_section_label">改善できる点はどれですか？</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">動作が重い・遅い</string>
+    <string name="pandakit_feedback_reason_too_many_ads">広告が多すぎる</string>
+    <string name="pandakit_feedback_reason_missing_feature">必要な機能がない</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">バグ・強制終了</string>
+    <string name="pandakit_feedback_reason_hard_to_use">使いにくい</string>
+    <string name="pandakit_feedback_message_hint">詳細を入力してください（任意）…</string>
+    <string name="pandakit_feedback_device_info_label">端末の診断情報を含める</string>
+    <string name="pandakit_feedback_submit_btn">送信する</string>
+    <string name="pandakit_feedback_cancel_btn">キャンセル</string>
+    <string name="pandakit_feedback_icon_cd">フィードバック</string>
+</resources>

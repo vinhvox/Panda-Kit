@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">Berechtigung erforderlich</string>
+    <string name="pandakit_perm_badge_settings">Einstellungen erforderlich</string>
+    <string name="pandakit_perm_steps_header">So aktivieren Sie sie:</string>
+    <string name="pandakit_perm_btn_continue">Weiter</string>
+    <string name="pandakit_perm_btn_open_settings">Einstellungen öffnen</string>
+    <string name="pandakit_perm_btn_cancel">Nicht jetzt</string>
+    <string name="pandakit_perm_icon_cd">Berechtigungssymbol</string>
+
+    <string name="pandakit_perm_title_notifications">Benachrichtigungen erlauben</string>
+    <string name="pandakit_perm_desc_notifications">%1$s benötigt die Benachrichtigungsberechtigung für wichtige Hinweise.</string>
+
+    <string name="pandakit_perm_title_camera">Kamerazugriff erlauben</string>
+    <string name="pandakit_perm_desc_camera">%1$s benötigt Kamerazugriff zum Aufnehmen von Fotos oder Scannen.</string>
+
+    <string name="pandakit_perm_title_record_audio">Mikrofonzugriff erlauben</string>
+    <string name="pandakit_perm_desc_record_audio">%1$s benötigt Mikrofonzugriff für Audioaufnahmen.</string>
+
+    <string name="pandakit_perm_title_read_contacts">Kontakte erlauben</string>
+    <string name="pandakit_perm_desc_read_contacts">%1$s benötigt Zugriff auf Ihre Kontakte, um Sie zu verbinden.</string>
+
+    <string name="pandakit_perm_title_fine_location">Genauen Standort erlauben</string>
+    <string name="pandakit_perm_desc_fine_location">%1$s benötigt Ihren genauen Standort für standortbezogene Funktionen.</string>
+
+    <string name="pandakit_perm_title_coarse_location">Ungefähren Standort erlauben</string>
+    <string name="pandakit_perm_desc_coarse_location">%1$s benötigt Ihren ungefähren Standort für lokale Ergebnisse.</string>
+
+    <string name="pandakit_perm_title_media_images">Fotozugriff erlauben</string>
+    <string name="pandakit_perm_desc_media_images">%1$s benötigt Zugriff auf Ihre Fotos zum Auswählen und Teilen.</string>
+
+    <string name="pandakit_perm_title_media_video">Videozugriff erlauben</string>
+    <string name="pandakit_perm_desc_media_video">%1$s benötigt Zugriff auf Ihre Videos zum Ansehen und Bearbeiten.</string>
+
+    <string name="pandakit_perm_title_media_visual">Fotos &amp; Videos erlauben</string>
+    <string name="pandakit_perm_desc_media_visual">%1$s benötigt Zugriff auf Ihre Fotos und Videos, um fortzufahren.</string>
+
+    <string name="pandakit_perm_title_media_audio">Audiozugriff erlauben</string>
+    <string name="pandakit_perm_desc_media_audio">%1$s benötigt Zugriff auf Ihre Audiodateien.</string>
+
+    <string name="pandakit_perm_title_custom">Berechtigung erforderlich</string>
+    <string name="pandakit_perm_desc_custom">%1$s benötigt diese Berechtigung, um fortzufahren.</string>
+
+    <string name="pandakit_perm_title_all_files">Zugriff auf alle Dateien</string>
+    <string name="pandakit_perm_desc_all_files">%1$s benötigt vollen Dateizugriff zur Verwaltung von Dokumenten.</string>
+    <string name="pandakit_perm_step_all_files_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_all_files_2">Aktivieren Sie Zugriff zum Verwalten aller Dateien für %1$s.</string>
+
+    <string name="pandakit_perm_title_usage_stats">Nutzungszugriff erlauben</string>
+    <string name="pandakit_perm_desc_usage_stats">%1$s benötigt Nutzungszugriff zur Auswertung der App-Aktivität.</string>
+    <string name="pandakit_perm_step_usage_stats_1">Tippen Sie auf Einstellungen öffnen und wählen Sie %1$s.</string>
+    <string name="pandakit_perm_step_usage_stats_2">Aktivieren Sie Nutzungszugriff erlauben.</string>
+
+    <string name="pandakit_perm_title_system_overlay">Über anderen Apps einblenden</string>
+    <string name="pandakit_perm_desc_system_overlay">%1$s benötigt die Berechtigung zur Anzeige über anderen Apps.</string>
+    <string name="pandakit_perm_step_system_overlay_1">Tippen Sie auf Einstellungen öffnen und suchen Sie %1$s.</string>
+    <string name="pandakit_perm_step_system_overlay_2">Aktivieren Sie Einblenden über anderen Apps.</string>
+
+    <string name="pandakit_perm_title_write_settings">Systemeinstellungen ändern</string>
+    <string name="pandakit_perm_desc_write_settings">%1$s benötigt die Berechtigung zum Ändern von Systemeinstellungen.</string>
+    <string name="pandakit_perm_step_write_settings_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_write_settings_2">Aktivieren Sie Systemeinstellungen ändern für %1$s.</string>
+
+    <string name="pandakit_perm_title_install_apps">Unbekannte Apps installieren</string>
+    <string name="pandakit_perm_desc_install_apps">%1$s benötigt die Berechtigung zur Installation von App-Paketen.</string>
+    <string name="pandakit_perm_step_install_apps_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_install_apps_2">Aktivieren Sie Aus dieser Quelle zulassen für %1$s.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">Wecker &amp; Erinnerungen</string>
+    <string name="pandakit_perm_desc_exact_alarm">%1$s benötigt die Berechtigung für genaue Wecker und Erinnerungen.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">Aktivieren Sie Wecker und Erinnerungen zulassen für %1$s.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">Vollbild-Benachrichtigungen</string>
+    <string name="pandakit_perm_desc_full_screen_intent">%1$s benötigt die Berechtigung für dringende Vollbildhinweise.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">Aktivieren Sie Vollbild-Benachrichtigungen für %1$s.</string>
+
+    <string name="pandakit_perm_title_notification_listener">Benachrichtigungszugriff</string>
+    <string name="pandakit_perm_desc_notification_listener">%1$s benötigt Zugriff zum Lesen eingehender Benachrichtigungen.</string>
+    <string name="pandakit_perm_step_notification_listener_1">Tippen Sie auf Einstellungen öffnen und wählen Sie %1$s.</string>
+    <string name="pandakit_perm_step_notification_listener_2">Aktivieren Sie Benachrichtigungszugriff erlauben.</string>
+
+    <string name="pandakit_perm_title_battery_opt">Uneingeschränkte Akkunutzung</string>
+    <string name="pandakit_perm_desc_battery_opt">%1$s arbeitet zuverlässiger ohne Akku-Einschränkungen.</string>
+    <string name="pandakit_perm_step_battery_opt_1">Tippen Sie unten auf Einstellungen öffnen.</string>
+    <string name="pandakit_perm_step_battery_opt_2">Erlauben Sie %1$s den Betrieb ohne Akku-Optimierung.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">Tippen Sie auf Einstellungen öffnen und wählen Sie Berechtigungen.</string>
+    <string name="pandakit_perm_step_settings_rationale_2">Aktivieren Sie die angeforderte Berechtigung für %1$s.</string>
+</resources>

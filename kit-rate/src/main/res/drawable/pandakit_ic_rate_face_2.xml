@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="132dp"
+    android:height="116dp"
+    android:viewportWidth="132"
+    android:viewportHeight="116">
+
+    <!-- Ground shadow -->
+    <path android:pathData="M36,104.5a30,4.5 0,1 0,60 0a30,4.5 0,1 0,-60 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="66"
+                android:centerY="104.5"
+                android:gradientRadius="30"
+                android:type="radial">
+                <item android:color="#52000000" android:offset="0.0" />
+                <item android:color="#24000000" android:offset="0.62" />
+                <item android:color="#00000000" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Outer golden rim -->
+    <path android:pathData="M66,10A45.5,45.5 0,1 1,66 101A45.5,45.5 0,1 1,66 10Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="66"
+                android:endY="101"
+                android:startX="66"
+                android:startY="10"
+                android:type="linear">
+                <item android:color="#FFFFE44D" android:offset="0.0" />
+                <item android:color="#FFE89800" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3D Golden Sphere -->
+    <path android:pathData="M66,11.3A44.2,44.2 0,1 1,66 99.7A44.2,44.2 0,1 1,66 11.3Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="62"
+                android:centerY="33"
+                android:gradientRadius="68"
+                android:type="radial">
+                <item android:color="#FFFFF6A8" android:offset="0.0" />
+                <item android:color="#FFFFE12B" android:offset="0.52" />
+                <item android:color="#FFF7B400" android:offset="0.86" />
+                <item android:color="#FFEA9A00" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top crescent inner-rim bevel highlight -->
+    <path android:pathData="M26,38 A42,40 0,0 1,106 38 A44,34 0,0 0,26 38 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="66"
+                android:endY="38"
+                android:startX="66"
+                android:startY="11.5"
+                android:type="linear">
+                <item android:color="#99FFFDE0" android:offset="0.0" />
+                <item android:color="#00FFFDE0" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Left & Right vertical oval dark eyes with warm inner depth -->
+    <path
+        android:fillColor="#FF331607"
+        android:pathData="M45.2,45.5a5.8,8.8 0,1 0,11.6 0a5.8,8.8 0,1 0,-11.6 0z" />
+    <path
+        android:fillColor="#FF542811"
+        android:pathData="M47.6,45.0a3.4,5.8 0,1 0,6.8 0a3.4,5.8 0,1 0,-6.8 0z" />
+
+    <path
+        android:fillColor="#FF331607"
+        android:pathData="M75.2,45.5a5.8,8.8 0,1 0,11.6 0a5.8,8.8 0,1 0,-11.6 0z" />
+    <path
+        android:fillColor="#FF542811"
+        android:pathData="M77.6,45.0a3.4,5.8 0,1 0,6.8 0a3.4,5.8 0,1 0,-6.8 0z" />
+
+    <!-- Sad downturned frown arch mouth -->
+    <path
+        android:fillColor="#FF331607"
+        android:pathData="M45.5,75.5 C47.5,57.5 84.5,57.5 86.5,75.5 C76.5,70.5 55.5,70.5 45.5,75.5 Z" />
+</vector>

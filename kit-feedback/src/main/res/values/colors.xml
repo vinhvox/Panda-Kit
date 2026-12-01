@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive semantic tokens (Light default; overridden in values-night) -->
+    <color name="pandakit_feedback_surface">#FFFFFFFF</color>
+    <color name="pandakit_feedback_border">#1A0F172A</color>
+    <color name="pandakit_feedback_icon_frame">#140EA5E9</color>
+    <color name="pandakit_feedback_badge_bg">#1F0EA5E9</color>
+    <color name="pandakit_feedback_badge_text">#FF0284C7</color>
+    <color name="pandakit_feedback_text_primary">#FF0F172A</color>
+    <color name="pandakit_feedback_text_secondary">#FF475569</color>
+    <color name="pandakit_feedback_chip_unselected_bg">#FFF8FAFC</color>
+    <color name="pandakit_feedback_chip_unselected_border">#FFE2E8F0</color>
+    <color name="pandakit_feedback_chip_unselected_text">#FF334155</color>
+    <color name="pandakit_feedback_chip_selected_bg">#1F0EA5E9</color>
+    <color name="pandakit_feedback_chip_selected_border">#FF0284C7</color>
+    <color name="pandakit_feedback_chip_selected_text">#FF0284C7</color>
+    <color name="pandakit_feedback_input_bg">#FFF8FAFC</color>
+    <color name="pandakit_feedback_input_border">#FFCBD5E1</color>
+    <color name="pandakit_feedback_input_text">#FF0F172A</color>
+    <color name="pandakit_feedback_input_hint">#FF94A3B8</color>
+    <color name="pandakit_feedback_primary_btn_bg">#FF0284C7</color>
+    <color name="pandakit_feedback_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_feedback_primary_btn_disabled_bg">#FF94A3B8</color>
+    <color name="pandakit_feedback_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_feedback_secondary_btn_text">#FF334155</color>
+    <color name="pandakit_feedback_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_feedback_ripple_secondary">#1F0F172A</color>
+
+    <!-- Explicit Light palette tokens for FeedbackThemeMode.LIGHT / SYSTEM -->
+    <color name="pandakit_feedback_light_surface">#FFFFFFFF</color>
+    <color name="pandakit_feedback_light_border">#1A0F172A</color>
+    <color name="pandakit_feedback_light_icon_frame">#140EA5E9</color>
+    <color name="pandakit_feedback_light_badge_bg">#1F0EA5E9</color>
+    <color name="pandakit_feedback_light_badge_text">#FF0284C7</color>
+    <color name="pandakit_feedback_light_text_primary">#FF0F172A</color>
+    <color name="pandakit_feedback_light_text_secondary">#FF475569</color>
+    <color name="pandakit_feedback_light_chip_unselected_bg">#FFF8FAFC</color>
+    <color name="pandakit_feedback_light_chip_unselected_border">#FFE2E8F0</color>
+    <color name="pandakit_feedback_light_chip_unselected_text">#FF334155</color>
+    <color name="pandakit_feedback_light_chip_selected_bg">#1F0EA5E9</color>
+    <color name="pandakit_feedback_light_chip_selected_border">#FF0284C7</color>
+    <color name="pandakit_feedback_light_chip_selected_text">#FF0284C7</color>
+    <color name="pandakit_feedback_light_input_bg">#FFF8FAFC</color>
+    <color name="pandakit_feedback_light_input_border">#FFCBD5E1</color>
+    <color name="pandakit_feedback_light_input_text">#FF0F172A</color>
+    <color name="pandakit_feedback_light_input_hint">#FF94A3B8</color>
+    <color name="pandakit_feedback_light_primary_btn_bg">#FF0284C7</color>
+    <color name="pandakit_feedback_light_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_feedback_light_primary_btn_disabled_bg">#FF94A3B8</color>
+    <color name="pandakit_feedback_light_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_feedback_light_secondary_btn_text">#FF334155</color>
+    <color name="pandakit_feedback_light_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_feedback_light_ripple_secondary">#1F0F172A</color>
+
+    <!-- Explicit Dark palette tokens for FeedbackThemeMode.DARK / SYSTEM -->
+    <color name="pandakit_feedback_dark_surface">#FF0F172A</color>
+    <color name="pandakit_feedback_dark_border">#26FFFFFF</color>
+    <color name="pandakit_feedback_dark_icon_frame">#2438BDF8</color>
+    <color name="pandakit_feedback_dark_badge_bg">#2938BDF8</color>
+    <color name="pandakit_feedback_dark_badge_text">#FF38BDF8</color>
+    <color name="pandakit_feedback_dark_text_primary">#FFF8FAFC</color>
+    <color name="pandakit_feedback_dark_text_secondary">#FF94A3B8</color>
+    <color name="pandakit_feedback_dark_chip_unselected_bg">#FF1E293B</color>
+    <color name="pandakit_feedback_dark_chip_unselected_border">#FF334155</color>
+    <color name="pandakit_feedback_dark_chip_unselected_text">#FFCBD5E1</color>
+    <color name="pandakit_feedback_dark_chip_selected_bg">#2938BDF8</color>
+    <color name="pandakit_feedback_dark_chip_selected_border">#FF38BDF8</color>
+    <color name="pandakit_feedback_dark_chip_selected_text">#FF38BDF8</color>
+    <color name="pandakit_feedback_dark_input_bg">#FF1E293B</color>
+    <color name="pandakit_feedback_dark_input_border">#FF334155</color>
+    <color name="pandakit_feedback_dark_input_text">#FFF8FAFC</color>
+    <color name="pandakit_feedback_dark_input_hint">#FF64748B</color>
+    <color name="pandakit_feedback_dark_primary_btn_bg">#FF0EA5E9</color>
+    <color name="pandakit_feedback_dark_primary_btn_text">#FF082F49</color>
+    <color name="pandakit_feedback_dark_primary_btn_disabled_bg">#FF334155</color>
+    <color name="pandakit_feedback_dark_secondary_btn_bg">#FF1E293B</color>
+    <color name="pandakit_feedback_dark_secondary_btn_text">#FFE2E8F0</color>
+    <color name="pandakit_feedback_dark_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_feedback_dark_ripple_secondary">#33FFFFFF</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">피드백</string>
+    <string name="pandakit_feedback_title">개선에 도움을 주세요</string>
+    <string name="pandakit_feedback_description">불편했던 점이나 개선이 필요한 부분을 알려주세요.</string>
+    <string name="pandakit_feedback_reason_section_label">어떤 부분을 개선하면 좋을까요?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">느리거나 끊김</string>
+    <string name="pandakit_feedback_reason_too_many_ads">광고가 너무 많음</string>
+    <string name="pandakit_feedback_reason_missing_feature">원하는 기능 부족</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">오류 또는 강제 종료</string>
+    <string name="pandakit_feedback_reason_hard_to_use">사용하기 어려움</string>
+    <string name="pandakit_feedback_message_hint">자세한 내용을 입력하세요 (선택)…</string>
+    <string name="pandakit_feedback_device_info_label">기기 진단 정보 포함</string>
+    <string name="pandakit_feedback_submit_btn">피드백 보내기</string>
+    <string name="pandakit_feedback_cancel_btn">취소</string>
+    <string name="pandakit_feedback_icon_cd">피드백</string>
+</resources>

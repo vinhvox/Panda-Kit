@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">%1$s の評価をお聞かせください</string>
+    <string name="pandakit_rate_title_star_0_generic">アプリの評価をお聞かせください</string>
+    <string name="pandakit_rate_title_star_1">貴重なご意見をありがとうございます。</string>
+    <string name="pandakit_rate_title_star_2">より良い体験をお届けできるよう改善します</string>
+    <string name="pandakit_rate_title_star_3">さらに使いやすくできるよう努めてまいります。</string>
+    <string name="pandakit_rate_title_star_4">アプリをお楽しみいただけて嬉しいです</string>
+    <string name="pandakit_rate_title_star_5">アプリを気に入っていただけてとても光栄です！</string>
+
+    <string name="pandakit_rate_best_hint">最高の評価はこちら :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">評価する</string>
+    <string name="pandakit_rate_cta_play_store">Google Play で評価</string>
+    <string name="pandakit_rate_default_cancel">あとで</string>
+    <string name="pandakit_rate_close_cd">評価ダイアログを閉じる</string>
+
+    <string name="pandakit_rate_default_title">%1$s の評価をお聞かせください</string>
+    <string name="pandakit_rate_default_title_generic">アプリの評価をお聞かせください</string>
+    <string name="pandakit_rate_default_description">最高の評価はこちら :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Google Play で評価</string>
+
+    <string name="pandakit_rate_star_hint_0">星をタップして選択</string>
+    <string name="pandakit_rate_star_hint_1">改善が必要 (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">いまひとつ (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">良い (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">とても良い！ (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">最高！ (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">5つ星のうち%1$d</string>
+    <string name="pandakit_rate_logo_cd">アプリアイコン</string>
+</resources>

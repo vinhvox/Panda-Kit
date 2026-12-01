@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">Cần cấp quyền</string>
+    <string name="pandakit_perm_badge_settings">Cần mở Cài đặt</string>
+    <string name="pandakit_perm_steps_header">Cách bật:</string>
+    <string name="pandakit_perm_btn_continue">Tiếp tục</string>
+    <string name="pandakit_perm_btn_open_settings">Mở Cài đặt</string>
+    <string name="pandakit_perm_btn_cancel">Để sau</string>
+    <string name="pandakit_perm_icon_cd">Biểu tượng quyền</string>
+
+    <string name="pandakit_perm_title_notifications">Cho phép Thông báo</string>
+    <string name="pandakit_perm_desc_notifications">%1$s cần quyền thông báo để gửi cho bạn các cảnh báo quan trọng.</string>
+
+    <string name="pandakit_perm_title_camera">Cho phép Máy ảnh</string>
+    <string name="pandakit_perm_desc_camera">%1$s cần quyền truy cập máy ảnh để chụp ảnh hoặc quét trực tiếp trong ứng dụng.</string>
+
+    <string name="pandakit_perm_title_record_audio">Cho phép Micrô</string>
+    <string name="pandakit_perm_desc_record_audio">%1$s cần quyền truy cập micrô để ghi âm cho tính năng này.</string>
+
+    <string name="pandakit_perm_title_read_contacts">Cho phép Danh bạ</string>
+    <string name="pandakit_perm_desc_read_contacts">%1$s cần quyền truy cập danh bạ để giúp bạn kết nối với người quen.</string>
+
+    <string name="pandakit_perm_title_fine_location">Cho phép Vị trí chính xác</string>
+    <string name="pandakit_perm_desc_fine_location">%1$s cần vị trí chính xác để cung cấp các tính năng theo vị trí.</string>
+
+    <string name="pandakit_perm_title_coarse_location">Cho phép Vị trí gần đúng</string>
+    <string name="pandakit_perm_desc_coarse_location">%1$s cần vị trí gần đúng để hiển thị kết quả phù hợp xung quanh bạn.</string>
+
+    <string name="pandakit_perm_title_media_images">Cho phép Ảnh</string>
+    <string name="pandakit_perm_desc_media_images">%1$s cần quyền truy cập ảnh để bạn chọn và chia sẻ hình ảnh.</string>
+
+    <string name="pandakit_perm_title_media_video">Cho phép Video</string>
+    <string name="pandakit_perm_desc_media_video">%1$s cần quyền truy cập video để bạn xem và chỉnh sửa.</string>
+
+    <string name="pandakit_perm_title_media_visual">Cho phép Ảnh &amp; Video</string>
+    <string name="pandakit_perm_desc_media_visual">%1$s cần quyền truy cập ảnh và video của bạn để tiếp tục.</string>
+
+    <string name="pandakit_perm_title_media_audio">Cho phép Âm thanh</string>
+    <string name="pandakit_perm_desc_media_audio">%1$s cần quyền truy cập tệp âm thanh để phát hoặc nhập âm thanh.</string>
+
+    <string name="pandakit_perm_title_custom">Yêu cầu quyền</string>
+    <string name="pandakit_perm_desc_custom">%1$s cần quyền này để tiếp tục.</string>
+
+    <string name="pandakit_perm_title_all_files">Cho phép Truy cập tất cả tệp</string>
+    <string name="pandakit_perm_desc_all_files">%1$s cần quyền truy cập toàn bộ tệp để quản lý tài liệu và thư mục trên thiết bị.</string>
+    <string name="pandakit_perm_step_all_files_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_all_files_2">Bật Cho phép truy cập để quản lý tất cả tệp cho %1$s.</string>
+
+    <string name="pandakit_perm_title_usage_stats">Cho phép Truy cập sử dụng</string>
+    <string name="pandakit_perm_desc_usage_stats">%1$s cần quyền truy cập sử dụng để theo dõi hoạt động ứng dụng.</string>
+    <string name="pandakit_perm_step_usage_stats_1">Nhấn Mở Cài đặt và chọn %1$s.</string>
+    <string name="pandakit_perm_step_usage_stats_2">Bật Cho phép truy cập dữ liệu sử dụng.</string>
+
+    <string name="pandakit_perm_title_system_overlay">Hiển thị trên ứng dụng khác</string>
+    <string name="pandakit_perm_desc_system_overlay">%1$s cần quyền hiển thị trên ứng dụng khác cho các công cụ nổi nhanh.</string>
+    <string name="pandakit_perm_step_system_overlay_1">Nhấn Mở Cài đặt và tìm %1$s.</string>
+    <string name="pandakit_perm_step_system_overlay_2">Bật Cho phép hiển thị trên các ứng dụng khác.</string>
+
+    <string name="pandakit_perm_title_write_settings">Sửa đổi cài đặt hệ thống</string>
+    <string name="pandakit_perm_desc_write_settings">%1$s cần quyền điều chỉnh cài đặt hệ thống như độ sáng hoặc nhạc chuông.</string>
+    <string name="pandakit_perm_step_write_settings_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_write_settings_2">Bật Cho phép sửa đổi cài đặt hệ thống cho %1$s.</string>
+
+    <string name="pandakit_perm_title_install_apps">Cài đặt ứng dụng không xác định</string>
+    <string name="pandakit_perm_desc_install_apps">%1$s cần quyền cài đặt gói ứng dụng từ nguồn này.</string>
+    <string name="pandakit_perm_step_install_apps_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_install_apps_2">Bật Cho phép từ nguồn này cho %1$s.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">Báo thức &amp; Lời nhắc</string>
+    <string name="pandakit_perm_desc_exact_alarm">%1$s cần quyền đặt báo thức chính xác và lời nhắc đúng giờ.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">Bật Cho phép đặt báo thức và lời nhắc cho %1$s.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">Thông báo toàn màn hình</string>
+    <string name="pandakit_perm_desc_full_screen_intent">%1$s cần quyền hiển thị cảnh báo khẩn cấp toàn màn hình.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">Bật thông báo toàn màn hình cho %1$s.</string>
+
+    <string name="pandakit_perm_title_notification_listener">Truy cập thông báo</string>
+    <string name="pandakit_perm_desc_notification_listener">%1$s cần quyền đọc và sắp xếp thông báo đến.</string>
+    <string name="pandakit_perm_step_notification_listener_1">Nhấn Mở Cài đặt và chọn %1$s.</string>
+    <string name="pandakit_perm_step_notification_listener_2">Bật Cho phép truy cập thông báo.</string>
+
+    <string name="pandakit_perm_title_battery_opt">Không hạn chế pin</string>
+    <string name="pandakit_perm_desc_battery_opt">%1$s hoạt động ổn định hơn khi không bị giới hạn tối ưu hóa pin.</string>
+    <string name="pandakit_perm_step_battery_opt_1">Nhấn Mở Cài đặt bên dưới.</string>
+    <string name="pandakit_perm_step_battery_opt_2">Cho phép %1$s chạy không giới hạn pin.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">Nhấn Mở Cài đặt và vào mục Quyền.</string>
+    <string name="pandakit_perm_step_settings_rationale_2">Bật quyền được yêu cầu cho %1$s.</string>
+</resources>

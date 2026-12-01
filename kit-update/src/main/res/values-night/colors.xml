@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pandakit_update_surface">#FF1E293B</color>
+    <color name="pandakit_update_border">#2EFFFFFF</color>
+    <color name="pandakit_update_logo_frame">#FF0F172A</color>
+    <color name="pandakit_update_badge_bg">#FF1E3A5F</color>
+    <color name="pandakit_update_badge_text">#FF93C5FD</color>
+    <color name="pandakit_update_badge_force_bg">#FF451A1A</color>
+    <color name="pandakit_update_badge_force_text">#FFFCA5A5</color>
+    <color name="pandakit_update_text_primary">#FFF8FAFC</color>
+    <color name="pandakit_update_text_secondary">#FF94A3B8</color>
+    <color name="pandakit_update_version_text">#FF94A3B8</color>
+    <color name="pandakit_update_whats_new_bg">#FF0F172A</color>
+    <color name="pandakit_update_whats_new_text">#FFCBD5E1</color>
+    <color name="pandakit_update_primary_cta_bg">#FF3B82F6</color>
+    <color name="pandakit_update_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_update_secondary_btn_bg">#FF0F172A</color>
+    <color name="pandakit_update_secondary_btn_text">#FFCBD5E1</color>
+    <color name="pandakit_update_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_update_ripple_secondary">#29FFFFFF</color>
+</resources>

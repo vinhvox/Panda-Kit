@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">फ़ीडबैक</string>
+    <string name="pandakit_feedback_title">बेहतर बनाने में मदद करें</string>
+    <string name="pandakit_feedback_description">हमें बताएं कि क्या समस्या आई या हम इसे कैसे बेहतर बना सकते हैं।</string>
+    <string name="pandakit_feedback_reason_section_label">हम क्या सुधार कर सकते हैं?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">धीमा या लैग होना</string>
+    <string name="pandakit_feedback_reason_too_many_ads">बहुत अधिक विज्ञापन</string>
+    <string name="pandakit_feedback_reason_missing_feature">सुविधा की कमी</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">बग या क्रैश</string>
+    <string name="pandakit_feedback_reason_hard_to_use">उपयोग करना कठिन</string>
+    <string name="pandakit_feedback_message_hint">अधिक विवरण लिखें (वैकल्पिक)…</string>
+    <string name="pandakit_feedback_device_info_label">डिवाइस डायग्नोस्टिक्स शामिल करें</string>
+    <string name="pandakit_feedback_submit_btn">फ़ीडबैक भेजें</string>
+    <string name="pandakit_feedback_cancel_btn">रद्द करें</string>
+    <string name="pandakit_feedback_icon_cd">फ़ीडबैक</string>
+</resources>

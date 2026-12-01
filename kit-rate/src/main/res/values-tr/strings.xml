@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">%1$s uygulamasını nasıl değerlendirirsiniz?</string>
+    <string name="pandakit_rate_title_star_0_generic">Uygulamamızı nasıl değerlendirirsiniz?</string>
+    <string name="pandakit_rate_title_star_1">Geri bildiriminize değer veriyoruz.</string>
+    <string name="pandakit_rate_title_star_2">Deneyiminizi daha iyi hale getireceğiz</string>
+    <string name="pandakit_rate_title_star_3">Daha da iyisini yapmak için kararlıyız.</string>
+    <string name="pandakit_rate_title_star_4">Uygulamamızı beğenerek kullanmanıza çok sevindik</string>
+    <string name="pandakit_rate_title_star_5">Uygulamamızı çok sevdiğinizi duymak bizi çok mutlu etti.</string>
+
+    <string name="pandakit_rate_best_hint">Alabileceğimiz en iyi puan :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Bizi değerlendir</string>
+    <string name="pandakit_rate_cta_play_store">Google Play\'de değerlendir</string>
+    <string name="pandakit_rate_default_cancel">Daha sonra</string>
+    <string name="pandakit_rate_close_cd">Değerlendirme penceresini kapat</string>
+
+    <string name="pandakit_rate_default_title">%1$s uygulamasını nasıl değerlendirirsiniz?</string>
+    <string name="pandakit_rate_default_title_generic">Uygulamamızı nasıl değerlendirirsiniz?</string>
+    <string name="pandakit_rate_default_description">Alabileceğimiz en iyi puan :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Google Play\'de değerlendir</string>
+
+    <string name="pandakit_rate_star_hint_0">Seçmek için bir yıldıza dokunun</string>
+    <string name="pandakit_rate_star_hint_1">Geliştirilmeli (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Orta (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">İyi (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Harika! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Bayıldım! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">5 üzerinden %1$d yıldız</string>
+    <string name="pandakit_rate_logo_cd">Uygulama simgesi</string>
+</resources>

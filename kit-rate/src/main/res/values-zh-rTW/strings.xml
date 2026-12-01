@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">您對 %1$s 的評價如何？</string>
+    <string name="pandakit_rate_title_star_0_generic">您對我們的應用程式評價如何？</string>
+    <string name="pandakit_rate_title_star_1">我們非常重視您的意見回饋。</string>
+    <string name="pandakit_rate_title_star_2">我們將持續改善您的使用體驗</string>
+    <string name="pandakit_rate_title_star_3">我們會繼續努力把應用程式做得更好。</string>
+    <string name="pandakit_rate_title_star_4">很高興您喜歡使用我們的應用程式</string>
+    <string name="pandakit_rate_title_star_5">得知您喜愛我們的應用程式，我們非常開心！</string>
+
+    <string name="pandakit_rate_best_hint">給我們最好的鼓勵 :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">送出評價</string>
+    <string name="pandakit_rate_cta_play_store">在 Google Play 評分</string>
+    <string name="pandakit_rate_default_cancel">稍後</string>
+    <string name="pandakit_rate_close_cd">關閉評分視窗</string>
+
+    <string name="pandakit_rate_default_title">您對 %1$s 的評價如何？</string>
+    <string name="pandakit_rate_default_title_generic">您對我們的應用程式評價如何？</string>
+    <string name="pandakit_rate_default_description">給我們最好的鼓勵 :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">在 Google Play 評分</string>
+
+    <string name="pandakit_rate_star_hint_0">點選星星進行選擇</string>
+    <string name="pandakit_rate_star_hint_1">有待改進 (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">普通 (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">不錯 (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">很棒！(4/5)</string>
+    <string name="pandakit_rate_star_hint_5">超讚！(5/5)</string>
+
+    <string name="pandakit_rate_star_cd">5 顆星中的 %1$d 顆星</string>
+    <string name="pandakit_rate_logo_cd">應用程式圖示</string>
+</resources>

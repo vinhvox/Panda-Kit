@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pandakit_perm_ripple">#33FFFFFF</color>
+    <color name="pandakit_perm_surface">#FF0F172A</color>
+    <color name="pandakit_perm_border">#29FFFFFF</color>
+    <color name="pandakit_perm_icon_frame_bg">#293B82F6</color>
+    <color name="pandakit_perm_badge_bg">#293B82F6</color>
+    <color name="pandakit_perm_badge_text">#FF60A5FA</color>
+    <color name="pandakit_perm_title_text">#FFF8FAFC</color>
+    <color name="pandakit_perm_desc_text">#FFCBD5E1</color>
+    <color name="pandakit_perm_steps_bg">#FF1E293B</color>
+    <color name="pandakit_perm_steps_text">#FFE2E8F0</color>
+    <color name="pandakit_perm_primary_btn_bg">#FF3B82F6</color>
+    <color name="pandakit_perm_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_perm_secondary_btn_bg">#FF1E293B</color>
+    <color name="pandakit_perm_secondary_btn_text">#FFE2E8F0</color>
+</resources>

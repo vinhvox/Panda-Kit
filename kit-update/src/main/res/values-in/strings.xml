@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">Pembaruan Tersedia</string>
+    <string name="pandakit_update_badge_force">Pembaruan Wajib</string>
+    <string name="pandakit_update_default_title_flexible">Versi baru %1$s</string>
+    <string name="pandakit_update_default_title_flexible_generic">Pembaruan Baru Tersedia</string>
+    <string name="pandakit_update_default_title_force">Perbarui %1$s untuk Melanjutkan</string>
+    <string name="pandakit_update_default_title_force_generic">Perlu Pembaruan Aplikasi</string>
+    <string name="pandakit_update_default_description_flexible">Versi terbaru telah siap dengan peningkatan performa dan perbaikan stabilitas.</string>
+    <string name="pandakit_update_default_description_force">Versi ini tidak lagi didukung. Silakan perbarui ke versi terbaru untuk melanjutkan.</string>
+    <string name="pandakit_update_default_submit">Perbarui Sekarang</string>
+    <string name="pandakit_update_default_cancel">Nanti</string>
+    <string name="pandakit_update_whats_new_header">Apa yang Baru</string>
+    <string name="pandakit_update_version_prefix">Versi %1$s</string>
+    <string name="pandakit_update_logo_cd">Ikon aplikasi</string>
+</resources>

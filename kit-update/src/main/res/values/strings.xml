@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">Update Available</string>
+    <string name="pandakit_update_badge_force">Required Update</string>
+    <string name="pandakit_update_default_title_flexible">New version of %1$s</string>
+    <string name="pandakit_update_default_title_flexible_generic">New Update Available</string>
+    <string name="pandakit_update_default_title_force">Update %1$s to Continue</string>
+    <string name="pandakit_update_default_title_force_generic">Required App Update</string>
+    <string name="pandakit_update_default_description_flexible">A newer version is ready with performance improvements and stability fixes.</string>
+    <string name="pandakit_update_default_description_force">This version is no longer supported. Please update to the latest version to continue.</string>
+    <string name="pandakit_update_default_submit">Update Now</string>
+    <string name="pandakit_update_default_cancel">Later</string>
+    <string name="pandakit_update_whats_new_header">What\'s New</string>
+    <string name="pandakit_update_version_prefix">Version %1$s</string>
+    <string name="pandakit_update_logo_cd">Application icon</string>
+</resources>

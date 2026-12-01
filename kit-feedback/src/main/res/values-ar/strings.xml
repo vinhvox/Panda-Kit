@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">ملاحظات</string>
+    <string name="pandakit_feedback_title">ساعدنا على التحسين</string>
+    <string name="pandakit_feedback_description">أخبرنا بما حدث أو ما الذي يمكننا تحسينه من أجلك.</string>
+    <string name="pandakit_feedback_reason_section_label">ما الذي يمكننا تحسينه؟</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">بطيء أو يعلّق</string>
+    <string name="pandakit_feedback_reason_too_many_ads">إعلانات كثيرة جداً</string>
+    <string name="pandakit_feedback_reason_missing_feature">ميزة مفقودة</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">خطأ أو توقف مفاجئ</string>
+    <string name="pandakit_feedback_reason_hard_to_use">صعب الاستخدام</string>
+    <string name="pandakit_feedback_message_hint">شارك المزيد من التفاصيل (اختياري)…</string>
+    <string name="pandakit_feedback_device_info_label">تضمين تشخيصات الجهاز</string>
+    <string name="pandakit_feedback_submit_btn">إرسال الملاحظات</string>
+    <string name="pandakit_feedback_cancel_btn">إلغاء</string>
+    <string name="pandakit_feedback_icon_cd">ملاحظات</string>
+</resources>

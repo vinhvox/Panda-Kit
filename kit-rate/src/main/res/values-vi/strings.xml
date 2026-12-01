@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Bạn đánh giá %1$s thế nào?</string>
+    <string name="pandakit_rate_title_star_0_generic">Bạn đánh giá ứng dụng thế nào?</string>
+    <string name="pandakit_rate_title_star_1">Chúng tôi trân trọng góp ý của bạn.</string>
+    <string name="pandakit_rate_title_star_2">Chúng tôi sẽ cải thiện trải nghiệm của bạn</string>
+    <string name="pandakit_rate_title_star_3">Chúng tôi cam kết làm ứng dụng tốt hơn nữa.</string>
+    <string name="pandakit_rate_title_star_4">Thật vui khi bạn hài lòng với ứng dụng</string>
+    <string name="pandakit_rate_title_star_5">Thật tuyệt vời khi biết bạn yêu thích ứng dụng!</string>
+
+    <string name="pandakit_rate_best_hint">Mức tốt nhất cho chúng tôi :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Gửi đánh giá</string>
+    <string name="pandakit_rate_cta_play_store">Đánh giá trên Google Play</string>
+    <string name="pandakit_rate_default_cancel">Để sau</string>
+    <string name="pandakit_rate_close_cd">Đóng hộp thoại đánh giá</string>
+
+    <string name="pandakit_rate_default_title">Bạn đánh giá %1$s thế nào?</string>
+    <string name="pandakit_rate_default_title_generic">Bạn đánh giá ứng dụng thế nào?</string>
+    <string name="pandakit_rate_default_description">Mức tốt nhất cho chúng tôi :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Đánh giá trên Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Chạm vào sao để chọn</string>
+    <string name="pandakit_rate_star_hint_1">Cần cải thiện (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Tạm ổn (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Tốt (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Rất tốt! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Tuyệt vời! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d trên 5 sao</string>
+    <string name="pandakit_rate_logo_cd">Biểu tượng ứng dụng</string>
+</resources>

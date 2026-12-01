@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pandakit_feedback_sheet_corner_radius">22dp</dimen>
+    <dimen name="pandakit_feedback_border_width">0.5dp</dimen>
+    <dimen name="pandakit_feedback_dialog_max_width">520dp</dimen>
+    <dimen name="pandakit_feedback_icon_frame_size">44dp</dimen>
+    <dimen name="pandakit_feedback_icon_frame_radius">12dp</dimen>
+    <dimen name="pandakit_feedback_badge_corner_radius">999dp</dimen>
+    <dimen name="pandakit_feedback_chip_corner_radius">999dp</dimen>
+    <dimen name="pandakit_feedback_chip_padding_horizontal">14dp</dimen>
+    <dimen name="pandakit_feedback_chip_padding_vertical">8dp</dimen>
+    <dimen name="pandakit_feedback_chip_spacing">8dp</dimen>
+    <dimen name="pandakit_feedback_input_corner_radius">14dp</dimen>
+    <dimen name="pandakit_feedback_button_corner_radius">999dp</dimen>
+    <dimen name="pandakit_feedback_button_min_height">48dp</dimen>
+</resources>

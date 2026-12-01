@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">업데이트 가능</string>
+    <string name="pandakit_update_badge_force">필수 업데이트</string>
+    <string name="pandakit_update_default_title_flexible">%1$s 새 버전 출시</string>
+    <string name="pandakit_update_default_title_flexible_generic">새로운 업데이트가 있습니다</string>
+    <string name="pandakit_update_default_title_force">계속하려면 %1$s 앱을 업데이트하세요</string>
+    <string name="pandakit_update_default_title_force_generic">필수 앱 업데이트</string>
+    <string name="pandakit_update_default_description_flexible">성능 개선 및 안정성이 향상된 최신 버전이 준비되었습니다.</string>
+    <string name="pandakit_update_default_description_force">현재 버전은 더 이상 지원되지 않습니다. 계속 이용하려면 최신 버전으로 업데이트해 주세요.</string>
+    <string name="pandakit_update_default_submit">지금 업데이트</string>
+    <string name="pandakit_update_default_cancel">나중에</string>
+    <string name="pandakit_update_whats_new_header">새로운 기능</string>
+    <string name="pandakit_update_version_prefix">버전 %1$s</string>
+    <string name="pandakit_update_logo_cd">앱 아이콘</string>
+</resources>

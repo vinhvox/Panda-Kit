@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">How would you rate %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">How would you rate our app?</string>
+    <string name="pandakit_rate_title_star_1">We value your feedback.</string>
+    <string name="pandakit_rate_title_star_2">We\'ll improve your experience</string>
+    <string name="pandakit_rate_title_star_3">We\'re committed to making it even better.</string>
+    <string name="pandakit_rate_title_star_4">We\'re delighted that you enjoy using our app</string>
+    <string name="pandakit_rate_title_star_5">We are thrilled to hear that you love our app.</string>
+
+    <string name="pandakit_rate_best_hint">The best we can get :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Rate us</string>
+    <string name="pandakit_rate_cta_play_store">Rate on Google Play</string>
+    <string name="pandakit_rate_default_cancel">Later</string>
+    <string name="pandakit_rate_close_cd">Close rating dialog</string>
+
+    <string name="pandakit_rate_default_title">How would you rate %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">How would you rate our app?</string>
+    <string name="pandakit_rate_default_description">The best we can get :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Rate on Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Tap a star to select</string>
+    <string name="pandakit_rate_star_hint_1">Needs improvement (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Fair (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Good (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Great! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Love it! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d out of 5 stars</string>
+    <string name="pandakit_rate_logo_cd">Application icon</string>
+</resources>

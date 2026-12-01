@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">आप %1$s को क्या रेटिंग देंगे?</string>
+    <string name="pandakit_rate_title_star_0_generic">आप हमारे ऐप को क्या रेटिंग देंगे?</string>
+    <string name="pandakit_rate_title_star_1">हम आपकी प्रतिक्रिया का सम्मान करते हैं।</string>
+    <string name="pandakit_rate_title_star_2">हम आपके अनुभव को बेहतर बनाएंगे</string>
+    <string name="pandakit_rate_title_star_3">हम इसे और भी बेहतर बनाने के लिए प्रतिबद्ध हैं।</string>
+    <string name="pandakit_rate_title_star_4">हमें खुशी है कि आपको हमारा ऐप पसंद है</string>
+    <string name="pandakit_rate_title_star_5">यह जानकर बहुत खुशी हुई कि आप हमारे ऐप से प्यार करते हैं।</string>
+
+    <string name="pandakit_rate_best_hint">हमारे लिए सबसे अच्छी रेटिंग :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">रेट करें</string>
+    <string name="pandakit_rate_cta_play_store">Google Play पर रेट करें</string>
+    <string name="pandakit_rate_default_cancel">बाद में</string>
+    <string name="pandakit_rate_close_cd">रेटिंग संवाद बंद करें</string>
+
+    <string name="pandakit_rate_default_title">आप %1$s को क्या रेटिंग देंगे?</string>
+    <string name="pandakit_rate_default_title_generic">आप हमारे ऐप को क्या रेटिंग देंगे?</string>
+    <string name="pandakit_rate_default_description">हमारे लिए सबसे अच्छी रेटिंग :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Google Play पर रेट करें</string>
+
+    <string name="pandakit_rate_star_hint_0">चुनने के लिए स्टार पर टैप करें</string>
+    <string name="pandakit_rate_star_hint_1">सुधार की आवश्यकता है (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">ठीक-ठाक (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">अच्छा (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">बहुत बढ़िया! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">शानदार! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">5 में से %1$d स्टार</string>
+    <string name="pandakit_rate_logo_cd">ऐप्लिकेशन आइकन</string>
+</resources>

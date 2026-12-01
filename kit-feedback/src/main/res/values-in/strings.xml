@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">Masukan</string>
+    <string name="pandakit_feedback_title">Bantu kami berkembang</string>
+    <string name="pandakit_feedback_description">Beri tahu kami apa yang kurang sesuai atau bisa kami tingkatkan.</string>
+    <string name="pandakit_feedback_reason_section_label">Apa yang bisa kami perbaiki?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">Lambat atau patah-patah</string>
+    <string name="pandakit_feedback_reason_too_many_ads">Terlalu banyak iklan</string>
+    <string name="pandakit_feedback_reason_missing_feature">Fitur kurang lengkap</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">Bug atau crash</string>
+    <string name="pandakit_feedback_reason_hard_to_use">Sulit digunakan</string>
+    <string name="pandakit_feedback_message_hint">Bagikan detail lainnya (opsional)…</string>
+    <string name="pandakit_feedback_device_info_label">Sertakan diagnostik perangkat</string>
+    <string name="pandakit_feedback_submit_btn">Kirim masukan</string>
+    <string name="pandakit_feedback_cancel_btn">Batal</string>
+    <string name="pandakit_feedback_icon_cd">Masukan</string>
+</resources>

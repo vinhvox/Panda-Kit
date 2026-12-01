@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">%1$s 앱을 어떻게 평가하시나요?</string>
+    <string name="pandakit_rate_title_star_0_generic">앱을 어떻게 평가하시나요?</string>
+    <string name="pandakit_rate_title_star_1">소중한 의견에 감사드립니다.</string>
+    <string name="pandakit_rate_title_star_2">더 나은 경험을 위해 개선하겠습니다</string>
+    <string name="pandakit_rate_title_star_3">더욱 좋은 앱이 되도록 최선을 다하겠습니다.</string>
+    <string name="pandakit_rate_title_star_4">앱을 만족스럽게 이용해주셔서 기쁩니다</string>
+    <string name="pandakit_rate_title_star_5">앱을 사랑해주셔서 진심으로 기쁩니다!</string>
+
+    <string name="pandakit_rate_best_hint">저희에게 최고의 응원 :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">평가하기</string>
+    <string name="pandakit_rate_cta_play_store">Google Play에서 평가하기</string>
+    <string name="pandakit_rate_default_cancel">나중에</string>
+    <string name="pandakit_rate_close_cd">평가 창 닫기</string>
+
+    <string name="pandakit_rate_default_title">%1$s 앱을 어떻게 평가하시나요?</string>
+    <string name="pandakit_rate_default_title_generic">앱을 어떻게 평가하시나요?</string>
+    <string name="pandakit_rate_default_description">저희에게 최고의 응원 :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Google Play에서 평가하기</string>
+
+    <string name="pandakit_rate_star_hint_0">별을 탭하여 선택하세요</string>
+    <string name="pandakit_rate_star_hint_1">개선이 필요해요 (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">보통이에요 (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">좋아요 (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">아주 좋아요! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">최고예요! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">별 5개 중 %1$d개</string>
+    <string name="pandakit_rate_logo_cd">앱 아이콘</string>
+</resources>

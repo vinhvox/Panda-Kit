@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive semantic tokens (Light default; overridden in values-night) -->
+    <color name="pandakit_update_surface">#FFFFFFFF</color>
+    <color name="pandakit_update_border">#240F172A</color>
+    <color name="pandakit_update_logo_frame">#FFF1F5F9</color>
+    <color name="pandakit_update_badge_bg">#FFEFF6FF</color>
+    <color name="pandakit_update_badge_text">#FF1D4ED8</color>
+    <color name="pandakit_update_badge_force_bg">#FFFEF2F2</color>
+    <color name="pandakit_update_badge_force_text">#FFDC2626</color>
+    <color name="pandakit_update_text_primary">#FF0F172A</color>
+    <color name="pandakit_update_text_secondary">#FF475569</color>
+    <color name="pandakit_update_version_text">#FF64748B</color>
+    <color name="pandakit_update_whats_new_bg">#FFF8FAFC</color>
+    <color name="pandakit_update_whats_new_text">#FF334155</color>
+    <color name="pandakit_update_primary_cta_bg">#FF2563EB</color>
+    <color name="pandakit_update_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_update_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_update_secondary_btn_text">#FF334155</color>
+    <color name="pandakit_update_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_update_ripple_secondary">#1F0F172A</color>
+
+    <!-- Explicit Light palette tokens for UpdateThemeMode.LIGHT / SYSTEM -->
+    <color name="pandakit_update_light_surface">#FFFFFFFF</color>
+    <color name="pandakit_update_light_border">#240F172A</color>
+    <color name="pandakit_update_light_logo_frame">#FFF1F5F9</color>
+    <color name="pandakit_update_light_badge_bg">#FFEFF6FF</color>
+    <color name="pandakit_update_light_badge_text">#FF1D4ED8</color>
+    <color name="pandakit_update_light_badge_force_bg">#FFFEF2F2</color>
+    <color name="pandakit_update_light_badge_force_text">#FFDC2626</color>
+    <color name="pandakit_update_light_text_primary">#FF0F172A</color>
+    <color name="pandakit_update_light_text_secondary">#FF475569</color>
+    <color name="pandakit_update_light_version_text">#FF64748B</color>
+    <color name="pandakit_update_light_whats_new_bg">#FFF8FAFC</color>
+    <color name="pandakit_update_light_whats_new_text">#FF334155</color>
+    <color name="pandakit_update_light_primary_cta_bg">#FF2563EB</color>
+    <color name="pandakit_update_light_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_update_light_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_update_light_secondary_btn_text">#FF334155</color>
+    <color name="pandakit_update_light_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_update_light_ripple_secondary">#1F0F172A</color>
+
+    <!-- Explicit Dark palette tokens for UpdateThemeMode.DARK / SYSTEM (Warm Slate Charcoal, zero purple) -->
+    <color name="pandakit_update_dark_surface">#FF1E293B</color>
+    <color name="pandakit_update_dark_border">#2EFFFFFF</color>
+    <color name="pandakit_update_dark_logo_frame">#FF0F172A</color>
+    <color name="pandakit_update_dark_badge_bg">#FF1E3A5F</color>
+    <color name="pandakit_update_dark_badge_text">#FF93C5FD</color>
+    <color name="pandakit_update_dark_badge_force_bg">#FF451A1A</color>
+    <color name="pandakit_update_dark_badge_force_text">#FFFCA5A5</color>
+    <color name="pandakit_update_dark_text_primary">#FFF8FAFC</color>
+    <color name="pandakit_update_dark_text_secondary">#FF94A3B8</color>
+    <color name="pandakit_update_dark_version_text">#FF94A3B8</color>
+    <color name="pandakit_update_dark_whats_new_bg">#FF0F172A</color>
+    <color name="pandakit_update_dark_whats_new_text">#FFCBD5E1</color>
+    <color name="pandakit_update_dark_primary_cta_bg">#FF3B82F6</color>
+    <color name="pandakit_update_dark_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_update_dark_secondary_btn_bg">#FF0F172A</color>
+    <color name="pandakit_update_dark_secondary_btn_text">#FFCBD5E1</color>
+    <color name="pandakit_update_dark_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_update_dark_ripple_secondary">#29FFFFFF</color>
+</resources>

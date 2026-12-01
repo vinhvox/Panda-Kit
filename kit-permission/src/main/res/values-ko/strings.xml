@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">권한 필요</string>
+    <string name="pandakit_perm_badge_settings">설정 필요</string>
+    <string name="pandakit_perm_steps_header">활성화 방법:</string>
+    <string name="pandakit_perm_btn_continue">계속</string>
+    <string name="pandakit_perm_btn_open_settings">설정 열기</string>
+    <string name="pandakit_perm_btn_cancel">나중에</string>
+    <string name="pandakit_perm_icon_cd">권한 아이콘</string>
+
+    <string name="pandakit_perm_title_notifications">알림 허용</string>
+    <string name="pandakit_perm_desc_notifications">%1$s에서 중요한 알림을 받으려면 알림 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_camera">카메라 접근 허용</string>
+    <string name="pandakit_perm_desc_camera">사진 촬영이나 스캔을 위해 %1$s에 카메라 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_record_audio">마이크 접근 허용</string>
+    <string name="pandakit_perm_desc_record_audio">오디오 녹음을 위해 %1$s에 마이크 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_read_contacts">연락처 접근 허용</string>
+    <string name="pandakit_perm_desc_read_contacts">지인과 연결하기 위해 %1$s에 연락처 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_fine_location">정확한 위치 허용</string>
+    <string name="pandakit_perm_desc_fine_location">위치 기반 기능을 제공하려면 %1$s에 정확한 위치 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_coarse_location">대략적인 위치 허용</string>
+    <string name="pandakit_perm_desc_coarse_location">주변 결과를 표시하려면 %1$s에 대략적인 위치 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_media_images">사진 접근 허용</string>
+    <string name="pandakit_perm_desc_media_images">이미지를 선택하고 공유하려면 %1$s에 사진 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_media_video">동영상 접근 허용</string>
+    <string name="pandakit_perm_desc_media_video">동영상을 보고 편집하려면 %1$s에 동영상 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_media_visual">사진 및 동영상 허용</string>
+    <string name="pandakit_perm_desc_media_visual">계속하려면 %1$s에 사진 및 동영상 접근 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_media_audio">오디오 접근 허용</string>
+    <string name="pandakit_perm_desc_media_audio">오디오 파일을 재생하거나 가져오려면 %1$s에 오디오 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_custom">권한 필요</string>
+    <string name="pandakit_perm_desc_custom">계속하려면 %1$s에 이 권한이 필요합니다.</string>
+
+    <string name="pandakit_perm_title_all_files">모든 파일 접근 허용</string>
+    <string name="pandakit_perm_desc_all_files">문서와 폴더를 관리하려면 %1$s에 모든 파일 접근 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_all_files_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_all_files_2">%1$s의 모든 파일 관리 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_usage_stats">사용 정보 접근 허용</string>
+    <string name="pandakit_perm_desc_usage_stats">앱 활동을 모니터링하려면 %1$s에 사용 정보 접근 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_usage_stats_1">설정 열기를 누르고 %1$s을(를) 선택하세요.</string>
+    <string name="pandakit_perm_step_usage_stats_2">사용 정보 접근 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_system_overlay">다른 앱 위에 표시</string>
+    <string name="pandakit_perm_desc_system_overlay">플로팅 도구를 표시하려면 %1$s에 다른 앱 위에 표시 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_system_overlay_1">설정 열기를 누르고 %1$s을(를) 찾으세요.</string>
+    <string name="pandakit_perm_step_system_overlay_2">다른 앱 위에 표시 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_write_settings">시스템 설정 수정</string>
+    <string name="pandakit_perm_desc_write_settings">밝기나 벨소리 등을 조정하려면 %1$s에 시스템 설정 수정 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_write_settings_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_write_settings_2">%1$s의 시스템 설정 수정 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_install_apps">알 수 없는 앱 설치</string>
+    <string name="pandakit_perm_desc_install_apps">앱 패키지를 설치하려면 %1$s의 설치 허용 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_install_apps_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_install_apps_2">%1$s의 이 출처 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">알람 및 리마인더</string>
+    <string name="pandakit_perm_desc_exact_alarm">정확한 알람과 리마인더를 예약하려면 %1$s의 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">%1$s의 알람 및 리마인더 설정 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">전체 화면 알림</string>
+    <string name="pandakit_perm_desc_full_screen_intent">긴급 전체 화면 알림을 표시하려면 %1$s의 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">%1$s의 전체 화면 알림을 활성화하세요.</string>
+
+    <string name="pandakit_perm_title_notification_listener">알림 접근 허용</string>
+    <string name="pandakit_perm_desc_notification_listener">수신 알림을 읽고 정리하려면 %1$s에 알림 접근 권한이 필요합니다.</string>
+    <string name="pandakit_perm_step_notification_listener_1">설정 열기를 누르고 %1$s을(를) 선택하세요.</string>
+    <string name="pandakit_perm_step_notification_listener_2">알림 접근 허용을 켜세요.</string>
+
+    <string name="pandakit_perm_title_battery_opt">배터리 사용량 제한 없음</string>
+    <string name="pandakit_perm_desc_battery_opt">백그라운드 작업이 안정적으로 작동하려면 %1$s의 배터리 제한 해제가 필요합니다.</string>
+    <string name="pandakit_perm_step_battery_opt_1">아래 설정 열기를 누르세요.</string>
+    <string name="pandakit_perm_step_battery_opt_2">%1$s에 대해 배터리 최적화 제외를 허용하세요.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">설정 열기를 누르고 권한으로 이동하세요.</string>
+    <string name="pandakit_perm_step_settings_rationale_2">%1$s에 요청된 권한을 켜세요.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_reminder_close_cd">Dismiss reminder</string>
+    <string name="pandakit_reminder_image_cd">Reminder preview image</string>
+    <string name="pandakit_reminder_app_icon_cd">Application icon</string>
+    <string name="pandakit_reminder_default_cta">Open</string>
+</resources>

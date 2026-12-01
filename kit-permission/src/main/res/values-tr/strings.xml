@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">İzin gerekli</string>
+    <string name="pandakit_perm_badge_settings">Ayarlar gerekli</string>
+    <string name="pandakit_perm_steps_header">Nasıl etkinleştirilir:</string>
+    <string name="pandakit_perm_btn_continue">Devam</string>
+    <string name="pandakit_perm_btn_open_settings">Ayarları Aç</string>
+    <string name="pandakit_perm_btn_cancel">Şimdi değil</string>
+    <string name="pandakit_perm_icon_cd">İzin simgesi</string>
+
+    <string name="pandakit_perm_title_notifications">Bildirimlere İzin Ver</string>
+    <string name="pandakit_perm_desc_notifications">%1$s, önemli uyarıları iletmek için bildirim iznine ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_camera">Kamera Erişimine İzin Ver</string>
+    <string name="pandakit_perm_desc_camera">%1$s, fotoğraf çekmek veya taramak için kamera erişimine ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_record_audio">Mikrofon Erişimine İzin Ver</string>
+    <string name="pandakit_perm_desc_record_audio">%1$s, ses kaydetmek için mikrofon erişimine ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_read_contacts">Kişilere İzin Ver</string>
+    <string name="pandakit_perm_desc_read_contacts">%1$s, tanıdıklarınızla bağlantı kurmak için kişilerinize erişim ister.</string>
+
+    <string name="pandakit_perm_title_fine_location">Tam Konuma İzin Ver</string>
+    <string name="pandakit_perm_desc_fine_location">%1$s, konum tabanlı özellikler için tam konumunuza ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_coarse_location">Yaklaşık Konuma İzin Ver</string>
+    <string name="pandakit_perm_desc_coarse_location">%1$s, yakındaki sonuçları göstermek için yaklaşık konumunuza ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_media_images">Fotoğraflara İzin Ver</string>
+    <string name="pandakit_perm_desc_media_images">%1$s, görsel seçip paylaşabilmeniz için fotoğraflarınıza erişim ister.</string>
+
+    <string name="pandakit_perm_title_media_video">Videolara İzin Ver</string>
+    <string name="pandakit_perm_desc_media_video">%1$s, videolarınızı görüntüleyip düzenlemek için video erişimi ister.</string>
+
+    <string name="pandakit_perm_title_media_visual">Fotoğraf ve Videolara İzin Ver</string>
+    <string name="pandakit_perm_desc_media_visual">%1$s, devam etmek için fotoğraf ve videolarınıza erişim ister.</string>
+
+    <string name="pandakit_perm_title_media_audio">Ses Dosyalarına İzin Ver</string>
+    <string name="pandakit_perm_desc_media_audio">%1$s, ses çalmak veya içe aktarmak için ses dosyalarına erişim ister.</string>
+
+    <string name="pandakit_perm_title_custom">İzin Gerekli</string>
+    <string name="pandakit_perm_desc_custom">%1$s, devam etmek için bu izne ihtiyaç duyar.</string>
+
+    <string name="pandakit_perm_title_all_files">Tüm Dosyalara Erişim</string>
+    <string name="pandakit_perm_desc_all_files">%1$s, belgeleri ve klasörleri yönetmek için tam dosya erişimi ister.</string>
+    <string name="pandakit_perm_step_all_files_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_all_files_2">%1$s için Tüm dosyaları yönetme iznini açın.</string>
+
+    <string name="pandakit_perm_title_usage_stats">Kullanım Erişimine İzin Ver</string>
+    <string name="pandakit_perm_desc_usage_stats">%1$s, uygulama etkinliklerini izlemek için kullanım erişimine ihtiyaç duyar.</string>
+    <string name="pandakit_perm_step_usage_stats_1">Ayarları Aç\'a dokunun ve %1$s uygulamasını seçin.</string>
+    <string name="pandakit_perm_step_usage_stats_2">Kullanım erişimine izin ver seçeneğini açın.</string>
+
+    <string name="pandakit_perm_title_system_overlay">Diğer Uygulamaların Üzerinde Göster</string>
+    <string name="pandakit_perm_desc_system_overlay">%1$s, diğer uygulamaların üzerinde görünmek için izin ister.</string>
+    <string name="pandakit_perm_step_system_overlay_1">Ayarları Aç\'a dokunun ve %1$s uygulamasını bulun.</string>
+    <string name="pandakit_perm_step_system_overlay_2">Diğer uygulamaların üzerinde gösterme iznini açın.</string>
+
+    <string name="pandakit_perm_title_write_settings">Sistem Ayarlarını Değiştir</string>
+    <string name="pandakit_perm_desc_write_settings">%1$s, sistem ayarlarını değiştirmek için izin ister.</string>
+    <string name="pandakit_perm_step_write_settings_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_write_settings_2">%1$s için Sistem ayarlarını değiştirme iznini açın.</string>
+
+    <string name="pandakit_perm_title_install_apps">Bilinmeyen Uygulamaları Yükle</string>
+    <string name="pandakit_perm_desc_install_apps">%1$s, bu kaynaktan uygulama paketleri yüklemek için izin ister.</string>
+    <string name="pandakit_perm_step_install_apps_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_install_apps_2">%1$s için Bu kaynaktan izin ver seçeneğini açın.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">Alarmlar ve Hatırlatıcılar</string>
+    <string name="pandakit_perm_desc_exact_alarm">%1$s, tam zamanlı alarm ve hatırlatıcı kurmak için izin ister.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">%1$s için Alarm ve hatırlatıcı ayarlama iznini açın.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">Tam Ekran Bildirimler</string>
+    <string name="pandakit_perm_desc_full_screen_intent">%1$s, acil tam ekran uyarıları göstermek için izin ister.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">%1$s için tam ekran bildirimlerini etkinleştirin.</string>
+
+    <string name="pandakit_perm_title_notification_listener">Bildirim Erişimi</string>
+    <string name="pandakit_perm_desc_notification_listener">%1$s, gelen bildirimleri okumak ve düzenlemek için bildirim erişimi ister.</string>
+    <string name="pandakit_perm_step_notification_listener_1">Ayarları Aç\'a dokunun ve %1$s seçin.</string>
+    <string name="pandakit_perm_step_notification_listener_2">Bildirim erişimine izin ver seçeneğini açın.</string>
+
+    <string name="pandakit_perm_title_battery_opt">Kısıtlamasız Pil Kullanımı</string>
+    <string name="pandakit_perm_desc_battery_opt">%1$s, arka planda pil kısıtlaması olmadan daha kararlı çalışır.</string>
+    <string name="pandakit_perm_step_battery_opt_1">Aşağıdaki Ayarları Aç\'a dokunun.</string>
+    <string name="pandakit_perm_step_battery_opt_2">%1$s için pil optimizasyonu olmadan çalışmaya izin verin.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">Ayarları Aç\'a dokunun ve İzinler bölümüne girin.</string>
+    <string name="pandakit_perm_step_settings_rationale_2">%1$s için istenen izni etkinleştirin.</string>
+</resources>

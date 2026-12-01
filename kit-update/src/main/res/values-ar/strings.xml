@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">تحديث متاح</string>
+    <string name="pandakit_update_badge_force">تحديث إلزامي</string>
+    <string name="pandakit_update_default_title_flexible">إصدار جديد من %1$s</string>
+    <string name="pandakit_update_default_title_flexible_generic">يتوفر تحديث جديد</string>
+    <string name="pandakit_update_default_title_force">حدِّث %1$s للمتابعة</string>
+    <string name="pandakit_update_default_title_force_generic">يلزم تحديث التطبيق</string>
+    <string name="pandakit_update_default_description_flexible">يتوفر إصدار أحدث يتضمن تحسينات في الأداء وإصلاحات للاستقرار.</string>
+    <string name="pandakit_update_default_description_force">لم يعد هذا الإصدار مدعومًا. يُرجى التحديث إلى أحدث إصدار للمتابعة.</string>
+    <string name="pandakit_update_default_submit">التحديث الآن</string>
+    <string name="pandakit_update_default_cancel">لاحقًا</string>
+    <string name="pandakit_update_whats_new_header">ما الجديد</string>
+    <string name="pandakit_update_version_prefix">الإصدار %1$s</string>
+    <string name="pandakit_update_logo_cd">أيقونة التطبيق</string>
+</resources>

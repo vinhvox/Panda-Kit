@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">अनुमति आवश्यक</string>
+    <string name="pandakit_perm_badge_settings">सेटिंग्स आवश्यक</string>
+    <string name="pandakit_perm_steps_header">सक्षम करने का तरीका:</string>
+    <string name="pandakit_perm_btn_continue">जारी रखें</string>
+    <string name="pandakit_perm_btn_open_settings">सेटिंग्स खोलें</string>
+    <string name="pandakit_perm_btn_cancel">अभी नहीं</string>
+    <string name="pandakit_perm_icon_cd">अनुमति आइकन</string>
+
+    <string name="pandakit_perm_title_notifications">सूचनाओं की अनुमति दें</string>
+    <string name="pandakit_perm_desc_notifications">महत्वपूर्ण अलर्ट भेजने के लिए %1$s को सूचना अनुमति की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_camera">कैमरा एक्सेस दें</string>
+    <string name="pandakit_perm_desc_camera">फ़ोटो लेने या स्कैन करने के लिए %1$s को कैमरा एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_record_audio">माइक्रोफ़ोन एक्सेस दें</string>
+    <string name="pandakit_perm_desc_record_audio">ऑडियो रिकॉर्ड करने के लिए %1$s को माइक्रोफ़ोन एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_read_contacts">संपर्क एक्सेस दें</string>
+    <string name="pandakit_perm_desc_read_contacts">परिचितों से जुड़ने के लिए %1$s को आपके संपर्कों के एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_fine_location">सटीक स्थान की अनुमति दें</string>
+    <string name="pandakit_perm_desc_fine_location">स्थान-आधारित सुविधाओं के लिए %1$s को सटीक स्थान की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_coarse_location">अनुमानित स्थान की अनुमति दें</string>
+    <string name="pandakit_perm_desc_coarse_location">आस-पास के परिणाम दिखाने के लिए %1$s को अनुमानित स्थान की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_media_images">फ़ोटो एक्सेस दें</string>
+    <string name="pandakit_perm_desc_media_images">चित्र चुनने और साझा करने के लिए %1$s को फ़ोटो एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_media_video">वीडियो एक्सेस दें</string>
+    <string name="pandakit_perm_desc_media_video">वीडियो देखने और संपादित करने के लिए %1$s को वीडियो एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_media_visual">फ़ोटो और वीडियो की अनुमति दें</string>
+    <string name="pandakit_perm_desc_media_visual">जारी रखने के लिए %1$s को आपके फ़ोटो और वीडियो के एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_media_audio">ऑडियो एक्सेस दें</string>
+    <string name="pandakit_perm_desc_media_audio">ऑडियो चलाने या आयात करने के लिए %1$s को ऑडियो फ़ाइलों के एक्सेस की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_custom">अनुमति आवश्यक</string>
+    <string name="pandakit_perm_desc_custom">जारी रखने के लिए %1$s को इस अनुमति की आवश्यकता है।</string>
+
+    <string name="pandakit_perm_title_all_files">सभी फ़ाइलों का एक्सेस दें</string>
+    <string name="pandakit_perm_desc_all_files">दस्तावेज़ और फ़ोल्डर प्रबंधित करने के लिए %1$s को सभी फ़ाइलों के एक्सेस की आवश्यकता है।</string>
+    <string name="pandakit_perm_step_all_files_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_all_files_2">%1$s के लिए सभी फ़ाइलें प्रबंधित करने की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_usage_stats">उपयोग डेटा एक्सेस दें</string>
+    <string name="pandakit_perm_desc_usage_stats">ऐप गतिविधि की निगरानी के लिए %1$s को उपयोग एक्सेस की आवश्यकता है।</string>
+    <string name="pandakit_perm_step_usage_stats_1">सेटिंग्स खोलें पर टैप करें और %1$s चुनें।</string>
+    <string name="pandakit_perm_step_usage_stats_2">उपयोग डेटा एक्सेस की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_system_overlay">अन्य ऐप्स के ऊपर दिखाएं</string>
+    <string name="pandakit_perm_desc_system_overlay">फ़्लोटिंग टूल दिखाने के लिए %1$s को अन्य ऐप्स के ऊपर दिखने की अनुमति चाहिए।</string>
+    <string name="pandakit_perm_step_system_overlay_1">सेटिंग्स खोलें पर टैप करें और %1$s खोजें।</string>
+    <string name="pandakit_perm_step_system_overlay_2">अन्य ऐप्स के ऊपर प्रदर्शन की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_write_settings">सिस्टम सेटिंग्स बदलें</string>
+    <string name="pandakit_perm_desc_write_settings">सिस्टम सेटिंग्स समायोजित करने के लिए %1$s को अनुमति की आवश्यकता है।</string>
+    <string name="pandakit_perm_step_write_settings_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_write_settings_2">%1$s के लिए सिस्टम सेटिंग्स बदलने की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_install_apps">अज्ञात ऐप्स इंस्टॉल करें</string>
+    <string name="pandakit_perm_desc_install_apps">ऐप पैकेज इंस्टॉल करने के लिए %1$s को अनुमति की आवश्यकता है।</string>
+    <string name="pandakit_perm_step_install_apps_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_install_apps_2">%1$s के लिए इस स्रोत से अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_exact_alarm">अलार्म और रिमाइंडर</string>
+    <string name="pandakit_perm_desc_exact_alarm">सटीक अलार्म और रिमाइंडर सेट करने के लिए %1$s को अनुमति चाहिए।</string>
+    <string name="pandakit_perm_step_exact_alarm_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_exact_alarm_2">%1$s के लिए अलार्म और रिमाइंडर की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">पूर्ण-स्क्रीन सूचनाएं</string>
+    <string name="pandakit_perm_desc_full_screen_intent">जरूरी पूर्ण-स्क्रीन अलर्ट दिखाने के लिए %1$s को अनुमति चाहिए।</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">%1$s के लिए पूर्ण-स्क्रीन सूचनाएं चालू करें।</string>
+
+    <string name="pandakit_perm_title_notification_listener">सूचना एक्सेस</string>
+    <string name="pandakit_perm_desc_notification_listener">आने वाली सूचनाएं पढ़ने के लिए %1$s को सूचना एक्सेस की आवश्यकता है।</string>
+    <string name="pandakit_perm_step_notification_listener_1">सेटिंग्स खोलें पर टैप करें और %1$s चुनें।</string>
+    <string name="pandakit_perm_step_notification_listener_2">सूचना एक्सेस की अनुमति चालू करें।</string>
+
+    <string name="pandakit_perm_title_battery_opt">असीमित बैटरी उपयोग</string>
+    <string name="pandakit_perm_desc_battery_opt">बैकग्राउंड में बेहतर काम करने के लिए %1$s को बैटरी प्रतिबंध से मुक्त रखें।</string>
+    <string name="pandakit_perm_step_battery_opt_1">नीचे सेटिंग्स खोलें पर टैप करें।</string>
+    <string name="pandakit_perm_step_battery_opt_2">%1$s को बैटरी ऑप्टिमाइज़ेशन के बिना चलने की अनुमति दें।</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">सेटिंग्स खोलें पर टैप करें और अनुमतियां खोलें।</string>
+    <string name="pandakit_perm_step_settings_rationale_2">%1$s के लिए आवश्यक अनुमति चालू करें।</string>
+</resources>

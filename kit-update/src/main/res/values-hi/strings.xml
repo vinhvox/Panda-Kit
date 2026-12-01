@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">अपडेट उपलब्ध है</string>
+    <string name="pandakit_update_badge_force">आवश्यक अपडेट</string>
+    <string name="pandakit_update_default_title_flexible">%1$s का नया संस्करण</string>
+    <string name="pandakit_update_default_title_flexible_generic">नया अपडेट उपलब्ध है</string>
+    <string name="pandakit_update_default_title_force">जारी रखने के लिए %1$s अपडेट करें</string>
+    <string name="pandakit_update_default_title_force_generic">ऐप अपडेट आवश्यक है</string>
+    <string name="pandakit_update_default_description_flexible">बेहतर प्रदर्शन और स्थिरता सुधारों के साथ नया संस्करण तैयार है।</string>
+    <string name="pandakit_update_default_description_force">यह संस्करण अब समर्थित नहीं है। कृपया जारी रखने के लिए नवीनतम संस्करण पर अपडेट करें।</string>
+    <string name="pandakit_update_default_submit">अभी अपडेट करें</string>
+    <string name="pandakit_update_default_cancel">बाद में</string>
+    <string name="pandakit_update_whats_new_header">नया क्या है</string>
+    <string name="pandakit_update_version_prefix">संस्करण %1$s</string>
+    <string name="pandakit_update_logo_cd">ऐप आइकन</string>
+</resources>

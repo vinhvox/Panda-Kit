@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">ข้อเสนอแนะ</string>
+    <string name="pandakit_feedback_title">ช่วยเราปรับปรุง</string>
+    <string name="pandakit_feedback_description">บอกเราว่ามีปัญหาอะไรหรืออยากให้ปรับปรุงตรงไหน</string>
+    <string name="pandakit_feedback_reason_section_label">เราควรปรับปรุงเรื่องใด?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">ช้าหรือกระตุก</string>
+    <string name="pandakit_feedback_reason_too_many_ads">โฆษณามากเกินไป</string>
+    <string name="pandakit_feedback_reason_missing_feature">ขาดฟีเจอร์ที่ต้องการ</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">พบข้อผิดพลาดหรือแอปเด้ง</string>
+    <string name="pandakit_feedback_reason_hard_to_use">ใช้งานยาก</string>
+    <string name="pandakit_feedback_message_hint">ระบุรายละเอียดเพิ่มเติม (ไม่บังคับ)…</string>
+    <string name="pandakit_feedback_device_info_label">แนบข้อมูลการวินิจฉัยอุปกรณ์</string>
+    <string name="pandakit_feedback_submit_btn">ส่งข้อเสนอแนะ</string>
+    <string name="pandakit_feedback_cancel_btn">ยกเลิก</string>
+    <string name="pandakit_feedback_icon_cd">ข้อเสนอแนะ</string>
+</resources>

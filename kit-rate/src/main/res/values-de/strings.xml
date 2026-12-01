@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Wie bewerten Sie %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">Wie bewerten Sie unsere App?</string>
+    <string name="pandakit_rate_title_star_1">Wir schätzen Ihr Feedback.</string>
+    <string name="pandakit_rate_title_star_2">Wir werden Ihr Erlebnis verbessern</string>
+    <string name="pandakit_rate_title_star_3">Wir geben unser Bestes, sie noch besser zu machen.</string>
+    <string name="pandakit_rate_title_star_4">Es freut uns sehr, dass Ihnen unsere App gefällt</string>
+    <string name="pandakit_rate_title_star_5">Wir freuen uns riesig, dass Sie unsere App lieben.</string>
+
+    <string name="pandakit_rate_best_hint">Das Beste für uns :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Bewerten</string>
+    <string name="pandakit_rate_cta_play_store">Bei Google Play bewerten</string>
+    <string name="pandakit_rate_default_cancel">Später</string>
+    <string name="pandakit_rate_close_cd">Bewertungsdialog schließen</string>
+
+    <string name="pandakit_rate_default_title">Wie bewerten Sie %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">Wie bewerten Sie unsere App?</string>
+    <string name="pandakit_rate_default_description">Das Beste für uns :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Bei Google Play bewerten</string>
+
+    <string name="pandakit_rate_star_hint_0">Tippen Sie auf einen Stern</string>
+    <string name="pandakit_rate_star_hint_1">Verbesserungswürdig (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Geht so (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Gut (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Klasse! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Fantastisch! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d von 5 Sternen</string>
+    <string name="pandakit_rate_logo_cd">App-Symbol</string>
+</resources>

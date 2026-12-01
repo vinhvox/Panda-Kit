@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">มีอัปเดตใหม่</string>
+    <string name="pandakit_update_badge_force">จำเป็นต้องอัปเดต</string>
+    <string name="pandakit_update_default_title_flexible">%1$s เวอร์ชันใหม่พร้อมแล้ว</string>
+    <string name="pandakit_update_default_title_flexible_generic">มีเวอร์ชันอัปเดตใหม่</string>
+    <string name="pandakit_update_default_title_force">อัปเดต %1$s เพื่อใช้งานต่อ</string>
+    <string name="pandakit_update_default_title_force_generic">จำเป็นต้องอัปเดตแอป</string>
+    <string name="pandakit_update_default_description_flexible">เวอร์ชันใหม่พร้อมให้ใช้งานแล้ว พร้อมปรับปรุงประสิทธิภาพและความเสถียรให้ดียิ่งขึ้น</string>
+    <string name="pandakit_update_default_description_force">เวอร์ชันปัจจุบันไม่รองรับอีกต่อไป กรุณาอัปเดตเป็นเวอร์ชันล่าสุดเพื่อใช้งานต่อ</string>
+    <string name="pandakit_update_default_submit">อัปเดตเลย</string>
+    <string name="pandakit_update_default_cancel">ไว้ทีหลัง</string>
+    <string name="pandakit_update_whats_new_header">มีอะไรใหม่</string>
+    <string name="pandakit_update_version_prefix">เวอร์ชัน %1$s</string>
+    <string name="pandakit_update_logo_cd">ไอคอนแอปพลิเคชัน</string>
+</resources>

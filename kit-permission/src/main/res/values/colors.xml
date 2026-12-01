@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pandakit_perm_ripple">#330F172A</color>
+
+    <!-- Adaptive tokens (Light default; overridden in values-night) -->
+    <color name="pandakit_perm_surface">#FFFFFFFF</color>
+    <color name="pandakit_perm_border">#1F0F172A</color>
+    <color name="pandakit_perm_icon_frame_bg">#1A2563EB</color>
+    <color name="pandakit_perm_badge_bg">#1F2563EB</color>
+    <color name="pandakit_perm_badge_text">#FF1D4ED8</color>
+    <color name="pandakit_perm_title_text">#FF0F172A</color>
+    <color name="pandakit_perm_desc_text">#FF475569</color>
+    <color name="pandakit_perm_steps_bg">#FFF8FAFC</color>
+    <color name="pandakit_perm_steps_text">#FF334155</color>
+    <color name="pandakit_perm_primary_btn_bg">#FF2563EB</color>
+    <color name="pandakit_perm_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_perm_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_perm_secondary_btn_text">#FF334155</color>
+
+    <!-- Explicit Light palette -->
+    <color name="pandakit_perm_light_surface">#FFFFFFFF</color>
+    <color name="pandakit_perm_light_border">#1F0F172A</color>
+    <color name="pandakit_perm_light_icon_frame_bg">#1A2563EB</color>
+    <color name="pandakit_perm_light_badge_bg">#1F2563EB</color>
+    <color name="pandakit_perm_light_badge_text">#FF1D4ED8</color>
+    <color name="pandakit_perm_light_title_text">#FF0F172A</color>
+    <color name="pandakit_perm_light_desc_text">#FF475569</color>
+    <color name="pandakit_perm_light_steps_bg">#FFF8FAFC</color>
+    <color name="pandakit_perm_light_steps_text">#FF334155</color>
+    <color name="pandakit_perm_light_primary_btn_bg">#FF2563EB</color>
+    <color name="pandakit_perm_light_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_perm_light_secondary_btn_bg">#FFF1F5F9</color>
+    <color name="pandakit_perm_light_secondary_btn_text">#FF334155</color>
+
+    <!-- Explicit Dark palette -->
+    <color name="pandakit_perm_dark_surface">#FF0F172A</color>
+    <color name="pandakit_perm_dark_border">#29FFFFFF</color>
+    <color name="pandakit_perm_dark_icon_frame_bg">#293B82F6</color>
+    <color name="pandakit_perm_dark_badge_bg">#293B82F6</color>
+    <color name="pandakit_perm_dark_badge_text">#FF60A5FA</color>
+    <color name="pandakit_perm_dark_title_text">#FFF8FAFC</color>
+    <color name="pandakit_perm_dark_desc_text">#FFCBD5E1</color>
+    <color name="pandakit_perm_dark_steps_bg">#FF1E293B</color>
+    <color name="pandakit_perm_dark_steps_text">#FFE2E8F0</color>
+    <color name="pandakit_perm_dark_primary_btn_bg">#FF3B82F6</color>
+    <color name="pandakit_perm_dark_primary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_perm_dark_secondary_btn_bg">#FF1E293B</color>
+    <color name="pandakit_perm_dark_secondary_btn_text">#FFE2E8F0</color>
+</resources>

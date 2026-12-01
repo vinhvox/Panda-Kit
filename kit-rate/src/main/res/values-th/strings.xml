@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">คุณให้คะแนน %1$s เท่าไหร่ดี?</string>
+    <string name="pandakit_rate_title_star_0_generic">คุณให้คะแนนแอปของเราเท่าไหร่ดี?</string>
+    <string name="pandakit_rate_title_star_1">เราให้ความสำคัญกับความคิดเห็นของคุณ</string>
+    <string name="pandakit_rate_title_star_2">เราจะพัฒนาประสบการณ์ของคุณให้ดียิ่งขึ้น</string>
+    <string name="pandakit_rate_title_star_3">เรามุ่งมั่นที่จะพัฒนาแอปให้ดียิ่งขึ้นไปอีก</string>
+    <string name="pandakit_rate_title_star_4">ดีใจที่คุณชื่นชอบการใช้งานแอปของเรา</string>
+    <string name="pandakit_rate_title_star_5">ดีใจมากที่ได้ทราบว่าคุณหลงรักแอปของเรา!</string>
+
+    <string name="pandakit_rate_best_hint">กำลังใจที่ดีที่สุดสำหรับเรา :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">ให้คะแนนเรา</string>
+    <string name="pandakit_rate_cta_play_store">ให้คะแนนบน Google Play</string>
+    <string name="pandakit_rate_default_cancel">ไว้ทีหลัง</string>
+    <string name="pandakit_rate_close_cd">ปิดหน้าต่างให้คะแนน</string>
+
+    <string name="pandakit_rate_default_title">คุณให้คะแนน %1$s เท่าไหร่ดี?</string>
+    <string name="pandakit_rate_default_title_generic">คุณให้คะแนนแอปของเราเท่าไหร่ดี?</string>
+    <string name="pandakit_rate_default_description">กำลังใจที่ดีที่สุดสำหรับเรา :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">ให้คะแนนบน Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">แตะดาวเพื่อเลือกคะแนน</string>
+    <string name="pandakit_rate_star_hint_1">ควรปรับปรุง (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">พอใช้ (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">ดี (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">ดีมาก! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">สุดยอดเลย! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d จาก 5 ดาว</string>
+    <string name="pandakit_rate_logo_cd">ไอคอนแอปพลิเคชัน</string>
+</resources>

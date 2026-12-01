@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">كيف تقيّم %1$s؟</string>
+    <string name="pandakit_rate_title_star_0_generic">كيف تقيّم تطبيقنا؟</string>
+    <string name="pandakit_rate_title_star_1">نحن نقدّر ملاحظاتك.</string>
+    <string name="pandakit_rate_title_star_2">سنعمل على تحسين تجربتك</string>
+    <string name="pandakit_rate_title_star_3">نلتزم بجعله أفضل باستمرار.</string>
+    <string name="pandakit_rate_title_star_4">يسعدنا استمتاعك باستخدام تطبيقنا</string>
+    <string name="pandakit_rate_title_star_5">يسعدنا للغاية أنك تحب تطبيقنا!</string>
+
+    <string name="pandakit_rate_best_hint">أفضل تقييم لنا :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">قيّمنا</string>
+    <string name="pandakit_rate_cta_play_store">التقييم على Google Play</string>
+    <string name="pandakit_rate_default_cancel">لاحقًا</string>
+    <string name="pandakit_rate_close_cd">إغلاق نافذة التقييم</string>
+
+    <string name="pandakit_rate_default_title">كيف تقيّم %1$s؟</string>
+    <string name="pandakit_rate_default_title_generic">كيف تقيّم تطبيقنا؟</string>
+    <string name="pandakit_rate_default_description">أفضل تقييم لنا :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">التقييم على Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">اضغط على نجمة للاختيار</string>
+    <string name="pandakit_rate_star_hint_1">يحتاج إلى تحسين (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">مقبول (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">جيد (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">رائع! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">أحببته! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d من 5 نجوم</string>
+    <string name="pandakit_rate_logo_cd">أيقونة التطبيق</string>
+</resources>

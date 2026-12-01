@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">意見回饋</string>
+    <string name="pandakit_feedback_title">協助我們改進</string>
+    <string name="pandakit_feedback_description">請告訴我們遇到的問題或希望改進的地方。</string>
+    <string name="pandakit_feedback_reason_section_label">我們可以改進哪些部分？</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">速度慢或卡頓</string>
+    <string name="pandakit_feedback_reason_too_many_ads">廣告太多</string>
+    <string name="pandakit_feedback_reason_missing_feature">缺少功能</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">錯誤或閃退</string>
+    <string name="pandakit_feedback_reason_hard_to_use">不易使用</string>
+    <string name="pandakit_feedback_message_hint">分享更多細節（選填）…</string>
+    <string name="pandakit_feedback_device_info_label">包含裝置診斷資訊</string>
+    <string name="pandakit_feedback_submit_btn">傳送回饋</string>
+    <string name="pandakit_feedback_cancel_btn">取消</string>
+    <string name="pandakit_feedback_icon_cd">意見回饋</string>
+</resources>

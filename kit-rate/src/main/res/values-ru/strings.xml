@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Как вы оцените %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">Как вы оцените наше приложение?</string>
+    <string name="pandakit_rate_title_star_1">Мы ценим ваш отзыв.</string>
+    <string name="pandakit_rate_title_star_2">Мы сделаем приложение удобнее для вас</string>
+    <string name="pandakit_rate_title_star_3">Мы стараемся сделать его ещё лучше.</string>
+    <string name="pandakit_rate_title_star_4">Мы рады, что вам нравится наше приложение</string>
+    <string name="pandakit_rate_title_star_5">Мы счастливы знать, что вы любите наше приложение!</string>
+
+    <string name="pandakit_rate_best_hint">Лучшая оценка для нас :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Оценить</string>
+    <string name="pandakit_rate_cta_play_store">Оценить в Google Play</string>
+    <string name="pandakit_rate_default_cancel">Позже</string>
+    <string name="pandakit_rate_close_cd">Закрыть окно оценки</string>
+
+    <string name="pandakit_rate_default_title">Как вы оцените %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">Как вы оцените наше приложение?</string>
+    <string name="pandakit_rate_default_description">Лучшая оценка для нас :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Оценить в Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Нажмите на звезду для выбора</string>
+    <string name="pandakit_rate_star_hint_1">Нужно улучшить (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Нормально (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Хорошо (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Отлично! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Супер! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d из 5 звёзд</string>
+    <string name="pandakit_rate_logo_cd">Значок приложения</string>
+</resources>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">Требуется разрешение</string>
+    <string name="pandakit_perm_badge_settings">Требуются настройки</string>
+    <string name="pandakit_perm_steps_header">Как включить:</string>
+    <string name="pandakit_perm_btn_continue">Продолжить</string>
+    <string name="pandakit_perm_btn_open_settings">Открыть настройки</string>
+    <string name="pandakit_perm_btn_cancel">Не сейчас</string>
+    <string name="pandakit_perm_icon_cd">Значок разрешения</string>
+
+    <string name="pandakit_perm_title_notifications">Разрешить уведомления</string>
+    <string name="pandakit_perm_desc_notifications">Приложению %1$s нужно разрешение на уведомления для отправки важных оповещений.</string>
+
+    <string name="pandakit_perm_title_camera">Разрешить доступ к камере</string>
+    <string name="pandakit_perm_desc_camera">Приложению %1$s нужен доступ к камере для съёмки и сканирования.</string>
+
+    <string name="pandakit_perm_title_record_audio">Разрешить доступ к микрофону</string>
+    <string name="pandakit_perm_desc_record_audio">Приложению %1$s нужен доступ к микрофону для записи звука.</string>
+
+    <string name="pandakit_perm_title_read_contacts">Разрешить доступ к контактам</string>
+    <string name="pandakit_perm_desc_read_contacts">Приложению %1$s нужен доступ к контактам для связи с близкими.</string>
+
+    <string name="pandakit_perm_title_fine_location">Разрешить точное местоположение</string>
+    <string name="pandakit_perm_desc_fine_location">Приложению %1$s нужно точное местоположение для геолокационных функций.</string>
+
+    <string name="pandakit_perm_title_coarse_location">Разрешить примерное местоположение</string>
+    <string name="pandakit_perm_desc_coarse_location">Приложению %1$s нужно примерное местоположение для показа ближайших результатов.</string>
+
+    <string name="pandakit_perm_title_media_images">Разрешить доступ к фото</string>
+    <string name="pandakit_perm_desc_media_images">Приложению %1$s нужен доступ к вашим фото для выбора и отправки изображений.</string>
+
+    <string name="pandakit_perm_title_media_video">Разрешить доступ к видео</string>
+    <string name="pandakit_perm_desc_media_video">Приложению %1$s нужен доступ к видео для просмотра и редактирования.</string>
+
+    <string name="pandakit_perm_title_media_visual">Разрешить фото и видео</string>
+    <string name="pandakit_perm_desc_media_visual">Приложению %1$s нужен доступ к вашим фото и видео для продолжения.</string>
+
+    <string name="pandakit_perm_title_media_audio">Разрешить доступ к аудио</string>
+    <string name="pandakit_perm_desc_media_audio">Приложению %1$s нужен доступ к аудиофайлам для воспроизведения и импорта.</string>
+
+    <string name="pandakit_perm_title_custom">Требуется разрешение</string>
+    <string name="pandakit_perm_desc_custom">Приложению %1$s нужно это разрешение для продолжения.</string>
+
+    <string name="pandakit_perm_title_all_files">Доступ ко всем файлам</string>
+    <string name="pandakit_perm_desc_all_files">Приложению %1$s нужен полный доступ к файлам для управления документами.</string>
+    <string name="pandakit_perm_step_all_files_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_all_files_2">Включите доступ к управлению всеми файлами для %1$s.</string>
+
+    <string name="pandakit_perm_title_usage_stats">Доступ к статистике использования</string>
+    <string name="pandakit_perm_desc_usage_stats">Приложению %1$s нужен доступ к статистике использования приложений.</string>
+    <string name="pandakit_perm_step_usage_stats_1">Нажмите «Открыть настройки» и выберите %1$s.</string>
+    <string name="pandakit_perm_step_usage_stats_2">Включите разрешение доступа к данным использования.</string>
+
+    <string name="pandakit_perm_title_system_overlay">Поверх других приложений</string>
+    <string name="pandakit_perm_desc_system_overlay">Приложению %1$s нужно разрешение на отображение поверх других окон.</string>
+    <string name="pandakit_perm_step_system_overlay_1">Нажмите «Открыть настройки» и найдите %1$s.</string>
+    <string name="pandakit_perm_step_system_overlay_2">Включите отображение поверх других приложений.</string>
+
+    <string name="pandakit_perm_title_write_settings">Изменение системных настроек</string>
+    <string name="pandakit_perm_desc_write_settings">Приложению %1$s нужно разрешение на изменение системных настроек.</string>
+    <string name="pandakit_perm_step_write_settings_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_write_settings_2">Разрешите изменение системных настроек для %1$s.</string>
+
+    <string name="pandakit_perm_title_install_apps">Установка неизвестных приложений</string>
+    <string name="pandakit_perm_desc_install_apps">Приложению %1$s нужно разрешение на установку пакетов приложений.</string>
+    <string name="pandakit_perm_step_install_apps_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_install_apps_2">Включите «Разрешить из этого источника» для %1$s.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">Будильники и напоминания</string>
+    <string name="pandakit_perm_desc_exact_alarm">Приложению %1$s нужно разрешение на точные будильники и напоминания.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">Включите разрешение будильников и напоминаний для %1$s.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">Полноэкранные уведомления</string>
+    <string name="pandakit_perm_desc_full_screen_intent">Приложению %1$s нужно разрешение на срочные полноэкранные оповещения.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">Включите полноэкранные уведомления для %1$s.</string>
+
+    <string name="pandakit_perm_title_notification_listener">Доступ к уведомлениям</string>
+    <string name="pandakit_perm_desc_notification_listener">Приложению %1$s нужен доступ для чтения входящих уведомлений.</string>
+    <string name="pandakit_perm_step_notification_listener_1">Нажмите «Открыть настройки» и выберите %1$s.</string>
+    <string name="pandakit_perm_step_notification_listener_2">Включите доступ к уведомлениям.</string>
+
+    <string name="pandakit_perm_title_battery_opt">Работа без ограничений батареи</string>
+    <string name="pandakit_perm_desc_battery_opt">%1$s работает стабильнее без ограничений оптимизации батареи.</string>
+    <string name="pandakit_perm_step_battery_opt_1">Нажмите «Открыть настройки» ниже.</string>
+    <string name="pandakit_perm_step_battery_opt_2">Разрешите %1$s работу без оптимизации батареи.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">Нажмите «Открыть настройки» и перейдите в «Разрешения».</string>
+    <string name="pandakit_perm_step_settings_rationale_2">Включите нужное разрешение для %1$s.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Como você avalia o %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">Como você avalia nosso app?</string>
+    <string name="pandakit_rate_title_star_1">Valorizamos o seu feedback.</string>
+    <string name="pandakit_rate_title_star_2">Vamos melhorar a sua experiência</string>
+    <string name="pandakit_rate_title_star_3">Estamos dedicados a deixá-lo ainda melhor.</string>
+    <string name="pandakit_rate_title_star_4">Ficamos felizes que você goste do nosso app</string>
+    <string name="pandakit_rate_title_star_5">Ficamos muito felizes em saber que você ama nosso app.</string>
+
+    <string name="pandakit_rate_best_hint">A melhor nota para nós :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Avaliar</string>
+    <string name="pandakit_rate_cta_play_store">Avaliar no Google Play</string>
+    <string name="pandakit_rate_default_cancel">Mais tarde</string>
+    <string name="pandakit_rate_close_cd">Fechar janela de avaliação</string>
+
+    <string name="pandakit_rate_default_title">Como você avalia o %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">Como você avalia nosso app?</string>
+    <string name="pandakit_rate_default_description">A melhor nota para nós :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Avaliar no Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Toque em uma estrela para selecionar</string>
+    <string name="pandakit_rate_star_hint_1">Precisa melhorar (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Razoável (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Bom (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Ótimo! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">Adorei! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d de 5 estrelas</string>
+    <string name="pandakit_rate_logo_cd">Ícone do aplicativo</string>
+</resources>

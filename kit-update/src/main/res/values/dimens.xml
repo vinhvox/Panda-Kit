@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pandakit_update_dialog_corner_radius">24dp</dimen>
+    <dimen name="pandakit_update_dialog_border_width">0.5dp</dimen>
+    <dimen name="pandakit_update_dialog_max_width">380dp</dimen>
+    <dimen name="pandakit_update_dialog_min_width">280dp</dimen>
+    <dimen name="pandakit_update_dialog_horizontal_margin">16dp</dimen>
+    <dimen name="pandakit_update_card_padding_horizontal">20dp</dimen>
+    <dimen name="pandakit_update_card_padding_top">26dp</dimen>
+    <dimen name="pandakit_update_card_padding_bottom">20dp</dimen>
+    <dimen name="pandakit_update_logo_frame_size">68dp</dimen>
+    <dimen name="pandakit_update_logo_frame_radius">18dp</dimen>
+    <dimen name="pandakit_update_logo_size">52dp</dimen>
+    <dimen name="pandakit_update_badge_corner_radius">100dp</dimen>
+    <dimen name="pandakit_update_badge_icon_size">14dp</dimen>
+    <dimen name="pandakit_update_whats_new_corner_radius">14dp</dimen>
+    <dimen name="pandakit_update_button_corner_radius">14dp</dimen>
+    <dimen name="pandakit_update_button_min_height">48dp</dimen>
+</resources>

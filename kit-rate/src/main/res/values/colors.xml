@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive semantic tokens (Light default; overridden in values-night) -->
+    <color name="pandakit_rate_surface">#FFFFFFFF</color>
+    <color name="pandakit_rate_border">#180C142F</color>
+    <color name="pandakit_rate_logo_frame">#00000000</color>
+    <color name="pandakit_rate_text_primary">#FF0C142F</color>
+    <color name="pandakit_rate_text_secondary">#FF0FA6C2</color>
+    <color name="pandakit_rate_star_status_text">#FF64748B</color>
+    <color name="pandakit_rate_primary_cta_bg">#FF07D0FF</color>
+    <color name="pandakit_rate_primary_cta_mid_bg">#FF477EFF</color>
+    <color name="pandakit_rate_primary_cta_end_bg">#FF7F2EFF</color>
+    <color name="pandakit_rate_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_primary_cta_disabled_bg">#FF94A3B8</color>
+    <color name="pandakit_rate_secondary_btn_bg">#E6555555</color>
+    <color name="pandakit_rate_secondary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_rate_ripple_secondary">#33FFFFFF</color>
+    <color name="pandakit_rate_star_filled">#FFFFC709</color>
+    <color name="pandakit_rate_star_outline">#FFB8BEC9</color>
+
+    <!-- Explicit Light palette tokens for RateThemeMode.LIGHT / SYSTEM -->
+    <color name="pandakit_rate_light_surface">#FFFFFFFF</color>
+    <color name="pandakit_rate_light_border">#180C142F</color>
+    <color name="pandakit_rate_light_logo_frame">#00000000</color>
+    <color name="pandakit_rate_light_text_primary">#FF0C142F</color>
+    <color name="pandakit_rate_light_text_secondary">#FF0FA6C2</color>
+    <color name="pandakit_rate_light_star_status_text">#FF64748B</color>
+    <color name="pandakit_rate_light_primary_cta_bg">#FF07D0FF</color>
+    <color name="pandakit_rate_light_primary_cta_mid_bg">#FF477EFF</color>
+    <color name="pandakit_rate_light_primary_cta_end_bg">#FF7F2EFF</color>
+    <color name="pandakit_rate_light_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_light_primary_cta_disabled_bg">#FF94A3B8</color>
+    <color name="pandakit_rate_light_secondary_btn_bg">#E6555555</color>
+    <color name="pandakit_rate_light_secondary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_light_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_rate_light_ripple_secondary">#33FFFFFF</color>
+    <color name="pandakit_rate_light_star_outline">#FF94A3B8</color>
+
+    <!-- Explicit Dark palette tokens matching Rate.png 1:1 (Default RateThemeMode.DARK) -->
+    <color name="pandakit_rate_dark_surface">#FF0C142F</color>
+    <color name="pandakit_rate_dark_border">#00000000</color>
+    <color name="pandakit_rate_dark_logo_frame">#00000000</color>
+    <color name="pandakit_rate_dark_text_primary">#FFFFFFFF</color>
+    <color name="pandakit_rate_dark_text_secondary">#FF18C4DC</color>
+    <color name="pandakit_rate_dark_star_status_text">#FF18C4DC</color>
+    <color name="pandakit_rate_dark_primary_cta_bg">#FF07D0FF</color>
+    <color name="pandakit_rate_dark_primary_cta_mid_bg">#FF477EFF</color>
+    <color name="pandakit_rate_dark_primary_cta_end_bg">#FF7F2EFF</color>
+    <color name="pandakit_rate_dark_primary_cta_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_dark_primary_cta_disabled_bg">#FF334155</color>
+    <color name="pandakit_rate_dark_secondary_btn_bg">#E6555555</color>
+    <color name="pandakit_rate_dark_secondary_btn_text">#FFFFFFFF</color>
+    <color name="pandakit_rate_dark_ripple_primary">#33FFFFFF</color>
+    <color name="pandakit_rate_dark_ripple_secondary">#33FFFFFF</color>
+    <color name="pandakit_rate_dark_star_outline">#FFB8BEC9</color>
+</resources>

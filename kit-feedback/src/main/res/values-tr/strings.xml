@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">Geri bildirim</string>
+    <string name="pandakit_feedback_title">Geliştirmemize yardımcı olun</string>
+    <string name="pandakit_feedback_description">Neyin yanlış gittiğini veya sizin için neleri iyileştirebileceğimizi anlatın.</string>
+    <string name="pandakit_feedback_reason_section_label">Neyi iyileştirebiliriz?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">Yavaş veya takılıyor</string>
+    <string name="pandakit_feedback_reason_too_many_ads">Çok fazla reklam</string>
+    <string name="pandakit_feedback_reason_missing_feature">Eksik özellik</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">Hata veya çökme</string>
+    <string name="pandakit_feedback_reason_hard_to_use">Kullanımı zor</string>
+    <string name="pandakit_feedback_message_hint">Daha fazla ayrıntı paylaşın (isteğe bağlı)…</string>
+    <string name="pandakit_feedback_device_info_label">Cihaz tanılamasını dahil et</string>
+    <string name="pandakit_feedback_submit_btn">Geri bildirim gönder</string>
+    <string name="pandakit_feedback_cancel_btn">İptal</string>
+    <string name="pandakit_feedback_icon_cd">Geri bildirim</string>
+</resources>

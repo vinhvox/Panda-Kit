@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_update_badge_flexible">Güncelleme Mevcut</string>
+    <string name="pandakit_update_badge_force">Zorunlu Güncelleme</string>
+    <string name="pandakit_update_default_title_flexible">%1$s için yeni sürüm</string>
+    <string name="pandakit_update_default_title_flexible_generic">Yeni Güncelleme Mevcut</string>
+    <string name="pandakit_update_default_title_force">Devam etmek için %1$s uygulamasını güncelleyin</string>
+    <string name="pandakit_update_default_title_force_generic">Uygulama Güncellemesi Gerekli</string>
+    <string name="pandakit_update_default_description_flexible">Performans iyileştirmeleri ve kararlılık düzeltmeleri içeren yeni bir sürüm hazır.</string>
+    <string name="pandakit_update_default_description_force">Bu sürüm artık desteklenmiyor. Devam etmek için lütfen en son sürüme güncelleyin.</string>
+    <string name="pandakit_update_default_submit">Şimdi Güncelle</string>
+    <string name="pandakit_update_default_cancel">Daha Sonra</string>
+    <string name="pandakit_update_whats_new_header">Yenilikler</string>
+    <string name="pandakit_update_version_prefix">Sürüm %1$s</string>
+    <string name="pandakit_update_logo_cd">Uygulama simgesi</string>
+</resources>

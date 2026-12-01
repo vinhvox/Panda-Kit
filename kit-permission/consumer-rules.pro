@@ -1,0 +1,27 @@
+# Keep public Panda Permission contracts intact when consumed by minified R8 host apps.
+-keep class com.panda.kit.permission.PandaPermission { *; }
+-keep interface com.panda.kit.permission.PandaPermissionController { *; }
+-keep interface com.panda.kit.permission.PandaPermissionType { *; }
+-keep class com.panda.kit.permission.PandaPermissionType$* { *; }
+-keep class com.panda.kit.permission.PandaPermissionConfig { *; }
+-keep class com.panda.kit.permission.PandaPermissionConfig$Builder { *; }
+-keep class com.panda.kit.permission.PandaPermissionConfig$Companion { *; }
+-keep class com.panda.kit.permission.PandaPermissionConfigKt { *; }
+-keep class com.panda.kit.permission.PandaPermissionStyle { *; }
+-keep class com.panda.kit.permission.PandaPermissionStyle$Companion { *; }
+-keep class com.panda.kit.permission.PermissionDialogContent { *; }
+-keep class com.panda.kit.permission.PermissionResult { *; }
+-keep class com.panda.kit.permission.MultiPermissionResult { *; }
+-keep class com.panda.kit.permission.PermissionUiState { *; }
+-keep class com.panda.kit.permission.PermissionUiActions { *; }
+-keep class com.panda.kit.permission.PandaPermissionCallbacks { *; }
+-keep interface com.panda.kit.permission.PermissionEvent { *; }
+-keep class com.panda.kit.permission.PermissionEvent$* { *; }
+-keep interface com.panda.kit.permission.PandaPermissionListener { *; }
+-keep interface com.panda.kit.permission.PandaPermissionXmlBinder { *; }
+-keep interface com.panda.kit.permission.PandaPermissionDialogRenderer { *; }
+-keep enum com.panda.kit.permission.PermissionStatus { *; }
+-keep enum com.panda.kit.permission.DisclosurePolicy { *; }
+-keep enum com.panda.kit.permission.PermissionThemeMode { *; }
+-keep enum com.panda.kit.permission.PermissionDismissSource { *; }
+-keep enum com.panda.kit.permission.PermissionDialogStep { *; }

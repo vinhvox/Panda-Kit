@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">意见反馈</string>
+    <string name="pandakit_feedback_title">帮助我们改进</string>
+    <string name="pandakit_feedback_description">请告诉我们遇到的问题或希望改进的地方。</string>
+    <string name="pandakit_feedback_reason_section_label">我们可以改进哪些方面？</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">运行缓慢或卡顿</string>
+    <string name="pandakit_feedback_reason_too_many_ads">广告太多</string>
+    <string name="pandakit_feedback_reason_missing_feature">缺少功能</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">错误或闪退</string>
+    <string name="pandakit_feedback_reason_hard_to_use">操作复杂</string>
+    <string name="pandakit_feedback_message_hint">填写更多详情（可选）…</string>
+    <string name="pandakit_feedback_device_info_label">附带设备诊断信息</string>
+    <string name="pandakit_feedback_submit_btn">发送反馈</string>
+    <string name="pandakit_feedback_cancel_btn">取消</string>
+    <string name="pandakit_feedback_icon_cd">意见反馈</string>
+</resources>

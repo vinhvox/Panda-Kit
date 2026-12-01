@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">Comment évaluez-vous %1$s ?</string>
+    <string name="pandakit_rate_title_star_0_generic">Comment évaluez-vous notre application ?</string>
+    <string name="pandakit_rate_title_star_1">Vos retours comptent beaucoup pour nous.</string>
+    <string name="pandakit_rate_title_star_2">Nous allons améliorer votre expérience</string>
+    <string name="pandakit_rate_title_star_3">Nous nous engageons à la rendre encore meilleure.</string>
+    <string name="pandakit_rate_title_star_4">Nous sommes ravis que notre application vous plaise</string>
+    <string name="pandakit_rate_title_star_5">Nous sommes ravis de savoir que vous adorez notre application.</string>
+
+    <string name="pandakit_rate_best_hint">La meilleure note possible :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Nous noter</string>
+    <string name="pandakit_rate_cta_play_store">Noter sur Google Play</string>
+    <string name="pandakit_rate_default_cancel">Plus tard</string>
+    <string name="pandakit_rate_close_cd">Fermer la fenêtre d\'évaluation</string>
+
+    <string name="pandakit_rate_default_title">Comment évaluez-vous %1$s ?</string>
+    <string name="pandakit_rate_default_title_generic">Comment évaluez-vous notre application ?</string>
+    <string name="pandakit_rate_default_description">La meilleure note possible :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Noter sur Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Appuyez sur une étoile pour choisir</string>
+    <string name="pandakit_rate_star_hint_1">À améliorer (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Passable (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Bien (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">Super ! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">J\'adore ! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d sur 5 étoiles</string>
+    <string name="pandakit_rate_logo_cd">Icône de l\'application</string>
+</resources>

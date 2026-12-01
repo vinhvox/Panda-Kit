@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_rate_title_star_0">¿Cómo calificarías %1$s?</string>
+    <string name="pandakit_rate_title_star_0_generic">¿Cómo calificarías nuestra app?</string>
+    <string name="pandakit_rate_title_star_1">Valoramos tus comentarios.</string>
+    <string name="pandakit_rate_title_star_2">Mejoraremos tu experiencia</string>
+    <string name="pandakit_rate_title_star_3">Nos comprometemos a hacerla aún mejor.</string>
+    <string name="pandakit_rate_title_star_4">Nos alegra que disfrutes nuestra app</string>
+    <string name="pandakit_rate_title_star_5">¡Nos encanta saber que amas nuestra app!</string>
+
+    <string name="pandakit_rate_best_hint">Lo mejor que podemos recibir :\"&gt;</string>
+    <string name="pandakit_rate_cta_feedback">Califícanos</string>
+    <string name="pandakit_rate_cta_play_store">Calificar en Google Play</string>
+    <string name="pandakit_rate_default_cancel">Más tarde</string>
+    <string name="pandakit_rate_close_cd">Cerrar diálogo de calificación</string>
+
+    <string name="pandakit_rate_default_title">¿Cómo calificarías %1$s?</string>
+    <string name="pandakit_rate_default_title_generic">¿Cómo calificarías nuestra app?</string>
+    <string name="pandakit_rate_default_description">Lo mejor que podemos recibir :\"&gt;</string>
+    <string name="pandakit_rate_default_submit">Calificar en Google Play</string>
+
+    <string name="pandakit_rate_star_hint_0">Toca una estrella para elegir</string>
+    <string name="pandakit_rate_star_hint_1">Necesita mejorar (1/5)</string>
+    <string name="pandakit_rate_star_hint_2">Regular (2/5)</string>
+    <string name="pandakit_rate_star_hint_3">Buena (3/5)</string>
+    <string name="pandakit_rate_star_hint_4">¡Muy buena! (4/5)</string>
+    <string name="pandakit_rate_star_hint_5">¡Me encanta! (5/5)</string>
+
+    <string name="pandakit_rate_star_cd">%1$d de 5 estrellas</string>
+    <string name="pandakit_rate_logo_cd">Icono de la aplicación</string>
+</resources>

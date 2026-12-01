@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_feedback_badge_rating">★ %1$d/5</string>
+    <string name="pandakit_feedback_badge_default">Avis</string>
+    <string name="pandakit_feedback_title">Aidez-nous à nous améliorer</string>
+    <string name="pandakit_feedback_description">Dites-nous ce qui n’a pas fonctionné ou ce que nous pouvons améliorer.</string>
+    <string name="pandakit_feedback_reason_section_label">Que pouvons-nous améliorer ?</string>
+    <string name="pandakit_feedback_reason_slow_or_lag">Lent ou saccadé</string>
+    <string name="pandakit_feedback_reason_too_many_ads">Trop de publicités</string>
+    <string name="pandakit_feedback_reason_missing_feature">Fonctionnalité manquante</string>
+    <string name="pandakit_feedback_reason_bug_or_crash">Bug ou plantage</string>
+    <string name="pandakit_feedback_reason_hard_to_use">Difficile à utiliser</string>
+    <string name="pandakit_feedback_message_hint">Partagez plus de détails (facultatif)…</string>
+    <string name="pandakit_feedback_device_info_label">Inclure les diagnostics de l’appareil</string>
+    <string name="pandakit_feedback_submit_btn">Envoyer l’avis</string>
+    <string name="pandakit_feedback_cancel_btn">Annuler</string>
+    <string name="pandakit_feedback_icon_cd">Avis</string>
+</resources>

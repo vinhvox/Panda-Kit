@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pandakit_perm_badge_disclosure">مطلوب إذن</string>
+    <string name="pandakit_perm_badge_settings">تتطلب الإعدادات</string>
+    <string name="pandakit_perm_steps_header">كيفية التفعيل:</string>
+    <string name="pandakit_perm_btn_continue">متابعة</string>
+    <string name="pandakit_perm_btn_open_settings">فتح الإعدادات</string>
+    <string name="pandakit_perm_btn_cancel">ليس الآن</string>
+    <string name="pandakit_perm_icon_cd">أيقونة الإذن</string>
+
+    <string name="pandakit_perm_title_notifications">السماح بالإشعارات</string>
+    <string name="pandakit_perm_desc_notifications">يحتاج %1$s إلى إذن الإشعارات لإرسال التنبيهات المهمة إليك.</string>
+
+    <string name="pandakit_perm_title_camera">السماح بالوصول إلى الكاميرا</string>
+    <string name="pandakit_perm_desc_camera">يحتاج %1$s إلى الوصول إلى الكاميرا لالتقاط الصور أو المسح الضوئي.</string>
+
+    <string name="pandakit_perm_title_record_audio">السماح بالوصول إلى الميكروفون</string>
+    <string name="pandakit_perm_desc_record_audio">يحتاج %1$s إلى الوصول إلى الميكروفون لتسجيل الصوت.</string>
+
+    <string name="pandakit_perm_title_read_contacts">السماح بالوصول إلى جهات الاتصال</string>
+    <string name="pandakit_perm_desc_read_contacts">يحتاج %1$s إلى الوصول إلى جهات اتصالك لمساعدتك على التواصل.</string>
+
+    <string name="pandakit_perm_title_fine_location">السماح بالموقع الدقيق</string>
+    <string name="pandakit_perm_desc_fine_location">يحتاج %1$s إلى موقعك الدقيق لتقديم ميزات تعتمد على الموقع.</string>
+
+    <string name="pandakit_perm_title_coarse_location">السماح بالموقع التقريبي</string>
+    <string name="pandakit_perm_desc_coarse_location">يحتاج %1$s إلى موقعك التقريبي لعرض النتائج القريبة.</string>
+
+    <string name="pandakit_perm_title_media_images">السماح بالوصول إلى الصور</string>
+    <string name="pandakit_perm_desc_media_images">يحتاج %1$s إلى الوصول إلى صورك لاختيار الصور ومشاركتها.</string>
+
+    <string name="pandakit_perm_title_media_video">السماح بالوصول إلى الفيديو</string>
+    <string name="pandakit_perm_desc_media_video">يحتاج %1$s إلى الوصول إلى مقاطع الفيديو لعرضها وتعديلها.</string>
+
+    <string name="pandakit_perm_title_media_visual">السماح بالصور والفيديو</string>
+    <string name="pandakit_perm_desc_media_visual">يحتاج %1$s إلى الوصول إلى الصور ومقاطع الفيديو للمتابعة.</string>
+
+    <string name="pandakit_perm_title_media_audio">السماح بالوصول إلى الصوت</string>
+    <string name="pandakit_perm_desc_media_audio">يحتاج %1$s إلى الوصول إلى الملفات الصوتية للتشغيل أو الاستيراد.</string>
+
+    <string name="pandakit_perm_title_custom">إذن مطلوب</string>
+    <string name="pandakit_perm_desc_custom">يحتاج %1$s إلى هذا الإذن للمتابعة.</string>
+
+    <string name="pandakit_perm_title_all_files">السماح بالوصول إلى جميع الملفات</string>
+    <string name="pandakit_perm_desc_all_files">يحتاج %1$s إلى وصول كامل للملفات لإدارة المستندات والمجلدات.</string>
+    <string name="pandakit_perm_step_all_files_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_all_files_2">فعّل السماح بإدارة جميع الملفات لتطبيق %1$s.</string>
+
+    <string name="pandakit_perm_title_usage_stats">السماح بالوصول إلى بيانات الاستخدام</string>
+    <string name="pandakit_perm_desc_usage_stats">يحتاج %1$s إلى الوصول لبيانات الاستخدام لمراقبة نشاط التطبيقات.</string>
+    <string name="pandakit_perm_step_usage_stats_1">اضغط على فتح الإعدادات واختر %1$s.</string>
+    <string name="pandakit_perm_step_usage_stats_2">فعّل السماح بالوصول إلى بيانات الاستخدام.</string>
+
+    <string name="pandakit_perm_title_system_overlay">العرض فوق التطبيقات الأخرى</string>
+    <string name="pandakit_perm_desc_system_overlay">يحتاج %1$s إلى إذن الظهور فوق التطبيقات الأخرى للأدوات العائمة.</string>
+    <string name="pandakit_perm_step_system_overlay_1">اضغط على فتح الإعدادات وابحث عن %1$s.</string>
+    <string name="pandakit_perm_step_system_overlay_2">فعّل السماح بالعرض فوق التطبيقات الأخرى.</string>
+
+    <string name="pandakit_perm_title_write_settings">تعديل إعدادات النظام</string>
+    <string name="pandakit_perm_desc_write_settings">يحتاج %1$s إلى إذن لتعديل إعدادات النظام مثل السطوع.</string>
+    <string name="pandakit_perm_step_write_settings_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_write_settings_2">فعّل السماح بتعديل إعدادات النظام لتطبيق %1$s.</string>
+
+    <string name="pandakit_perm_title_install_apps">تثبيت التطبيقات غير المعروفة</string>
+    <string name="pandakit_perm_desc_install_apps">يحتاج %1$s إلى إذن لتثبيت حزم التطبيقات من هذا المصدر.</string>
+    <string name="pandakit_perm_step_install_apps_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_install_apps_2">فعّل السماح من هذا المصدر لتطبيق %1$s.</string>
+
+    <string name="pandakit_perm_title_exact_alarm">التنبيهات والتذكيرات</string>
+    <string name="pandakit_perm_desc_exact_alarm">يحتاج %1$s إلى إذن لجدولة التنبيهات والتذكيرات بدقة.</string>
+    <string name="pandakit_perm_step_exact_alarm_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_exact_alarm_2">فعّل السماح بضبط المنبهات والتذكيرات لتطبيق %1$s.</string>
+
+    <string name="pandakit_perm_title_full_screen_intent">إشعارات ملء الشاشة</string>
+    <string name="pandakit_perm_desc_full_screen_intent">يحتاج %1$s إلى إذن لإظهار التنبيهات العاجلة بملء الشاشة.</string>
+    <string name="pandakit_perm_step_full_screen_intent_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_full_screen_intent_2">فعّل إشعارات ملء الشاشة لتطبيق %1$s.</string>
+
+    <string name="pandakit_perm_title_notification_listener">الوصول إلى الإشعارات</string>
+    <string name="pandakit_perm_desc_notification_listener">يحتاج %1$s إلى إذن لقراءة وتنظيم الإشعارات الواردة.</string>
+    <string name="pandakit_perm_step_notification_listener_1">اضغط على فتح الإعدادات واختر %1$s.</string>
+    <string name="pandakit_perm_step_notification_listener_2">فعّل السماح بالوصول إلى الإشعارات.</string>
+
+    <string name="pandakit_perm_title_battery_opt">استخدام البطارية دون قيود</string>
+    <string name="pandakit_perm_desc_battery_opt">يعمل %1$s بشكل أفضل دون قيود تحسين البطارية في الخلفية.</string>
+    <string name="pandakit_perm_step_battery_opt_1">اضغط على فتح الإعدادات أدناه.</string>
+    <string name="pandakit_perm_step_battery_opt_2">اسمح لتطبيق %1$s بالعمل دون تحسين البطارية.</string>
+
+    <string name="pandakit_perm_step_settings_rationale_1">اضغط على فتح الإعدادات ثم افتح الأذونات.</string>
+    <string name="pandakit_perm_step_settings_rationale_2">فعّل الإذن المطلوب لتطبيق %1$s.</string>
+</resources>
