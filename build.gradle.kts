@@ -1,5 +1,8 @@
+import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
+
 plugins {
     alias(libs.plugins.pandakit.library) apply false
+    alias(libs.plugins.pandakit.publishing) apply false
 }
 
 val publishedLibraryModules = listOf(
@@ -28,14 +31,20 @@ val testPublishedModules = tasks.register("testPublishedModules") {
     dependsOn(publishedLibraryModules.map { ":$it:testDebugUnitTest" })
 }
 
-tasks.register("publishRelease") {
+val publishToGitHubPackages = tasks.register("publishToGitHubPackages") {
     group = "publishing"
-    description = "Tests then publishes all Panda Kit artifacts and BOM to GitHub Packages."
-    dependsOn(testPublishedModules)
+    description = "Publishes all Panda Kit artifacts and BOM directly to GitHub Packages."
     dependsOn(allPublishedModules.map { ":$it:publishAllPublicationsToGitHubPackagesRepository" })
 }
 
+tasks.register("publishRelease") {
+    group = "publishing"
+    description = "Tests then publishes all Panda Kit artifacts and BOM to GitHub Packages."
+    dependsOn(testPublishedModules, publishToGitHubPackages)
+}
+
 allPublishedModules.forEach { moduleName ->
-    project(":$moduleName").tasks.matching { it.name == "publishAllPublicationsToGitHubPackagesRepository" }
-        .configureEach { mustRunAfter(testPublishedModules) }
+    project(":$moduleName").tasks.withType<PublishToMavenRepository>().configureEach {
+        mustRunAfter(testPublishedModules)
+    }
 }

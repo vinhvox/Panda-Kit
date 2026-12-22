@@ -1,0 +1,49 @@
+name: Publish Panda Kit to GitHub Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Override version (leave empty to use gradle.properties PANDAKIT_VERSION)"
+        required: false
+        type: string
+      skip_tests:
+        description: "Skip unit tests and publish directly"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Publish packages to GitHub Packages
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PANDAKIT_GITHUB_REPOSITORY: ${{ github.repository }}
+          PANDAKIT_VERSION: ${{ inputs.version || github.event.release.tag_name || '' }}
+        run: |
+          if [ "${{ inputs.skip_tests }}" = "true" ]; then
+            ./gradlew publishToGitHubPackages --no-daemon --stacktrace
+          else
+            ./gradlew publishRelease --no-daemon --stacktrace
+          fi

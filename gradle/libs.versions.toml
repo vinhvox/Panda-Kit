@@ -34,3 +34,4 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 [plugins]
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 pandakit-library = { id = "pandakit.android-library" }
+pandakit-publishing = { id = "pandakit.publishing" }

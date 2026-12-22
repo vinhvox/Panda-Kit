@@ -1,16 +1,7 @@
 plugins {
     `java-platform`
-    `maven-publish`
+    alias(libs.plugins.pandakit.publishing)
 }
-
-group = providers.gradleProperty("PANDAKIT_GROUP").get()
-version = providers.gradleProperty("PANDAKIT_VERSION").get()
-
-val githubRepository = providers.gradleProperty("PANDAKIT_GITHUB_REPOSITORY").get()
-val githubUser = providers.environmentVariable("GITHUB_ACTOR").orElse(providers.gradleProperty("gpr.user"))
-val githubToken = providers.environmentVariable("GITHUB_TOKEN")
-    .orElse(providers.gradleProperty("gpr.token"))
-    .orElse(providers.gradleProperty("gpr.key"))
 
 dependencies {
     constraints {
@@ -41,17 +32,6 @@ publishing {
             pom {
                 name.set("PandaKit BOM")
                 description.set("Bill of Materials aligning versions for all Panda Kit Android modules.")
-                url.set("https://github.com/$githubRepository")
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/$githubRepository")
-            credentials {
-                username = githubUser.orNull
-                password = githubToken.orNull
             }
         }
     }

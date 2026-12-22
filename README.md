@@ -95,6 +95,31 @@ dependencies {
 > - Publish nhanh ra máy local (`~/.m2`): `./gradlew publishToMavenLocal`
 > - Chạy toàn bộ Unit Test và publish lên GitHub Packages: `./gradlew publishRelease`
 
+### Phát hành (Publish) Panda Kit lên GitHub Packages
+
+1. **Tạo GitHub Classic Token (`PAT`):** vào *GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)* và cấp quyền `write:packages` + `read:packages` (thêm `repo` nếu repository ở chế độ Private).
+2. **Cấu hình thông tin xác thực (chọn 1 trong 3 cách):**
+   - **Cách 1 — `local.properties` ở thư mục gốc dự án** (đã `.gitignore`, tiện nhất cho từng project):
+     ```properties
+     gpr.user=vinhvox
+     gpr.token=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+     ```
+   - **Cách 2 — `~/.gradle/gradle.properties`** (dùng chung cho mọi project trên máy):
+     ```properties
+     gpr.user=vinhvox
+     gpr.token=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+     ```
+   - **Cách 3 — Biến môi trường hoặc GitHub CLI trong terminal:**
+     ```bash
+     GH_TOKEN=$(gh auth token) ./gradlew publishRelease
+     ```
+3. **Các lệnh Gradle Publish:**
+   - `./gradlew publishRelease` — Chạy toàn bộ Unit Test trên 16 module rồi publish 16 AAR (`+ sources.jar`) và `panda-kit-bom` lên GitHub Packages.
+   - `./gradlew publishToGitHubPackages` (hoặc `./gradlew publish`) — Publish thẳng lên GitHub Packages (bỏ qua bước chạy lại test).
+   - `./gradlew publishRelease -PPANDAKIT_VERSION=0.2.0` — Ghi đè version trực tiếp từ CLI.
+   - `./gradlew publishToMavenLocal` — Publish ra `~/.m2` để test nhanh ở máy local.
+4. **Tự động trên GitHub Actions:** Tạo GitHub Release (tag `vX.Y.Z`) hoặc bấm **Run workflow** trong tab *Actions → Publish Panda Kit to GitHub Packages* (dùng sẵn `GITHUB_TOKEN`, không cần tạo PAT).
+
 ### Cách B: Sử dụng Gradle Composite Build (`includeBuild`)
 
 Khi phát triển song song ở máy local, thêm vào `settings.gradle.kts` của Host App:
