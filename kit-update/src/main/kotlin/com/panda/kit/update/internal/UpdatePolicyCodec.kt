@@ -73,22 +73,6 @@ internal object UpdatePolicyCodec {
             "isEnabled",
             "is_enabled",
         )
-        val minSupportedVersionCode = readLongOrNull(
-            jsonObject = rootObject,
-            "min_supported_version_code",
-            "minSupportedVersionCode",
-            "min_version_code",
-            "minVersionCode",
-        )?.coerceAtLeast(MIN_NON_NEGATIVE_LONG) ?: MIN_NON_NEGATIVE_LONG
-
-        val latestVersionCode = readLongOrNull(
-            jsonObject = rootObject,
-            "latest_version_code",
-            "latestVersionCode",
-            "version_code",
-            "versionCode",
-        )?.coerceAtLeast(MIN_NON_NEGATIVE_LONG) ?: MIN_NON_NEGATIVE_LONG
-
         val latestVersionName = readTrimmedString(
             jsonObject = rootObject,
             "latest_version_name",
@@ -132,8 +116,6 @@ internal object UpdatePolicyCodec {
         return PandaKitResult.Success(
             UpdatePolicy(
                 isEnabled = isEnabled,
-                minSupportedVersionCode = minSupportedVersionCode,
-                latestVersionCode = latestVersionCode,
                 latestVersionName = latestVersionName,
                 mode = mode,
                 appLaunchIntervalOverride = appLaunchIntervalOverride,
@@ -167,8 +149,6 @@ internal object UpdatePolicyCodec {
         val sanitizedLocalizedTexts = sanitizeLocalizedTexts(policy.localizedTexts)
         val jsonObject = buildJsonObject {
             put("isEnabled", policy.isEnabled)
-            put("minSupportedVersionCode", policy.minSupportedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG))
-            put("latestVersionCode", policy.latestVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG))
             put("latestVersionName", policy.latestVersionName.trim())
             put("mode", policy.mode.name)
             policy.appLaunchIntervalOverride?.let { appLaunchInterval ->
@@ -218,8 +198,6 @@ internal object UpdatePolicyCodec {
     }
 
     internal fun sanitizePolicy(policy: UpdatePolicy): UpdatePolicy = policy.copy(
-        minSupportedVersionCode = policy.minSupportedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
-        latestVersionCode = policy.latestVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
         latestVersionName = policy.latestVersionName.trim(),
         appLaunchIntervalOverride = policy.appLaunchIntervalOverride?.coerceAtLeast(
             UpdatePolicy.DEFAULT_APP_LAUNCH_INTERVAL,

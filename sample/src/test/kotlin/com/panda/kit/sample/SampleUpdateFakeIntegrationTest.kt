@@ -16,7 +16,6 @@ import com.panda.kit.update.pandaUpdateConfig
 import com.panda.kit.update.testing.FakePandaUpdate
 import java.util.Locale
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -37,6 +36,7 @@ class SampleUpdateFakeIntegrationTest {
             installedVersionCode = INSTALLED_APP_VERSION_CODE,
             nowMillisProvider = { currentTestMillis },
         )
+        fakeUpdate.storeVersionCode = REMOTE_TARGET_VERSION_CODE
         hostContext = ContextWrapper(null)
         hostActivity = Activity()
         updateCoordinator = HostAppUpdateCoordinator(
@@ -58,7 +58,6 @@ class SampleUpdateFakeIntegrationTest {
         val activePolicy = fakeUpdate.readStatus(hostContext).activePolicy
         assertEquals(UpdatePolicyMode.OPTION, activePolicy.mode)
         assertEquals(OPTION_LAUNCH_INTERVAL, activePolicy.appLaunchIntervalOverride)
-        assertEquals(REMOTE_TARGET_VERSION_CODE, activePolicy.latestVersionCode)
         assertEquals("", activePolicy.title)
         assertEquals("", activePolicy.description)
         assertEquals(setOf("vi", "en", "es", "ja"), activePolicy.localizedTexts.keys)
@@ -66,16 +65,13 @@ class SampleUpdateFakeIntegrationTest {
         // Launch #1 -> Shown immediately; OPTION dialog closes cleanly on Later click so user continues using App
         assertEquals(PandaKitResult.Success(true), updateCoordinator.checkAndPromptIfNeeded(activity = hostActivity))
         assertEquals(1, fakeUpdate.readStatus(hostContext).appLaunchCount)
+        assertEquals(PandaKitResult.Success(false), updateCoordinator.checkAndPromptIfNeeded(activity = hostActivity))
         assertEquals(
-            UpdateSkipReason.DIALOG_ALREADY_SHOWING,
-            fakeUpdate.evaluateEligibility(context = hostContext).skipReason,
+            UpdateEvent.Skipped(UpdateSkipReason.DIALOG_ALREADY_SHOWING),
+            fakeUpdate.recordedEvents.lastOrNull(),
         )
         fakeUpdate.simulateUserCancel(dismissSource = UpdateDismissSource.LATER_BUTTON)
         assertEquals(1, fakeUpdate.readStatus(hostContext).dismissCount)
-        assertNotEquals(
-            UpdateSkipReason.DIALOG_ALREADY_SHOWING,
-            fakeUpdate.evaluateEligibility(context = hostContext).skipReason,
-        )
 
         // Launch #2 & #3 -> Skipped (LAUNCH_INTERVAL_NOT_REACHED)
         assertEquals(PandaKitResult.Success(false), updateCoordinator.checkAndPromptIfNeeded(activity = hostActivity))
@@ -95,10 +91,6 @@ class SampleUpdateFakeIntegrationTest {
         fakeUpdate.simulateUserUpdateClick()
         assertEquals(1, appOpenSkipCount)
         assertEquals(1, fakeUpdate.openPlayStoreCallCount)
-        assertNotEquals(
-            UpdateSkipReason.DIALOG_ALREADY_SHOWING,
-            fakeUpdate.evaluateEligibility(context = hostContext).skipReason,
-        )
         assertTrue(
             fakeUpdate.recordedEvents.any { event ->
                 event is UpdateEvent.UpdateClicked && event.priorityMode == UpdatePriorityMode.FLEXIBLE
@@ -132,7 +124,6 @@ class SampleUpdateFakeIntegrationTest {
         val forcePolicy = fakeUpdate.readStatus(hostContext).activePolicy
         assertEquals("", forcePolicy.title)
         assertEquals("", forcePolicy.description)
-        assertTrue(fakeUpdate.evaluateEligibility(context = hostContext).shouldPrompt)
 
         assertEquals(PandaKitResult.Success(true), updateCoordinator.checkAndPromptIfNeeded(activity = hostActivity))
         assertTrue(
@@ -182,7 +173,6 @@ class SampleUpdateFakeIntegrationTest {
         val multiLanguageJson = """
             {
               "mode": "OPTION",
-              "latest_version_code": 99,
               "latest_version_name": "2.5.0",
               "i18n": {
                 "vi": {

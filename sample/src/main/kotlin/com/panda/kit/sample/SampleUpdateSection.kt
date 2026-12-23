@@ -32,16 +32,16 @@ import com.panda.kit.update.UpdateSkipReason
 import com.panda.kit.update.UpdateStatusSnapshot
 
 internal const val SAMPLE_FORCE_UPDATE_JSON: String =
-    """{"mode":"FORCE","min_supported_version_code":99,"latest_version_code":99,"latest_version_name":"2.5.0"}"""
+    """{"mode":"FORCE","latest_version_name":"2.5.0"}"""
 
 internal const val SAMPLE_OPTION_INTERVAL_3_JSON: String =
-    """{"enabled":true,"latest_version_code":99,"latest_version_name":"2.5.0","mode":"OPTION","app_launch_interval":3,"delivery_mode":"CUSTOM_DIALOG_THEN_STORE","i18n":{"vi":{"whats_new":["Chu kỳ nhắc cập nhật thông minh mỗi 3 lần mở App","Tự động dịch 100% theo ngôn ngữ đang chọn của App","Đóng hộp thoại thoải mái để dùng tiếp mọi tính năng"]},"en":{"whats_new":["Smart reminder cycle every 3 app launches","100% automatic localization matching active App language","Cancelable dialog so users continue using all features"]},"es":{"whats_new":["Ciclo de recordatorio cada 3 aperturas de la app","Traducción automática al idioma activo de la aplicación","Diálogo cancelable para seguir usando todas las funciones"]},"ja":{"whats_new":["3回起動ごとのスマートな更新リマインダー","選択中のアプリ言語に合わせた100%自動ローカライズ","あとで閉じてすべての機能を引き続き利用可能"]}}}"""
+    """{"enabled":true,"latest_version_name":"2.5.0","mode":"OPTION","app_launch_interval":3,"delivery_mode":"CUSTOM_DIALOG_THEN_STORE","i18n":{"vi":{"whats_new":["Chu kỳ nhắc cập nhật thông minh mỗi 3 lần mở App","Tự động dịch 100% theo ngôn ngữ đang chọn của App","Đóng hộp thoại thoải mái để dùng tiếp mọi tính năng"]},"en":{"whats_new":["Smart reminder cycle every 3 app launches","100% automatic localization matching active App language","Cancelable dialog so users continue using all features"]},"es":{"whats_new":["Ciclo de recordatorio cada 3 aperturas de la app","Traducción automática al idioma activo de la aplicación","Diálogo cancelable para seguir usando todas las funciones"]},"ja":{"whats_new":["3回起動ごとのスマートな更新リマインダー","選択中のアプリ言語に合わせた100%自動ローカライズ","あとで閉じてすべての機能を引き続き利用可能"]}}}"""
 
 internal const val SAMPLE_OFF_UPDATE_JSON: String =
     """{"mode":"OFF"}"""
 
 internal const val SAMPLE_FLEXIBLE_UPDATE_JSON: String =
-    """{"enabled":true,"min_supported_version_code":1,"latest_version_code":99,"latest_version_name":"2.5.0","mode":"FLEXIBLE","delivery_mode":"CUSTOM_DIALOG_THEN_STORE","cooldown_hours":24,"max_dismiss_count":3}"""
+    """{"enabled":true,"latest_version_name":"2.5.0","mode":"FLEXIBLE","delivery_mode":"CUSTOM_DIALOG_THEN_STORE","cooldown_hours":24,"max_dismiss_count":3}"""
 
 internal enum class UpdateGateBadgeState {
     UP_TO_DATE,
@@ -57,7 +57,6 @@ internal data class UpdateSnapshotUiModel(
     val appLaunchInterval: Int = PandaUpdateConfig.DEFAULT_APP_LAUNCH_INTERVAL,
     val appLaunchCount: Int = 0,
     val installedVersionCode: Long = 1L,
-    val latestVersionCode: Long = 0L,
     val latestVersionName: String = "",
     val dismissCount: Int = 0,
 )
@@ -74,15 +73,12 @@ internal fun UpdateStatusSnapshot.toUpdateSnapshotUiModel(
 ): UpdateSnapshotUiModel {
     val effectiveLaunchInterval = (activePolicy.appLaunchIntervalOverride ?: defaultAppLaunchInterval)
         .coerceAtLeast(PandaUpdateConfig.DEFAULT_APP_LAUNCH_INTERVAL)
-    val targetVersionCode = maxOf(activePolicy.latestVersionCode, activePolicy.minSupportedVersionCode)
     val badgeState = when {
         !isEnabled || !activePolicy.isEnabled || activePolicy.mode == UpdatePolicyMode.OFF ->
             UpdateGateBadgeState.DISABLED
-        activePolicy.mode == UpdatePolicyMode.FORCE && targetVersionCode > installedVersionCode ->
+        activePolicy.mode == UpdatePolicyMode.FORCE ->
             UpdateGateBadgeState.FORCE_REQUIRED
-        activePolicy.minSupportedVersionCode > installedVersionCode ->
-            UpdateGateBadgeState.FORCE_REQUIRED
-        activePolicy.latestVersionCode > installedVersionCode ->
+        activePolicy.mode == UpdatePolicyMode.OPTION || activePolicy.mode == UpdatePolicyMode.FLEXIBLE ->
             UpdateGateBadgeState.OPTION_READY
         else -> UpdateGateBadgeState.UP_TO_DATE
     }
@@ -92,7 +88,6 @@ internal fun UpdateStatusSnapshot.toUpdateSnapshotUiModel(
         appLaunchInterval = effectiveLaunchInterval,
         appLaunchCount = appLaunchCount,
         installedVersionCode = installedVersionCode,
-        latestVersionCode = targetVersionCode,
         latestVersionName = activePolicy.latestVersionName,
         dismissCount = dismissCount,
     )
@@ -102,7 +97,7 @@ internal fun describeUpdateEvent(updateEvent: UpdateEvent): FormattedLogDetails 
     is UpdateEvent.RemoteConfigApplied -> FormattedLogDetails(
         badgeLabel = "UPD_CONFIG",
         tone = EventLogTone.INFO,
-        detailMessage = "RemoteConfig applied | mode=${updateEvent.policy.mode} | enabled=${updateEvent.policy.isEnabled} | latest=${updateEvent.policy.latestVersionCode} | i18n=${updateEvent.policy.localizedTexts.keys}",
+        detailMessage = "RemoteConfig applied | mode=${updateEvent.policy.mode} | enabled=${updateEvent.policy.isEnabled} | i18n=${updateEvent.policy.localizedTexts.keys}",
     )
     is UpdateEvent.Shown -> FormattedLogDetails(
         badgeLabel = "UPD_SHOWN",
@@ -150,6 +145,7 @@ private fun describeUpdateSkipReason(reason: UpdateSkipReason): String = when (r
     UpdateSkipReason.COOLDOWN_ACTIVE -> "COOLDOWN_ACTIVE (Cooldown window active)"
     UpdateSkipReason.ACTIVITY_NOT_READY -> "ACTIVITY_NOT_READY (Activity finishing/destroyed)"
     UpdateSkipReason.DIALOG_ALREADY_SHOWING -> "DIALOG_ALREADY_SHOWING (Dialog already visible)"
+    UpdateSkipReason.STORE_UPDATE_UNAVAILABLE -> "STORE_UPDATE_UNAVAILABLE (Play has no update for this device)"
 }
 
 @Composable

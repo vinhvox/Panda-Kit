@@ -20,7 +20,7 @@ Core `:kit-rate`, `:kit-feedback`, `:kit-reminder`, `:kit-update`, và `:kit-per
 | `:kit-reminder` | `com.panda.kit:kit-reminder` | SDK lập lịch **Lockscreen Fullscreen Reminder** & **Heads-Up Notification** thế hệ mới (thay thế `LockScreenSDK` / `reminderlockscreen`). Hỗ trợ Remote Config **V2 Smart Rotation (JSON Object)**, tự khôi phục sau Reboot/Update, `PandaReminderStyle`, ghi đè XML (`customFullscreenLayoutResId` + `PandaReminderXmlBinder`), `PandaReminderCallbacks` và `PandaReminderIntentFactory`. |
 | `:kit-reminder-compose` | `com.panda.kit:kit-reminder-compose` | Tiện ích mở rộng **Jetpack Compose** cho `:kit-reminder`: cung cấp `PandaReminderCompose.setFullscreenContent { model, actions -> ... }`, `useDefaultComposeFullscreen()` và `clearFullscreenContent()`. |
 | `:kit-reminder-testing` | `com.panda.kit:kit-reminder-testing` | Cung cấp `FakePandaReminder` (triển khai `PandaReminderController`) giúp viết JVM Unit Test cho lịch nhắc, quyền hệ thống, renderer và callbacks mà không cần `AlarmManager` thật. |
-| `:kit-update` | `com.panda.kit:kit-update` | SDK quản lý **App Update** hỗ trợ **Force Update (`FORCE` — khoá cứng tuyệt đối)**, **Option Update (`OPTION` — cho phép đóng & lặp theo chu kỳ N lần vào App)**, **Tắt Update (`OFF`)**, **Hybrid (`AUTO`)**, và **Đa ngôn ngữ tự động 100% theo ngôn ngữ App** (dựng sẵn 15+ ngôn ngữ quốc tế + `localeProvider` + `@StringRes` + Remote Config `"i18n"`). |
+| `:kit-update` | `com.panda.kit:kit-update` | SDK quản lý **App Update** hỗ trợ **Force Update (`FORCE` — khoá cứng tuyệt đối)**, **Option Update (`OPTION` — cho phép đóng & lặp theo chu kỳ N lần vào App)**, **Tắt Update (`OFF`)**, **Tự động (`AUTO`, giống `OPTION`)**, và **Đa ngôn ngữ tự động 100% theo ngôn ngữ App** (dựng sẵn 15+ ngôn ngữ quốc tế + `localeProvider` + `@StringRes` + Remote Config `"i18n"`). |
 | `:kit-update-compose` | `com.panda.kit:kit-update-compose` | Tiện ích mở rộng **Jetpack Compose** cho `:kit-update`: cung cấp `PandaUpdateCompose.setDialogContent { state, actions -> ... }`, `useDefaultComposeDialog()` và `clearDialogContent()`. |
 | `:kit-update-testing` | `com.panda.kit:kit-update-testing` | Cung cấp `FakePandaUpdate` (triển khai `PandaUpdateController`) với `simulateUserUpdateClick`, `simulateUserCancel`, `simulateFlexibleUpdateDownloaded` để kiểm thử JVM Unit Test cho mọi kịch bản Force / Option Update, `"i18n"`, chu kỳ N lần mở App & Cooldown. |
 | `:kit-permission` | `com.panda.kit:kit-permission` | SDK xin quyền Android thống nhất cho cả **Runtime Permissions** (`Notifications`, `Camera`, `MediaVisual` hỗ trợ Android 14 `PARTIAL_GRANTED`, ...) lẫn **Special Settings Access** (`AllFilesAccess`, `UsageStats`, `SystemOverlay`, `ExactAlarm`, `FullScreenIntent`, ...). Tích hợp **Prominent Disclosure** (XML/Compose), **Auto-Return từ Settings**, xử lý `PERMANENTLY_DENIED`, và **Đa ngôn ngữ tự động** theo ngôn ngữ App. |
@@ -66,7 +66,7 @@ dependencyResolutionManagement {
 ```kotlin
 dependencies {
     // Quản lý phiên bản tập trung bằng BOM
-    implementation(platform("com.panda.kit:panda-kit-bom:0.1.0"))
+    implementation(platform("com.panda.kit:panda-kit-bom:0.2.0"))
 
     // 1. Core SDK (bắt buộc cho cả dự án XML lẫn Compose)
     implementation("com.panda.kit:kit-rate")
@@ -650,11 +650,11 @@ adb logcat -s PandaTracking
 
 | Tên Event mặc định | Khi nào được bắn | Các tham số (`params`) đi kèm |
 | :--- | :--- | :--- |
-| `panda_update_remote_config_applied` | Nạp chính sách JSON Remote Config thành công | `is_enabled` (`Boolean`), `min_version_code` (`Long`), `latest_version_code` (`Long`), `mode` (`"off"` \| `"auto"` \| `"option"` \| `"flexible"` \| `"force"`), `app_launch_interval` (`Int`) |
+| `panda_update_remote_config_applied` | Nạp chính sách JSON Remote Config thành công | `is_enabled` (`Boolean`), `mode` (`"off"` \| `"auto"` \| `"option"` \| `"flexible"` \| `"force"`), `app_launch_interval` (`Int`) |
 | `panda_update_dialog_shown` | Hộp thoại Update hiển thị thành công | `priority_mode` (`"flexible"` \| `"force"`), `latest_version_code` (`Long`), `installed_version_code` (`Long`), `ui_mode` (`"default_xml"` \| `"custom_xml"` \| `"compose_renderer"`) |
 | `panda_update_cta_click` | Người dùng bấm nút Cập nhật (Update Now) | `priority_mode` (`"flexible"` \| `"force"`), `delivery_mode` (`String`), `routed_to_store` (`Boolean`), `ui_mode` (`String`) |
 | `panda_update_cancel_click` | Người dùng bỏ qua hộp thoại Option / Flexible Update | `dismiss_source` (`"later_button"` \| `"back_press"` \| `"touch_outside"`), `dismiss_count` (`Int`), `latest_version_code` (`Long`), `ui_mode` (`String`) |
-| `panda_update_skipped` | Bỏ qua khi gọi `checkAndShow(...)` | `reason` (`"disabled"` \| `"up_to_date"` \| `"version_skipped"` \| `"launch_interval_not_reached"` \| `"max_dismiss_count_reached"` \| `"cooldown_active"` \| `"activity_not_ready"` \| `"dialog_already_showing"`) |
+| `panda_update_skipped` | Bỏ qua khi gọi `checkAndShow(...)` | `reason` (`"disabled"` \| `"up_to_date"` \| `"version_skipped"` \| `"launch_interval_not_reached"` \| `"max_dismiss_count_reached"` \| `"cooldown_active"` \| `"activity_not_ready"` \| `"dialog_already_showing"` \| `"store_update_unavailable"`) |
 | `panda_update_flexible_downloaded` | Gói cập nhật nền Play In-App Flexible tải hoàn tất | `latest_version_code` (`Long`) |
 | `panda_update_store_result` | Luồng Google Play In-App Update / mở Store hoàn tất | `flow_type` (`"play_in_app_immediate"` \| `"play_in_app_flexible"` \| `"play_store_listing"`), `is_success` (`Boolean`) |
 
@@ -783,17 +783,24 @@ Xem đặc tả đầy đủ về JSON Remote Config & Đa ngôn ngữ tại [do
 
 #### A. Hành vi chuẩn giữa `FORCE` Update và `OPTION` Update
 
-- **Force Update (`"mode": "FORCE"` hoặc `installedVersionCode < min_supported_version_code`):**
+- **Force Update (`"mode": "FORCE"`):**
   - **Không bao giờ đóng hộp thoại:** chặn cứng nút Back, chặn chạm ra ngoài, ẩn hoàn toàn nút `"Để sau"`.
   - **Không thể lách qua cổng chặn:** khi người dùng bấm `"Cập nhật ngay"`, SDK mở Google Play Store nhưng **vẫn giữ hộp thoại Force Update khoá cứng trên màn hình** (kết hợp `PandaUpdate.resumePendingUpdateIfNeeded(this)` trong `onResume()`). Nếu người dùng từ Store quay lại mà chưa cập nhật, họ tuyệt đối không thể vào sử dụng các tính năng của App.
 - **Option Update (`"mode": "OPTION"` / `"FLEXIBLE"`):**
   - **Đóng thoải mái để dùng tiếp App:** người dùng có thể bấm `"Để sau"` (`Later`), nút Back hoặc chạm ra ngoài để đóng hộp thoại và tiếp tục sử dụng mọi tính năng của App bình thường.
   - Tự động nhắc lại đúng theo chu kỳ mở App `app_launch_interval` (`1` = lần nào vào App cũng hiện; `3` = cứ 3 lần vào App hiện 1 lần: Launch `#1`, `#4`, `#7`...).
 
+> **Chỉ hiện dialog khi Google Play đã có bản mới cho thiết bị** (`shouldVerifyStoreAvailability = true`, mặc định): Play phát hành dần theo thiết bị nên bản phát hành mới có thể chưa tới máy người dùng. `checkAndShow` hỏi Play In-App Update API trước khi hiện; nếu Play chưa có bản mới thì bỏ qua (`store_update_unavailable`), **kể cả `FORCE`**, để người dùng không bị kẹt. Nếu không truy vấn được Play (mất kết nối, lỗi), `FORCE` chỉ chặn khi Play **đã từng báo** có bản mới hơn bản đang cài; `FLEXIBLE` bỏ qua.
+> - Bản build không cài từ Google Play (debug, APK nội bộ) không được Play báo có bản mới. Để thử trọn luồng `checkAndShow` trên bản debug, đặt `debugStoreVersionCode = 999L` trong `PandaUpdate.configure { }`: SDK coi như Play đang có bản đó (chu kỳ, cooldown, Force vẫn áp dụng). Tuỳ chọn này **bị bỏ qua nếu app không debuggable**. Chỉ xem giao diện thì dùng `showDialog(...)`; unit test dùng `FakePandaUpdate.storeVersionCode`. Riêng `skipCurrentLatestVersion()` khi đang giả lập vẫn lưu số giả lập thành phiên bản bị bỏ qua: gọi `resetState()` trước khi cài bản release đè lên.
+> - `checkAndShow` trả về `Success(true)` khi **bắt đầu** kiểm tra; kết quả thực tế nằm ở `UpdateEvent.Shown` / `UpdateEvent.Skipped`.
+> - `showDialog(...)` và cấu hình `customStoreUrl` / package khác không qua bước kiểm tra này.
+
+> **Phiên bản đích luôn lấy từ Google Play:** cấu hình không khai báo `versionCode` nào; mỗi bản release đều được nhắc (bỏ qua phiên bản, cooldown, chu kỳ mở App vẫn áp dụng cho Option). Không có ngưỡng phiên bản tối thiểu: `mode = FORCE` bắt buộc **mọi** bản release, `AUTO` giống `OPTION`. Cài ngoài Play, dùng `customStoreUrl` hoặc tắt `shouldVerifyStoreAvailability` thì `checkAndShow` không tự nhắc (dùng `showDialog(...)`). `evaluateEligibility(...)` (đồng bộ) dựa trên phiên bản Play báo lần gần nhất.
+
 #### B. Đa ngôn ngữ tự động 100% theo Ngôn ngữ của App (15+ ngôn ngữ tích hợp sẵn)
 
 - `:kit-update` dựng sẵn từ điển đa ngôn ngữ cho **15+ ngôn ngữ quốc tế**: `vi`, `en`, `es`, `pt`, `fr`, `de`, `ja`, `ko`, `zh-CN`, `zh-TW`, `hi`, `in`/`id`, `th`, `tr`, `ru`, `ar`.
-- **Khuyến nghị số 1 trên Firebase Remote Config:** Chỉ gửi cấu hình phiên bản & cơ chế (`mode`, `latest_version_code`, `app_launch_interval`) — **KHÔNG truyền cứng `title` / `description` tiếng Anh** ở root JSON để SDK tự động dịch 100% (`badge`, `title`, `description`, `whats_new_header`, `update_button_text`, `later_button_text`) theo ngôn ngữ hiện tại của App!
+- **Khuyến nghị số 1 trên Firebase Remote Config:** Chỉ gửi cấu hình phiên bản & cơ chế (`mode`, `app_launch_interval`) — **KHÔNG truyền cứng `title` / `description` tiếng Anh** ở root JSON để SDK tự động dịch 100% (`badge`, `title`, `description`, `whats_new_header`, `update_button_text`, `later_button_text`) theo ngôn ngữ hiện tại của App!
 - Nếu muốn thay đổi thông điệp / `whats_new` động đa ngôn ngữ từ xa, hãy dùng object `"i18n": { "vi": {...}, "en": {...}, "es": {...}, "ja": {...} }`.
 - Để đồng bộ với **Bộ chọn ngôn ngữ nội bộ của App (`In-App Language Picker`)**, cấu hình `localeProvider = { context -> Locale.forLanguageTag(AppPrefs.getLanguageCode(context)) }` và/hoặc truyền `@StringRes` (`titleResId`, `descriptionResId`, `updateButtonResId`, `laterButtonResId`) trong `UpdateDialogContent`.
 
@@ -801,12 +808,11 @@ Xem đặc tả đầy đủ về JSON Remote Config & Đa ngôn ngữ tại [do
 
 ```json
 // 1. Force Update — chỉ gửi phiên bản & mode để tự động dịch 100% theo ngôn ngữ App và khoá cứng cổng chặn
-{"mode": "FORCE", "min_supported_version_code": 25, "latest_version_code": 25, "latest_version_name": "2.5.0"}
+{"mode": "FORCE", "latest_version_name": "2.5.0"}
 
 // 2. Option Update — cho phép đóng; nhắc mỗi 3 lần vào App + tuỳ chọn whats_new đa ngôn ngữ qua "i18n"
 {
   "mode": "OPTION",
-  "latest_version_code": 25,
   "latest_version_name": "2.5.0",
   "app_launch_interval": 3,
   "i18n": {
@@ -830,13 +836,13 @@ PandaUpdate.applyRemoteConfig(
     context = applicationContext,
     remoteConfigJson = firebaseRemoteConfig.getString("panda_update_policy"),
 ).fold(
-    onSuccess = { policy -> /* Đã lưu UpdatePolicy (mode=${policy.mode}, latest=${policy.latestVersionCode}) */ },
+    onSuccess = { policy -> /* Đã lưu UpdatePolicy (mode=${policy.mode}, interval=${policy.appLaunchIntervalOverride}) */ },
     onFailure = { error -> /* JSON rỗng hoặc lỗi cú pháp được cô lập an toàn: error.code */ },
 )
 
 // Hoặc cấu hình trực tiếp bằng Kotlin DSL nếu không dùng JSON (để trống title/description để tự dịch theo ngôn ngữ App):
-// - Force Update:  PandaUpdate.setPolicy(context, UpdatePolicy.forceUpdate(targetVersionCode = 25, latestVersionName = "2.5.0"))
-// - Option Update: PandaUpdate.setPolicy(context, UpdatePolicy.optionUpdate(latestVersionCode = 25, appLaunchInterval = 3))
+// - Force Update:  PandaUpdate.setPolicy(context, UpdatePolicy.forceUpdate(latestVersionName = "2.5.0"))
+// - Option Update: PandaUpdate.setPolicy(context, UpdatePolicy.optionUpdate(appLaunchInterval = 3))
 // - Tắt Update:    PandaUpdate.setPolicy(context, UpdatePolicy.disabled())
 
 // 2. Kiểm tra điều kiện mỗi lần người dùng mở App tại HomeActivity.onCreate():

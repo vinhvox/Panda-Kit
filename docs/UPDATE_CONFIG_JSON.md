@@ -22,8 +22,8 @@ Ngay từ trường `"mode"`, bạn có thể điều khiển tức thì hành v
      - Khoá cứng thao tác chạm ra bên ngoài hộp thoại.
      - Ẩn hoàn toàn nút phụ `"Để sau"` (`state.isCancelable = false`).
      - **Giữ khoá cứng ngay cả khi bấm sang Google Play Store**: khi bấm `"Cập nhật ngay"`, SDK mở trang Google Play Store nhưng **giữ nguyên hộp thoại Force Update không đóng** (đồng thời `PandaUpdate.resumePendingUpdateIfNeeded(this)` trong `onResume()` tự động dựng lại cổng chặn nếu Activity được tạo mới). Nếu người dùng chuyển sang Store rồi bấm quay lại mà chưa cập nhật APK mới, họ **vẫn bị chặn tại cổng Force Update và không thể lách vào sử dụng tính năng của App**.
-4. **Hybrid Threshold (`"mode": "AUTO"`)**
-   - Kết hợp tự động cả hai ngưỡng trên cùng 1 JSON: thiết bị quá cũ (`installedVersionCode < min_supported_version_code`) bị chặn cứng bởi **Force Update**; thiết bị cũ vừa (`min_supported_version_code <= installedVersionCode < latest_version_code`) nhận **Option Update** có thể đóng bình thường theo chu kỳ `app_launch_interval`.
+4. **Tự động (`"mode": "AUTO"`, mặc định)**
+   - Hành xử như `OPTION`: khi Google Play có bản mới hơn thì hiện Option Update theo chu kỳ `app_launch_interval`.
 
 | Tiêu chí hành vi | `OPTION` / `FLEXIBLE` (Cập nhật tuỳ chọn) | `FORCE` (Cập nhật bắt buộc) |
 | :--- | :--- | :--- |
@@ -93,10 +93,8 @@ PandaUpdate.configure(
 
 | Tên trường | Kiểu dữ liệu | Bắt buộc | Mặc định | Mô tả chi tiết |
 | :--- | :---: | :---: | :---: | :--- |
-| `mode` | `String` | Không | `"AUTO"` | Chế độ hoạt động:<br>- `"OFF"`: Tắt hoàn toàn hộp thoại cập nhật (`UpdateSkipReason.DISABLED`).<br>- `"OPTION"` *(hoặc `"FLEXIBLE"`)*: Cập nhật tuỳ chọn (cho phép đóng để dùng tiếp App, lặp theo chu kỳ `app_launch_interval`).<br>- `"FORCE"`: Bắt buộc cập nhật — khoá Back, khoá chạm ngoài, ẩn nút bỏ qua và **giữ hộp thoại luôn mở kể cả khi bấm sang Store**.<br>- `"AUTO"`: Tự động bật `FORCE` nếu `< min_supported_version_code`, ngược lại bật `OPTION` nếu `< latest_version_code`. |
+| `mode` | `String` | Không | `"AUTO"` | Chế độ hoạt động:<br>- `"OFF"`: Tắt hoàn toàn hộp thoại cập nhật (`UpdateSkipReason.DISABLED`).<br>- `"OPTION"` *(hoặc `"FLEXIBLE"`)*: Cập nhật tuỳ chọn (cho phép đóng để dùng tiếp App, lặp theo chu kỳ `app_launch_interval`).<br>- `"FORCE"`: Bắt buộc cập nhật — khoá Back, khoá chạm ngoài, ẩn nút bỏ qua và **giữ hộp thoại luôn mở kể cả khi bấm sang Store**.<br>- `"AUTO"`: Giống `"OPTION"`. |
 | `enabled` | `Boolean` | Không | `true` | Công tắc tổng từ xa (`false` tương đương `"mode": "OFF"`, tắt hoàn toàn hộp thoại cập nhật). |
-| `latest_version_code` | `Long` | Không | `0` | Mã `versionCode` mới nhất trên Google Play Store. Nếu `installedVersionCode < latest_version_code`, SDK kích hoạt cập nhật theo `mode`. |
-| `min_supported_version_code` | `Long` | Không | `0` | Phiên bản tối thiểu còn được hỗ trợ. Nếu `installedVersionCode < min_supported_version_code` (khi `mode != "OFF"`), người dùng luôn bị chặn bởi cổng **Force Update**. |
 | `latest_version_name` | `String` | Không | `""` | Tên phiên bản hiển thị (ví dụ `"2.5.0"` -> hiển thị nhãn `"v2.5.0"` trên hộp thoại). |
 | `app_launch_interval` | `Int` | Không | `null` *(1 lần)* | **Chu kỳ số lần mở App** giữa các lần hiện Option Update *(bí danh: `"show_every_n_launches"`, `"launch_interval"`)*:<br>- `1` *(mặc định)*: Lần nào vào App (`PandaUpdate.checkAndShow`) cũng hiện.<br>- `3`: Lần đầu có bản mới hiện ngay (Launch `#1`), sau đó cứ 3 lần vào App hiện 1 lần (Launch `#4`, `#7`, `#10`...).<br>*(Chế độ `FORCE` luôn bỏ qua chu kỳ này).* |
 | `i18n` | `Object` | Không | `{}` | Bản đồ nội dung đa ngôn ngữ theo mã ngôn ngữ BCP-47 (`"vi"`, `"en"`, `"es"`, `"ja"`, `"pt"`, `"zh-CN"`, ...). Mỗi ngôn ngữ hỗ trợ các trường tuỳ chọn: `title`, `description`, `whats_new`, `update_button_text`, `later_button_text`. SDK tự động tra cứu khớp chính xác (`zh-CN`) -> khớp mã ngôn ngữ gốc (`zh`) -> fallback về `strings.xml` theo `localeProvider`. |
@@ -120,7 +118,6 @@ Không truyền cứng chuỗi tiếng Anh đơn ngữ — toàn bộ tiêu đ�
 ```json
 {
   "mode": "OPTION",
-  "latest_version_code": 125,
   "latest_version_name": "2.5.0",
   "app_launch_interval": 1
 }
@@ -128,12 +125,11 @@ Không truyền cứng chuỗi tiếng Anh đơn ngữ — toàn bộ tiêu đ�
 
 #### B. Cứ 3 lần mở App hiện 1 lần + Changelog `"whats_new"` đa ngôn ngữ qua `"i18n"`
 
-Lần đầu phát hiện bản `125` (**Launch #1**) hiện ngay -> người dùng bấm `"Để sau"` hoặc Back để dùng tiếp App -> **Launch #2** & **#3** tự động bỏ qua -> **Launch #4** hiện lại kèm danh sách tính năng mới đúng ngôn ngữ của App:
+Lần đầu Google Play có bản mới (**Launch #1**) hiện ngay -> người dùng bấm `"Để sau"` hoặc Back để dùng tiếp App -> **Launch #2** & **#3** tự động bỏ qua -> **Launch #4** hiện lại kèm danh sách tính năng mới đúng ngôn ngữ của App:
 
 ```json
 {
   "mode": "OPTION",
-  "latest_version_code": 125,
   "latest_version_name": "2.5.0",
   "app_launch_interval": 3,
   "delivery_mode": "CUSTOM_DIALOG_THEN_STORE",
@@ -175,8 +171,6 @@ Dùng khi có bản vá bảo mật nghiêm trọng hoặc ngắt API cũ. Hộp
 ```json
 {
   "mode": "FORCE",
-  "min_supported_version_code": 125,
-  "latest_version_code": 125,
   "latest_version_name": "2.5.0"
 }
 ```
@@ -195,31 +189,11 @@ Khi cần tạm dừng chiến dịch cập nhật ngay lập tức trên toàn 
 
 ---
 
-### 4.4. Mẫu khuyên dùng #4 — Hybrid (`"mode": "AUTO"` — Ngưỡng kép tự động Force + Option)
-
-Cùng **1 cấu hình JSON duy nhất** tự động phân luồng theo phiên bản đang cài của từng máy và tự dịch theo ngôn ngữ App:
-
-- Máy có `versionCode < 110`: Bị khoá cứng bởi **Force Update** (không thể đóng hay lách qua).
-- Máy có `110 <= versionCode < 125`: Hiện **Option Update** (đóng được bình thường để dùng App) theo chu kỳ **cứ 3 lần vào App hiện 1 lần**.
-- Máy có `versionCode >= 125`: Đã ở bản mới nhất (`UP_TO_DATE`), không hiện hộp thoại.
-
-```json
-{
-  "enabled": true,
-  "mode": "AUTO",
-  "min_supported_version_code": 110,
-  "latest_version_code": 125,
-  "latest_version_name": "2.5.0",
-  "app_launch_interval": 3
-}
-```
-
----
-
 ## 5. Cơ chế An toàn & Chống Crash (`Zero-Crash Guarantees`)
 
 - **Tương thích ngược & xuôi (`ignoreUnknownKeys`):** Mọi trường mới phát sinh trong tương lai trên Firebase Remote Config đều được bỏ qua an toàn, không bao giờ gây lỗi trên các bản APK cũ.
 - **Không bao giờ ném Exception ra Host App:** Nếu chuỗi JSON rỗng, lỗi cú pháp hoặc sai kiểu dữ liệu, `PandaUpdate.applyRemoteConfig(...)` luôn trả về `PandaKitResult.Failure(PandaKitError(code = INVALID_JSON, ...))` và giữ nguyên chính sách hợp lệ gần nhất.
-- **Chuẩn hoá biên giá trị tự động (`coerceAtLeast`):** `app_launch_interval` luôn được kẹp an toàn `>= 1`; các thông số `min_supported_version_code`, `latest_version_code`, `cooldown_hours`, và `max_dismiss_count` âm đều được kẹp biên `>= 0`; các phần tử rỗng trong mảng `whats_new` và `"i18n"` tự động được lọc sạch.
-- **Reset bộ đếm tự động khi phát hành bản mới:** Khi `latest_version_code` trên Remote Config tăng lên phiên bản mới hơn, SDK tự động đặt lại `appLaunchCount = 0` và `dismissCount = 0` để bản phát hành mới luôn được thông báo ngay ở lần mở App đầu tiên.
+- **Chuẩn hoá biên giá trị tự động (`coerceAtLeast`):** `app_launch_interval` luôn được kẹp an toàn `>= 1`; các thông số `cooldown_hours`, và `max_dismiss_count` âm đều được kẹp biên `>= 0`; các phần tử rỗng trong mảng `whats_new` và `"i18n"` tự động được lọc sạch.
+- **Reset bộ đếm tự động khi phát hành bản mới:** Khi Google Play cung cấp một phiên bản khác với lần trước, SDK đặt lại `appLaunchCount = 0` và `dismissCount = 0` để bản phát hành mới luôn được thông báo ngay.
+- **Phiên bản đích lấy từ Google Play:** cấu hình không có khoá `versionCode` nào (`latest_version_code`, `min_supported_version_code` nếu còn trên Remote Config sẽ bị bỏ qua). Không hỏi được Play thì không có Option Update; `FORCE` chỉ chặn khi Play đã từng báo có bản mới hơn bản đang cài.
 - **Bền vững qua khởi động lại App:** Chính sách `UpdatePolicy` (bao gồm cả bản đồ `"i18n"`) và bộ đếm lần mở App được lưu bất đồng bộ vào `SharedPreferences` riêng của SDK (`.apply()` không chặn Main Thread), sẵn sàng kiểm tra tức thì ở lần mở App kế tiếp ngay cả khi mất mạng.

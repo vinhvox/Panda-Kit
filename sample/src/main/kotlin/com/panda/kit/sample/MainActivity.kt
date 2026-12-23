@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.panda.kit.core.PandaKitAnalytics
 import com.panda.kit.core.PandaKitResult
 import com.panda.kit.core.fold
+import com.panda.kit.core.map
 import com.panda.kit.feedback.PandaFeedback
 import com.panda.kit.feedback.compose.PandaFeedbackCompose
 import com.panda.kit.permission.DisclosurePolicy
@@ -32,6 +33,7 @@ import com.panda.kit.reminder.PandaReminder
 import com.panda.kit.reminder.ReminderDisplayType
 import com.panda.kit.reminder.ReminderSchedule
 import com.panda.kit.update.PandaUpdate
+import com.panda.kit.update.UpdateSkipReason
 import com.panda.kit.update.PandaUpdateConfig
 import com.panda.kit.update.UpdatePriorityMode
 import com.panda.kit.update.compose.PandaUpdateCompose
@@ -169,9 +171,9 @@ class MainActivity : ComponentActivity() {
                 SamplePlaygroundStore.refreshUpdateStatus(applicationContext)
                 val activeLanguage = SamplePlaygroundStore.uiState.value.selectedAppLanguage
                 reportUpdateDialogOutcome(
-                    result = PandaUpdate.checkAndShow(activity = this),
+                    result = PandaUpdate.checkAndShow(activity = this).map { isUpdateDialogShowing() },
                     shownMessage = "Applied FORCE Update (v${policy.latestVersionName}, lang=${activeLanguage.tag}) -> Hard gate locked open!",
-                    notShownMessage = "Applied FORCE Update, but dialog is already showing.",
+                    notShownMessage = "Applied FORCE Update, but no dialog was shown (see event log).",
                 )
             },
             onFailure = { error ->
@@ -190,7 +192,7 @@ class MainActivity : ComponentActivity() {
                 val interval = policy.appLaunchIntervalOverride ?: PandaUpdateConfig.DEFAULT_APP_LAUNCH_INTERVAL
                 val activeLanguage = SamplePlaygroundStore.uiState.value.selectedAppLanguage
                 reportUpdateDialogOutcome(
-                    result = PandaUpdate.checkAndShow(activity = this),
+                    result = PandaUpdate.checkAndShow(activity = this).map { isUpdateDialogShowing() },
                     shownMessage = "Option Update (every $interval launches, lang=${activeLanguage.tag}) -> Launch #1 shown! Close it to continue using App.",
                     notShownMessage = "Applied Option Update, but checkAndShow skipped.",
                 )
@@ -202,7 +204,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun simulateNextAppLaunchUpdateCheck() {
-        PandaUpdate.checkAndShow(activity = this).fold(
+        PandaUpdate.checkAndShow(activity = this).map { isUpdateDialogShowing() }.fold(
             onSuccess = { didShow ->
                 SamplePlaygroundStore.refreshUpdateStatus(applicationContext)
                 val launchNumber = SamplePlaygroundStore.uiState.value.updateSnapshot.appLaunchCount
@@ -218,6 +220,9 @@ class MainActivity : ComponentActivity() {
             },
         )
     }
+
+    private fun isUpdateDialogShowing(): Boolean =
+        PandaUpdate.evaluateEligibility(applicationContext).skipReason == UpdateSkipReason.DIALOG_ALREADY_SHOWING
 
     private fun applySampleOffUpdateAndCheck() {
         PandaUpdateCompose.clearDialogContent()

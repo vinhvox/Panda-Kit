@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
@@ -75,6 +76,36 @@ internal class PlayStoreUpdateLauncher {
             resolvedPackageName = resolvedPackageName,
         )
     }
+
+    internal fun queryStoreSnapshot(
+        context: Context,
+        onResult: (StoreSnapshot?) -> Unit,
+    ) {
+        val applicationContext = context.applicationContext ?: context
+        try {
+            AppUpdateManagerFactory.create(applicationContext)
+                .appUpdateInfo
+                .addOnCompleteListener { infoTask ->
+                    onResult(
+                        if (infoTask.isSuccessful) infoTask.result?.toStoreSnapshot() else null,
+                    )
+                }
+        } catch (throwable: Throwable) {
+            if (throwable is CancellationException) throw throwable
+            PandaKitLog.warn(
+                tag = LOG_TAG,
+                message = "Unable to verify update availability with Google Play.",
+                throwable = throwable,
+            )
+            onResult(null)
+        }
+    }
+
+    private fun AppUpdateInfo.toStoreSnapshot(): StoreSnapshot = StoreSnapshot(
+        updateAvailability = updateAvailability(),
+        availableVersionCode = availableVersionCode().toLong(),
+        installStatus = installStatus(),
+    )
 
     internal fun launchPlayInAppUpdate(
         activity: Activity,
@@ -160,7 +191,7 @@ internal class PlayStoreUpdateLauncher {
                             }
                             PandaKitLog.info(
                                 tag = LOG_TAG,
-                                message = "Play In-App Update flow returned false; invoking fallback for policy=${policy.latestVersionCode}.",
+                                message = "Play In-App Update flow returned false; invoking fallback.",
                             )
                             onFallbackRequired()
                         }
@@ -197,7 +228,7 @@ internal class PlayStoreUpdateLauncher {
         config: PandaUpdateConfig,
         onFlexibleDownloaded: () -> Unit,
         onStoreFlowFinished: (UpdateStoreFlowType, Boolean) -> Unit,
-        onNoImmediateUpdateResumed: () -> Unit = {},
+        onNoImmediateUpdateResumed: (StoreSnapshot?) -> Unit = {},
     ): PandaKitResult<Boolean> {
         if (activity.isFinishing || activity.isDestroyed) {
             return PandaKitResult.Success(false)
@@ -238,7 +269,7 @@ internal class PlayStoreUpdateLauncher {
                     }
 
                     if (!didResumeImmediate) {
-                        onNoImmediateUpdateResumed()
+                        onNoImmediateUpdateResumed(appUpdateInfo?.toStoreSnapshot())
                     }
                 } catch (throwable: Throwable) {
                     if (throwable is CancellationException) throw throwable
@@ -247,7 +278,7 @@ internal class PlayStoreUpdateLauncher {
                         message = "Failed while resuming pending Google Play update.",
                         throwable = throwable,
                     )
-                    onNoImmediateUpdateResumed()
+                    onNoImmediateUpdateResumed(null)
                 }
             }
             PandaKitResult.Success(true)
@@ -258,7 +289,7 @@ internal class PlayStoreUpdateLauncher {
                 message = "Unable to query Google Play pending update info.",
                 throwable = throwable,
             )
-            onNoImmediateUpdateResumed()
+            onNoImmediateUpdateResumed(null)
             PandaKitResult.Failure(
                 PandaKitError(
                     code = PandaKitError.Code.UNKNOWN,

@@ -62,6 +62,7 @@ internal object UpdateEligibilityEvaluator {
         config: PandaUpdateConfig,
         nowMillis: Long,
         isDialogShowing: Boolean = false,
+        storeVersionCode: Long = 0L,
     ): UpdateEvaluation {
         val policy = status.activePolicy
         val installedVersionCode = status.installedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
@@ -74,11 +75,9 @@ internal object UpdateEligibilityEvaluator {
             )
         }
 
-        val minSupportedVersionCode = policy.minSupportedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
-        val latestVersionCode = policy.latestVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
-        val targetVersionCode = maxOf(latestVersionCode, minSupportedVersionCode)
+        val targetVersionCode = storeVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
 
-        if (targetVersionCode <= MIN_NON_NEGATIVE_LONG) {
+        if (installedVersionCode >= targetVersionCode) {
             return UpdateEvaluation(
                 installedVersionCode = installedVersionCode,
                 requirement = UpdateRequirement.None,
@@ -86,30 +85,15 @@ internal object UpdateEligibilityEvaluator {
             )
         }
 
-        val requirement: UpdateRequirement.Required = when {
-            installedVersionCode < minSupportedVersionCode -> UpdateRequirement.Required(
-                priorityMode = UpdatePriorityMode.FORCE,
-                targetVersionCode = targetVersionCode,
-                targetVersionName = policy.latestVersionName,
-            )
-            installedVersionCode < latestVersionCode -> {
-                val priorityMode = if (policy.mode == UpdatePolicyMode.FORCE) {
-                    UpdatePriorityMode.FORCE
-                } else {
-                    UpdatePriorityMode.FLEXIBLE
-                }
-                UpdateRequirement.Required(
-                    priorityMode = priorityMode,
-                    targetVersionCode = targetVersionCode,
-                    targetVersionName = policy.latestVersionName,
-                )
-            }
-            else -> return UpdateEvaluation(
-                installedVersionCode = installedVersionCode,
-                requirement = UpdateRequirement.None,
-                skipReason = UpdateSkipReason.UP_TO_DATE,
-            )
-        }
+        val requirement = UpdateRequirement.Required(
+            priorityMode = if (policy.mode == UpdatePolicyMode.FORCE) {
+                UpdatePriorityMode.FORCE
+            } else {
+                UpdatePriorityMode.FLEXIBLE
+            },
+            targetVersionCode = targetVersionCode,
+            targetVersionName = policy.latestVersionName,
+        )
 
         if (isDialogShowing) {
             return UpdateEvaluation(

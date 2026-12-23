@@ -59,14 +59,12 @@ public class FakePandaUpdateTest {
         fakeUpdate.configure(
             context = stubContext,
             config = pandaUpdateConfig {
-                defaultPolicy = UpdatePolicy(latestVersionCode = 99L, title = "Stale Default Title")
+                defaultPolicy = UpdatePolicy(latestVersionName = "0.9.0", title = "Stale Default Title")
             },
         )
         val remoteJson = """
             {
                 "enabled": "1",
-                "min_supported_version_code": 12,
-                "latest_version_code": 18,
                 "latest_version_name": " 2.4.0 ",
                 "mode": "OPTION",
                 "show_every_n_launches": 4,
@@ -85,8 +83,6 @@ public class FakePandaUpdateTest {
 
         val parsedPolicy = fakeUpdate.applyRemoteConfig(stubContext, remoteJson).getOrNull()
         assertEquals(true, parsedPolicy?.isEnabled)
-        assertEquals(12L, parsedPolicy?.minSupportedVersionCode)
-        assertEquals(18L, parsedPolicy?.latestVersionCode)
         assertEquals("2.4.0", parsedPolicy?.latestVersionName)
         assertEquals(UpdatePolicyMode.OPTION, parsedPolicy?.mode)
         assertEquals(4, parsedPolicy?.appLaunchIntervalOverride)
@@ -102,24 +98,23 @@ public class FakePandaUpdateTest {
         assertEquals("com.panda.app", parsedPolicy?.customPackageName)
         assertEquals(UpdateEvent.RemoteConfigApplied(parsedPolicy ?: UpdatePolicy()), fakeUpdate.recordedEvents.firstOrNull())
 
-        assertEquals(UpdatePolicyMode.FORCE, fakeUpdate.applyRemoteConfig(stubContext, """{"latest_version_code": 20, "update_mode": 2}""").getOrNull()?.mode)
-        assertEquals(UpdatePolicyMode.OPTION, fakeUpdate.applyRemoteConfig(stubContext, """{"latest_version_code": 20, "policy_mode": "OPTION"}""").getOrNull()?.mode)
-        assertEquals(UpdatePolicyMode.OFF, fakeUpdate.applyRemoteConfig(stubContext, """{"latest_version_code": 20, "updateMode": "OFF"}""").getOrNull()?.mode)
+        assertEquals(UpdatePolicyMode.FORCE, fakeUpdate.applyRemoteConfig(stubContext, """{"update_mode": 2}""").getOrNull()?.mode)
+        assertEquals(UpdatePolicyMode.OPTION, fakeUpdate.applyRemoteConfig(stubContext, """{"policy_mode": "OPTION"}""").getOrNull()?.mode)
+        assertEquals(UpdatePolicyMode.OFF, fakeUpdate.applyRemoteConfig(stubContext, """{"updateMode": "OFF"}""").getOrNull()?.mode)
 
         val killSwitchPolicy = fakeUpdate.applyRemoteConfig(stubContext, """{"enabled": false}""").getOrNull()
         assertEquals(false, killSwitchPolicy?.isEnabled)
-        assertEquals(0L, killSwitchPolicy?.latestVersionCode)
         assertEquals(PandaKitError.Code.INVALID_JSON, fakeUpdate.applyRemoteConfig(stubContext, "{ broken_json: ").errorOrNull()?.code)
     }
 
     @Test
     public fun `applyRemoteConfig parses i18n multi-language overrides normalizes locale keys and resolves via localeProvider`() {
+        fakeUpdate.storeVersionCode = 20L
         var activeLocale: Locale = Locale.forLanguageTag("vi-VN")
         fakeUpdate.configure(stubContext, pandaUpdateConfig { localeProvider = { activeLocale } })
 
         val remoteJson = """
             {
-                "latest_version_code": 20,
                 "mode": "OPTION",
                 "title": "New Update",
                 "description": "Default English description.",
@@ -182,19 +177,20 @@ public class FakePandaUpdateTest {
 
         val localesAliasPolicy = fakeUpdate.applyRemoteConfig(
             stubContext,
-            """{"latest_version_code": 21, "locales": {"en_US": {"title": "US Release"}}}""",
+            """{"locales": {"en_US": {"title": "US Release"}}}""",
         ).getOrNull()
         assertEquals("US Release", localesAliasPolicy?.localizedTexts?.get("en-us")?.title)
     }
 
     @Test
     public fun `mode OFF and UpdatePolicy disabled skip with DISABLED across string and numeric mode aliases`() {
+        fakeUpdate.storeVersionCode = 25L
         val offModePayloads = listOf(
-            """{"latest_version_code": 20, "min_supported_version_code": 15, "mode": "OFF"}""",
-            """{"latest_version_code": 20, "mode": "DISABLED"}""",
-            """{"latest_version_code": 20, "mode": "NONE"}""",
-            """{"latest_version_code": 20, "mode": "0"}""",
-            """{"latest_version_code": 20, "mode": 0}""",
+            """{"mode": "OFF"}""",
+            """{"mode": "DISABLED"}""",
+            """{"mode": "NONE"}""",
+            """{"mode": "0"}""",
+            """{"mode": 0}""",
         )
         for (rawPayload in offModePayloads) {
             assertEquals(UpdatePolicyMode.OFF, fakeUpdate.applyRemoteConfig(stubContext, rawPayload).getOrNull()?.mode)
@@ -206,7 +202,7 @@ public class FakePandaUpdateTest {
             assertEquals(0, fakeUpdate.appLaunchCount)
         }
 
-        fakeUpdate.setPolicy(stubContext, UpdatePolicy.forceUpdate(targetVersionCode = 25L))
+        fakeUpdate.setPolicy(stubContext, UpdatePolicy.forceUpdate())
         fakeUpdate.setEnabled(stubContext, false)
         assertEquals(UpdateSkipReason.DISABLED, fakeUpdate.evaluateEligibility(stubContext).skipReason)
         fakeUpdate.setEnabled(stubContext, true)
@@ -219,9 +215,10 @@ public class FakePandaUpdateTest {
 
     @Test
     public fun `mode OPTION with app_launch_interval 1 closes cleanly on cancel and update click`() {
+        fakeUpdate.storeVersionCode = 15L
         fakeUpdate.applyRemoteConfig(
             context = stubContext,
-            remoteConfigJson = """{"latest_version_code": 15, "mode": "OPTION", "app_launch_interval": 1}""",
+            remoteConfigJson = """{"mode": "OPTION", "app_launch_interval": 1}""",
         )
 
         assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
@@ -243,7 +240,8 @@ public class FakePandaUpdateTest {
 
     @Test
     public fun `mode OPTION with app_launch_interval 3 prompts on 1st and 4th launches and resets on version bump`() {
-        fakeUpdate.applyRemoteConfig(stubContext, """{"latest_version_code": 15, "mode": 1, "app_launch_interval": 3}""")
+        fakeUpdate.storeVersionCode = 15L
+        fakeUpdate.applyRemoteConfig(stubContext, """{"mode": 1, "app_launch_interval": 3}""")
         assertEquals(UpdatePolicyMode.OPTION, fakeUpdate.readStatus(stubContext).activePolicy.mode)
 
         assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
@@ -266,38 +264,75 @@ public class FakePandaUpdateTest {
         assertEquals(PandaKitResult.Success(false), fakeUpdate.checkAndShow(stubActivity))
         assertEquals(5, fakeUpdate.appLaunchCount)
 
-        fakeUpdate.applyRemoteConfig(stubContext, """{"latest_version_code": 16, "mode": "OPTIONAL", "appLaunchInterval": 3}""")
-        assertEquals(0, fakeUpdate.appLaunchCount)
+        fakeUpdate.applyRemoteConfig(stubContext, """{"mode": "OPTIONAL", "appLaunchInterval": 3}""")
+        fakeUpdate.storeVersionCode = 16L
         assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
         assertEquals(1, fakeUpdate.appLaunchCount)
     }
 
     @Test
-    public fun `evaluateEligibility escalates minSupportedVersionCode to FORCE even when mode is FLEXIBLE`() {
-        fakeUpdate.setPolicy(stubContext, UpdatePolicy(minSupportedVersionCode = 0L, latestVersionCode = 0L, mode = UpdatePolicyMode.FORCE))
-        assertEquals(UpdateSkipReason.UP_TO_DATE, fakeUpdate.evaluateEligibility(stubContext).skipReason)
-
-        fakeUpdate.setPolicy(
-            stubContext,
-            UpdatePolicy(minSupportedVersionCode = 12L, latestVersionCode = 15L, latestVersionName = "1.5.0", mode = UpdatePolicyMode.FLEXIBLE),
+    public fun `checkAndShow ignores the store version when the store cannot be verified`() {
+        fakeUpdate.storeVersionCode = 15L
+        val unverifiableConfigs = listOf(
+            pandaUpdateConfig { shouldVerifyStoreAvailability = false },
+            pandaUpdateConfig { customStoreUrl = "https://example.com/app" },
         )
+
+        for (config in unverifiableConfigs) {
+            fakeUpdate.configure(stubContext, config)
+
+            assertEquals(PandaKitResult.Success(false), fakeUpdate.checkAndShow(stubActivity))
+            assertEquals(UpdateEvent.Skipped(UpdateSkipReason.UP_TO_DATE), fakeUpdate.recordedEvents.lastOrNull())
+        }
+    }
+
+    @Test
+    public fun `resume records the store version and a withdrawn release clears it`() {
+        fakeUpdate.storeVersionCode = 15L
+        fakeUpdate.setPolicy(stubContext, UpdatePolicy(latestVersionName = "1.5.0", mode = UpdatePolicyMode.FORCE))
+
+        fakeUpdate.resumePendingUpdateIfNeeded(stubActivity)
         assertEquals(
             UpdateRequirement.Required(UpdatePriorityMode.FORCE, 15L, "1.5.0"),
             fakeUpdate.evaluateEligibility(stubContext).requirement,
         )
 
-        fakeUpdate.setPolicy(
-            stubContext,
-            UpdatePolicy(minSupportedVersionCode = 10L, latestVersionCode = 15L, latestVersionName = "1.5.0", mode = UpdatePolicyMode.AUTO),
-        )
+        fakeUpdate.storeVersionCode = 0L
+        fakeUpdate.resumePendingUpdateIfNeeded(stubActivity)
+        assertEquals(UpdateRequirement.None, fakeUpdate.evaluateEligibility(stubContext).requirement)
+    }
+
+    @Test
+    public fun `evaluateEligibility only knows the version the store already reported`() {
+        fakeUpdate.storeVersionCode = 15L
+        fakeUpdate.setPolicy(stubContext, UpdatePolicy(latestVersionName = "1.5.0", mode = UpdatePolicyMode.FORCE))
+        assertEquals(UpdateSkipReason.UP_TO_DATE, fakeUpdate.evaluateEligibility(stubContext).skipReason)
+
+        fakeUpdate.checkAndShow(stubActivity)
+
         assertEquals(
-            UpdateRequirement.Required(UpdatePriorityMode.FLEXIBLE, 15L, "1.5.0"),
+            UpdateRequirement.Required(UpdatePriorityMode.FORCE, 15L, "1.5.0"),
             fakeUpdate.evaluateEligibility(stubContext).requirement,
         )
     }
 
     @Test
+    public fun `checkAndShow takes the target from the store and reports when it has nothing newer`() {
+        fakeUpdate.setPolicy(stubContext, UpdatePolicy(mode = UpdatePolicyMode.OPTION))
+        assertEquals(PandaKitResult.Success(false), fakeUpdate.checkAndShow(stubActivity))
+        assertEquals(
+            UpdateEvent.Skipped(UpdateSkipReason.STORE_UPDATE_UNAVAILABLE),
+            fakeUpdate.recordedEvents.lastOrNull(),
+        )
+
+        fakeUpdate.storeVersionCode = 15L
+        assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
+        assertEquals(UpdateEvent.Shown(UpdatePriorityMode.FLEXIBLE, 15L), fakeUpdate.recordedEvents.lastOrNull())
+    }
+
+    @Test
     public fun `FORCE session unconditionally stays locked open across simulateUserCancel and simulateUserUpdateClick`() {
+        fakeUpdate.storeVersionCode = 25L
         var cancelCallbackInvocations = 0
         val clickedPriorities = mutableListOf<UpdatePriorityMode>()
         var beforeExternalFlowCount = 0
@@ -306,7 +341,7 @@ public class FakePandaUpdateTest {
         fakeUpdate.configure(
             context = stubContext,
             config = pandaUpdateConfig {
-                defaultPolicy = UpdatePolicy.forceUpdate(targetVersionCode = 14L, latestVersionName = "2.0.0")
+                defaultPolicy = UpdatePolicy.forceUpdate(latestVersionName = "2.0.0")
                 callbacks = PandaUpdateCallbacks(
                     onCancelClicked = { _, _ -> cancelCallbackInvocations += 1 },
                     onStoreFlowFinished = { flowType, isSuccess -> storeFlowResults.add(flowType to isSuccess) },
@@ -355,11 +390,12 @@ public class FakePandaUpdateTest {
             config = pandaUpdateConfig {
                 cooldownMillis = ONE_HOUR_MILLIS
                 maxDismissCount = 2
-                defaultPolicy = UpdatePolicy(minSupportedVersionCode = 5L, latestVersionCode = 15L, latestVersionName = "1.5.0", mode = UpdatePolicyMode.FLEXIBLE)
+                defaultPolicy = UpdatePolicy(latestVersionName = "1.5.0", mode = UpdatePolicyMode.FLEXIBLE)
                 callbacks = PandaUpdateCallbacks(onCancelClicked = { _, _ -> cancelCallbackCount += 1 })
             },
         )
 
+        fakeUpdate.storeVersionCode = 15L
         assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
         fakeUpdate.simulateUserCancel(dismissSource = UpdateDismissSource.LATER_BUTTON)
         assertEquals(1, cancelCallbackCount)
@@ -381,11 +417,11 @@ public class FakePandaUpdateTest {
         fakeUpdate.simulateFlexibleUpdateDownloaded()
         assertTrue(fakeUpdate.readStatus(stubContext).isFlexibleUpdateDownloaded)
 
-        fakeUpdate.setPolicy(stubContext, UpdatePolicy(minSupportedVersionCode = 5L, latestVersionCode = 16L, latestVersionName = "1.6.0", mode = UpdatePolicyMode.FLEXIBLE))
-        assertEquals(0, fakeUpdate.readStatus(stubContext).dismissCount)
-        assertEquals(0, fakeUpdate.appLaunchCount)
-        assertFalse(fakeUpdate.readStatus(stubContext).isFlexibleUpdateDownloaded)
+        fakeUpdate.storeVersionCode = 16L
         assertEquals(PandaKitResult.Success(true), fakeUpdate.checkAndShow(stubActivity))
+        assertEquals(0, fakeUpdate.readStatus(stubContext).dismissCount)
+        assertEquals(1, fakeUpdate.appLaunchCount)
+        assertFalse(fakeUpdate.readStatus(stubContext).isFlexibleUpdateDownloaded)
         fakeUpdate.simulateUserCancel(dismissSource = UpdateDismissSource.LATER_BUTTON)
 
         simulatedClockMillis += TWO_HOURS_MILLIS
@@ -453,6 +489,7 @@ public class FakePandaUpdateTest {
 
     @Test
     public fun `FakePandaUpdate emits PandaKitAnalytics events matching UpdateAnalyticsTracker and respects isAnalyticsEnabled`() {
+        fakeUpdate.storeVersionCode = 20L
         val trackedEvents = mutableListOf<Pair<String, Map<String, Any>>>()
         PandaKitAnalytics.setTracker { eventName, params ->
             trackedEvents.add(eventName to params)
@@ -468,7 +505,7 @@ public class FakePandaUpdateTest {
 
         fakeUpdate.applyRemoteConfig(
             stubContext,
-            """{"latest_version_code": 20, "mode": "OPTION", "app_launch_interval": 1}""",
+            """{"mode": "OPTION", "app_launch_interval": 1}""",
         )
         fakeUpdate.checkAndShow(stubActivity)
         fakeUpdate.simulateUserUpdateClick()
@@ -500,7 +537,6 @@ public class FakePandaUpdateTest {
             ),
             trackedEvents.map { it.first },
         )
-        assertEquals(20L, trackedEvents[0].second["latest_version_code"])
         assertEquals("flexible", trackedEvents[1].second["priority_mode"])
         assertEquals(true, trackedEvents[2].second["routed_to_store"])
         assertEquals("play_store_listing", trackedEvents[3].second["flow_type"])

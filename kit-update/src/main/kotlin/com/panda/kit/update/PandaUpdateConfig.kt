@@ -28,6 +28,8 @@ public data class PandaUpdateConfig(
     public val analyticsEventPrefix: String = DEFAULT_ANALYTICS_PREFIX,
     public val onBeforeExternalFlow: (() -> Unit)? = null,
     public val listener: PandaUpdateListener? = null,
+    public val shouldVerifyStoreAvailability: Boolean = true,
+    public val debugStoreVersionCode: Long? = null,
 ) {
     public class Builder {
         public var defaultPolicy: UpdatePolicy = UpdatePolicy()
@@ -53,6 +55,13 @@ public data class PandaUpdateConfig(
         public var analyticsEventPrefix: String = DEFAULT_ANALYTICS_PREFIX
         public var onBeforeExternalFlow: (() -> Unit)? = null
         public var listener: PandaUpdateListener? = null
+        public var shouldVerifyStoreAvailability: Boolean = true
+
+        /**
+         * Pretends Google Play offers this versionCode, so the whole `checkAndShow` flow can be tried on
+         * a build Play knows nothing about. Ignored unless the host app is debuggable.
+         */
+        public var debugStoreVersionCode: Long? = null
 
         public fun languageTag(provider: () -> String?): Unit {
             localeProvider = {
@@ -97,6 +106,8 @@ public data class PandaUpdateConfig(
             analyticsEventPrefix = analyticsEventPrefix.ifBlank { DEFAULT_ANALYTICS_PREFIX },
             onBeforeExternalFlow = onBeforeExternalFlow,
             listener = listener,
+            shouldVerifyStoreAvailability = shouldVerifyStoreAvailability,
+            debugStoreVersionCode = debugStoreVersionCode,
         )
     }
 

@@ -60,6 +60,7 @@ public enum class UpdateSkipReason {
     COOLDOWN_ACTIVE,
     ACTIVITY_NOT_READY,
     DIALOG_ALREADY_SHOWING,
+    STORE_UPDATE_UNAVAILABLE,
 }
 
 @Keep
@@ -74,8 +75,6 @@ public data class LocalizedUpdateText(
 @Keep
 public data class UpdatePolicy(
     public val isEnabled: Boolean = true,
-    public val minSupportedVersionCode: Long = 0L,
-    public val latestVersionCode: Long = 0L,
     public val latestVersionName: String = "",
     public val mode: UpdatePolicyMode = UpdatePolicyMode.AUTO,
     public val appLaunchIntervalOverride: Int? = null,
@@ -100,31 +99,24 @@ public data class UpdatePolicy(
         )
 
         public fun forceUpdate(
-            targetVersionCode: Long,
             latestVersionName: String = "",
             title: String = "",
             description: String = "",
             whatsNewItems: List<String> = emptyList(),
             updateButtonText: String = "",
             localizedTexts: Map<String, LocalizedUpdateText> = emptyMap(),
-        ): UpdatePolicy {
-            val sanitizedTarget = targetVersionCode.coerceAtLeast(0L)
-            return UpdatePolicy(
-                isEnabled = true,
-                minSupportedVersionCode = sanitizedTarget,
-                latestVersionCode = sanitizedTarget,
-                latestVersionName = latestVersionName,
-                mode = UpdatePolicyMode.FORCE,
-                title = title,
-                description = description,
-                whatsNewItems = whatsNewItems,
-                updateButtonText = updateButtonText,
-                localizedTexts = localizedTexts,
-            )
-        }
+        ): UpdatePolicy = UpdatePolicy(
+            isEnabled = true,
+            latestVersionName = latestVersionName,
+            mode = UpdatePolicyMode.FORCE,
+            title = title,
+            description = description,
+            whatsNewItems = whatsNewItems,
+            updateButtonText = updateButtonText,
+            localizedTexts = localizedTexts,
+        )
 
         public fun optionUpdate(
-            latestVersionCode: Long,
             appLaunchInterval: Int = DEFAULT_APP_LAUNCH_INTERVAL,
             maxDismissCount: Int = PandaUpdateConfig.UNLIMITED_DISMISS_COUNT,
             latestVersionName: String = "",
@@ -136,8 +128,6 @@ public data class UpdatePolicy(
             localizedTexts: Map<String, LocalizedUpdateText> = emptyMap(),
         ): UpdatePolicy = UpdatePolicy(
             isEnabled = true,
-            minSupportedVersionCode = 0L,
-            latestVersionCode = latestVersionCode.coerceAtLeast(0L),
             latestVersionName = latestVersionName,
             mode = UpdatePolicyMode.OPTION,
             appLaunchIntervalOverride = appLaunchInterval.coerceAtLeast(DEFAULT_APP_LAUNCH_INTERVAL),

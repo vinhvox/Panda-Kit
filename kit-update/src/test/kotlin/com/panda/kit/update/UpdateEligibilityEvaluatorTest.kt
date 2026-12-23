@@ -16,8 +16,6 @@ public class UpdateEligibilityEvaluatorTest {
             installedVersionCode = 10L,
             activePolicy = UpdatePolicy(
                 isEnabled = true,
-                minSupportedVersionCode = 20L,
-                latestVersionCode = 30L,
             ),
             dismissCount = 0,
             skippedVersionCode = 0L,
@@ -28,6 +26,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = disabledStatus,
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 30L,
         )
         assertEquals(UpdateRequirement.None, sdkDisabledEval.requirement)
         assertEquals(UpdateSkipReason.DISABLED, sdkDisabledEval.skipReason)
@@ -40,6 +39,7 @@ public class UpdateEligibilityEvaluatorTest {
             ),
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 30L,
         )
         assertEquals(UpdateRequirement.None, policyDisabledEval.requirement)
         assertEquals(UpdateSkipReason.DISABLED, policyDisabledEval.skipReason)
@@ -54,6 +54,7 @@ public class UpdateEligibilityEvaluatorTest {
             ),
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 30L,
         )
         assertEquals(UpdateRequirement.None, modeOffEval.requirement)
         assertEquals(UpdateSkipReason.DISABLED, modeOffEval.skipReason)
@@ -66,22 +67,21 @@ public class UpdateEligibilityEvaluatorTest {
             ),
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 30L,
         )
         assertEquals(UpdateRequirement.None, factoryDisabledEval.requirement)
         assertEquals(UpdateSkipReason.DISABLED, factoryDisabledEval.skipReason)
     }
 
     @Test
-    public fun `requires FORCE when installed is below minSupportedVersionCode and ignores cooldown dismiss and skip`() {
+    public fun `requires FORCE when mode is FORCE and ignores cooldown dismiss and skip`() {
         val status = UpdateStatusSnapshot(
             isEnabled = true,
             installedVersionCode = 15L,
             activePolicy = UpdatePolicy(
                 isEnabled = true,
-                minSupportedVersionCode = 20L,
-                latestVersionCode = 25L,
                 latestVersionName = "2.5.0",
-                mode = UpdatePolicyMode.AUTO,
+                mode = UpdatePolicyMode.FORCE,
             ),
             dismissCount = 99,
             skippedVersionCode = 25L,
@@ -96,6 +96,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status,
             config = config,
             nowMillis = 100_000L,
+            storeVersionCode = 25L,
         )
 
         assertTrue(evaluation.shouldPrompt)
@@ -111,13 +112,11 @@ public class UpdateEligibilityEvaluatorTest {
     }
 
     @Test
-    public fun `requires FORCE when policy mode is FORCE and installed is below latestVersionCode`() {
+    public fun `requires FORCE when policy mode is FORCE and installed is below the store version`() {
         val status = UpdateStatusSnapshot(
             isEnabled = true,
             installedVersionCode = 22L,
             activePolicy = UpdatePolicy(
-                minSupportedVersionCode = 20L,
-                latestVersionCode = 25L,
                 latestVersionName = "2.5.0",
                 mode = UpdatePolicyMode.FORCE,
             ),
@@ -130,6 +129,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status,
             config = PandaUpdateConfig(cooldownMillis = 60_000L, maxDismissCount = 2),
             nowMillis = 55_000L,
+            storeVersionCode = 25L,
         )
 
         assertTrue(evaluation.shouldPrompt)
@@ -145,13 +145,11 @@ public class UpdateEligibilityEvaluatorTest {
     }
 
     @Test
-    public fun `requires FLEXIBLE when installed is at least minSupported but below latestVersionCode`() {
+    public fun `requires FLEXIBLE when installed is below the store version`() {
         val status = UpdateStatusSnapshot(
             isEnabled = true,
             installedVersionCode = 20L,
             activePolicy = UpdatePolicy(
-                minSupportedVersionCode = 20L,
-                latestVersionCode = 25L,
                 latestVersionName = "2.5.0",
                 mode = UpdatePolicyMode.AUTO,
             ),
@@ -164,6 +162,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status,
             config = PandaUpdateConfig(cooldownMillis = 5_000L, maxDismissCount = 3),
             nowMillis = 20_000L,
+            storeVersionCode = 25L,
         )
 
         assertTrue(evaluation.shouldPrompt)
@@ -184,8 +183,6 @@ public class UpdateEligibilityEvaluatorTest {
             isEnabled = true,
             installedVersionCode = 25L,
             activePolicy = UpdatePolicy(
-                minSupportedVersionCode = 20L,
-                latestVersionCode = 25L,
                 mode = UpdatePolicyMode.FORCE,
             ),
             dismissCount = 0,
@@ -197,6 +194,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status,
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 25L,
         )
 
         assertFalse(evaluation.shouldPrompt)
@@ -205,14 +203,12 @@ public class UpdateEligibilityEvaluatorTest {
     }
 
     @Test
-    public fun `returns UP_TO_DATE when policy version codes are unset zero even if mode is FORCE`() {
+    public fun `returns UP_TO_DATE when the store has reported no version even if mode is FORCE`() {
         val unsetForceStatus = UpdateStatusSnapshot(
             isEnabled = true,
             installedVersionCode = 10L,
             activePolicy = UpdatePolicy(
                 isEnabled = true,
-                minSupportedVersionCode = 0L,
-                latestVersionCode = 0L,
                 mode = UpdatePolicyMode.FORCE,
             ),
             dismissCount = 0,
@@ -224,6 +220,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = unsetForceStatus,
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 0L,
         )
 
         assertFalse(evaluation.shouldPrompt)
@@ -237,8 +234,6 @@ public class UpdateEligibilityEvaluatorTest {
             isEnabled = true,
             installedVersionCode = 10L,
             activePolicy = UpdatePolicy(
-                minSupportedVersionCode = 5L,
-                latestVersionCode = 15L,
                 mode = UpdatePolicyMode.FLEXIBLE,
             ),
             dismissCount = 0,
@@ -254,6 +249,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = baseStatus.copy(skippedVersionCode = 15L),
             config = config,
             nowMillis = 200_000L,
+            storeVersionCode = 15L,
         )
         assertFalse(skippedVersionEval.shouldPrompt)
         assertEquals(UpdateSkipReason.VERSION_SKIPPED, skippedVersionEval.skipReason)
@@ -262,6 +258,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = baseStatus.copy(dismissCount = 3),
             config = config,
             nowMillis = 200_000L,
+            storeVersionCode = 15L,
         )
         assertFalse(maxDismissEval.shouldPrompt)
         assertEquals(UpdateSkipReason.MAX_DISMISS_COUNT_REACHED, maxDismissEval.skipReason)
@@ -270,6 +267,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = baseStatus.copy(lastShownAtMillis = 150_000L),
             config = config,
             nowMillis = 190_000L,
+            storeVersionCode = 15L,
         )
         assertFalse(cooldownEval.shouldPrompt)
         assertEquals(UpdateSkipReason.COOLDOWN_ACTIVE, cooldownEval.skipReason)
@@ -278,6 +276,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = baseStatus.copy(lastShownAtMillis = 500_000L),
             config = config,
             nowMillis = 100_000L,
+            storeVersionCode = 15L,
         )
         assertTrue(clockRollbackEval.shouldPrompt)
         assertNull(clockRollbackEval.skipReason)
@@ -289,7 +288,6 @@ public class UpdateEligibilityEvaluatorTest {
             isEnabled = true,
             installedVersionCode = 10L,
             activePolicy = UpdatePolicy(
-                latestVersionCode = 20L,
                 cooldownMillisOverride = 120_000L,
                 maxDismissCountOverride = 1,
             ),
@@ -306,6 +304,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status,
             config = permissiveConfig,
             nowMillis = 500_000L,
+            storeVersionCode = 20L,
         )
         assertEquals(UpdateSkipReason.MAX_DISMISS_COUNT_REACHED, dismissOverrideEval.skipReason)
 
@@ -313,6 +312,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = status.copy(dismissCount = 0),
             config = permissiveConfig,
             nowMillis = 150_000L,
+            storeVersionCode = 20L,
         )
         assertEquals(UpdateSkipReason.COOLDOWN_ACTIVE, cooldownOverrideEval.skipReason)
     }
@@ -320,7 +320,6 @@ public class UpdateEligibilityEvaluatorTest {
     @Test
     public fun `option update with appLaunchInterval 1 shows every launch and allows unlimited dismissals when maxDismissCount is 0`() {
         val policy = UpdatePolicy.optionUpdate(
-            latestVersionCode = 30L,
             appLaunchInterval = 1,
             maxDismissCount = PandaUpdateConfig.UNLIMITED_DISMISS_COUNT,
             latestVersionName = "3.0.0",
@@ -340,6 +339,7 @@ public class UpdateEligibilityEvaluatorTest {
                 ),
                 config = config,
                 nowMillis = 100_000L,
+                storeVersionCode = 30L,
             )
             assertTrue("Expected prompt on launchCount=$launchCount", evaluation.shouldPrompt)
             assertNull(evaluation.skipReason)
@@ -357,7 +357,6 @@ public class UpdateEligibilityEvaluatorTest {
     @Test
     public fun `option update with appLaunchInterval 3 prompts on 1st 4th and 7th launches and skips intermediate launches`() {
         val policy = UpdatePolicy.optionUpdate(
-            latestVersionCode = 40L,
             appLaunchInterval = 3,
             latestVersionName = "4.0.0",
         )
@@ -386,6 +385,7 @@ public class UpdateEligibilityEvaluatorTest {
                 ),
                 config = config,
                 nowMillis = 200_000L,
+                storeVersionCode = 40L,
             )
             assertEquals(
                 "Unexpected shouldPrompt for appLaunchCount=$appLaunchCount",
@@ -411,7 +411,6 @@ public class UpdateEligibilityEvaluatorTest {
     @Test
     public fun `forceUpdate factory ignores appLaunchInterval and always requires FORCE`() {
         val forcePolicy = UpdatePolicy.forceUpdate(
-            targetVersionCode = 50L,
             latestVersionName = "5.0.0",
         )
         val evaluation = UpdateEligibilityEvaluator.evaluate(
@@ -426,6 +425,7 @@ public class UpdateEligibilityEvaluatorTest {
             ),
             config = PandaUpdateConfig(appLaunchInterval = 5, maxDismissCount = 1, cooldownMillis = 60_000L),
             nowMillis = 100_000L,
+            storeVersionCode = 50L,
         )
         assertTrue(evaluation.shouldPrompt)
         assertNull(evaluation.skipReason)
@@ -445,7 +445,6 @@ public class UpdateEligibilityEvaluatorTest {
             isEnabled = true,
             installedVersionCode = 10L,
             activePolicy = UpdatePolicy.optionUpdate(
-                latestVersionCode = 20L,
                 latestVersionName = "2.0.0",
             ),
             dismissCount = 0,
@@ -456,6 +455,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = flexibleStatus,
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 20L,
             isDialogShowing = true,
         )
         assertFalse(flexibleEval.shouldPrompt)
@@ -471,7 +471,6 @@ public class UpdateEligibilityEvaluatorTest {
 
         val forceStatus = flexibleStatus.copy(
             activePolicy = UpdatePolicy.forceUpdate(
-                targetVersionCode = 20L,
                 latestVersionName = "2.0.0",
             ),
         )
@@ -479,6 +478,7 @@ public class UpdateEligibilityEvaluatorTest {
             status = forceStatus,
             config = PandaUpdateConfig(),
             nowMillis = 100_000L,
+            storeVersionCode = 20L,
             isDialogShowing = true,
         )
         assertFalse(forceEval.shouldPrompt)

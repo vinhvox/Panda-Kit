@@ -95,7 +95,7 @@ public class UpdateQuickSetupTest {
         val successResult = controller.syncRemoteConfig(context = context) { validJson }
         assertTrue(successResult is PandaKitResult.Success)
         assertEquals(1, controller.applyRemoteConfigCalls)
-        assertEquals(42L, successResult.getOrNull()?.latestVersionCode)
+        assertEquals("2.1.0", successResult.getOrNull()?.latestVersionName)
     }
 
     @Test

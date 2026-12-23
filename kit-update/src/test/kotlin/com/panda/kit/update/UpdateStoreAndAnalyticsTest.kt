@@ -38,10 +38,69 @@ public class UpdateStoreAndAnalyticsTest {
     }
 
     @Test
+    public fun `a simulated version resets counters but is never stored as a play report`() {
+        val store = UpdateStore(customPreferences = InMemorySharedPreferences())
+        store.recordCancelled()
+
+        store.trackTargetVersion(versionCode = 999L, isSimulated = true)
+
+        assertEquals(0L, store.readStoreReportedVersionCode())
+        assertEquals(0, store.readStatus().dismissCount)
+    }
+
+    @Test
+    public fun `version tracked by 0_1_0 from remote config is not treated as a play report`() {
+        val preferences = InMemorySharedPreferences()
+        preferences.edit().putLong(UpdateStore.KEY_LAST_TRACKED_TARGET_VERSION_CODE, 99L).apply()
+
+        assertEquals(0L, UpdateStore(customPreferences = preferences).readStoreReportedVersionCode())
+    }
+
+    @Test
+    public fun `a withdrawn release clears the report without resetting the counters on resume`() {
+        val store = UpdateStore(customPreferences = InMemorySharedPreferences())
+        store.trackTargetVersion(versionCode = 12L)
+        store.recordCancelled()
+
+        store.clearStoreReportedVersion()
+        assertEquals(0L, store.readStoreReportedVersionCode())
+
+        store.trackTargetVersion(versionCode = 12L)
+        assertEquals(12L, store.readStoreReportedVersionCode())
+        assertEquals(1, store.readStatus().dismissCount)
+    }
+
+    @Test
+    public fun `store resets dismiss count when play offers a newer release`() {
+        val store = UpdateStore(customPreferences = InMemorySharedPreferences())
+        store.trackTargetVersion(versionCode = 10L)
+        store.recordCancelled()
+
+        store.trackTargetVersion(versionCode = 10L)
+        assertEquals(1, store.readStatus().dismissCount)
+
+        store.trackTargetVersion(versionCode = 11L)
+        assertEquals(0, store.readStatus().dismissCount)
+        assertEquals(11L, store.readStoreReportedVersionCode())
+    }
+
+    @Test
+    public fun `a lower play version still counts as a different release`() {
+        val store = UpdateStore(customPreferences = InMemorySharedPreferences())
+        store.trackTargetVersion(versionCode = 50L)
+        store.recordCancelled()
+
+        store.trackTargetVersion(versionCode = 49L)
+
+        assertEquals(49L, store.readStoreReportedVersionCode())
+        assertEquals(0, store.readStatus().dismissCount)
+    }
+
+    @Test
     public fun `store persists fields and falls back to defaultPolicy until remote policy is saved`() {
         val preferences = InMemorySharedPreferences()
         val store = UpdateStore(customPreferences = preferences)
-        val defaultPolicy = UpdatePolicy(latestVersionCode = 10L, latestVersionName = "1.0.0")
+        val defaultPolicy = UpdatePolicy(latestVersionName = "1.0.0")
         store.updateConfig(config = PandaUpdateConfig(defaultPolicy = defaultPolicy))
 
         val initialStatus = store.readStatus(installedVersionCodeOverride = 8L)
@@ -82,61 +141,25 @@ public class UpdateStoreAndAnalyticsTest {
     }
 
     @Test
-    public fun `store resets appLaunchCount dismissCount and flexible download flag when latestVersionCode increases to newer release`() {
-        val preferences = InMemorySharedPreferences()
-        val store = UpdateStore(customPreferences = preferences)
-
-        val releaseV10 = UpdatePolicy(
-            latestVersionCode = 10L,
-            latestVersionName = "1.0.0",
-            whatsNewItems = listOf("Initial release"),
-        )
-        store.savePolicy(policy = releaseV10)
+    public fun `saving a policy keeps the counters and a newer play release resets them`() {
+        val store = UpdateStore(customPreferences = InMemorySharedPreferences())
+        store.trackTargetVersion(versionCode = 10L)
         assertEquals(1, store.recordAppLaunch())
-        assertEquals(2, store.recordAppLaunch())
-        assertEquals(3, store.recordAppLaunch())
         assertEquals(1, store.recordCancelled())
-        assertEquals(2, store.recordCancelled())
         store.setFlexibleUpdateDownloaded(isDownloaded = true)
 
-        // Saving the same version code preserves existing appLaunchCount and dismissCount
-        store.savePolicy(policy = releaseV10.copy(title = "Updated Copy"))
-        val sameVersionStatus = store.readStatus()
-        assertEquals(3, sameVersionStatus.appLaunchCount)
-        assertEquals(2, sameVersionStatus.dismissCount)
-        assertTrue(sameVersionStatus.isFlexibleUpdateDownloaded)
-        assertEquals("Updated Copy", sameVersionStatus.activePolicy.title)
+        store.savePolicy(policy = UpdatePolicy(title = "Updated Copy"))
+        val savedStatus = store.readStatus()
+        assertEquals(1, savedStatus.appLaunchCount)
+        assertEquals(1, savedStatus.dismissCount)
+        assertTrue(savedStatus.isFlexibleUpdateDownloaded)
+        assertEquals("Updated Copy", savedStatus.activePolicy.title)
 
-        // Saving a newer latestVersionCode resets appLaunchCount and dismissCount to 0 so new release is not muted
-        val releaseV12 = UpdatePolicy(
-            latestVersionCode = 12L,
-            latestVersionName = "1.2.0",
-            whatsNewItems = listOf("Major upgrade"),
-        )
-        store.savePolicy(policy = releaseV12)
-        val newerVersionStatus = store.readStatus()
-        assertEquals(0, newerVersionStatus.appLaunchCount)
-        assertEquals(0, newerVersionStatus.dismissCount)
-        assertFalse(newerVersionStatus.isFlexibleUpdateDownloaded)
-        assertEquals(12L, newerVersionStatus.activePolicy.latestVersionCode)
-    }
-
-    @Test
-    public fun `store resets appLaunchCount when defaultPolicy latestVersionCode bumps before remote policy exists`() {
-        val preferences = InMemorySharedPreferences()
-        val store = UpdateStore(customPreferences = preferences)
-
-        store.updateConfig(
-            config = PandaUpdateConfig(defaultPolicy = UpdatePolicy(latestVersionCode = 10L)),
-        )
-        assertEquals(1, store.recordAppLaunch())
-        assertEquals(2, store.recordAppLaunch())
-        assertEquals(2, store.readStatus().appLaunchCount)
-
-        store.updateConfig(
-            config = PandaUpdateConfig(defaultPolicy = UpdatePolicy(latestVersionCode = 14L)),
-        )
-        assertEquals(0, store.readStatus().appLaunchCount)
+        store.trackTargetVersion(versionCode = 12L)
+        val newerReleaseStatus = store.readStatus()
+        assertEquals(0, newerReleaseStatus.appLaunchCount)
+        assertEquals(0, newerReleaseStatus.dismissCount)
+        assertFalse(newerReleaseStatus.isFlexibleUpdateDownloaded)
     }
 
     @Test
@@ -156,8 +179,6 @@ public class UpdateStoreAndAnalyticsTest {
         }
         val policy = UpdatePolicy(
             isEnabled = true,
-            minSupportedVersionCode = 10L,
-            latestVersionCode = 20L,
             mode = UpdatePolicyMode.FORCE,
             appLaunchIntervalOverride = 3,
         )
@@ -203,8 +224,6 @@ public class UpdateStoreAndAnalyticsTest {
         val remoteConfigEvent = requireNotNull(recordedEvents.getOrNull(0))
         assertEquals("host_update_remote_config_applied", remoteConfigEvent.eventName)
         assertEquals(true, remoteConfigEvent.params["is_enabled"])
-        assertEquals(10L, remoteConfigEvent.params["min_version_code"])
-        assertEquals(20L, remoteConfigEvent.params["latest_version_code"])
         assertEquals("force", remoteConfigEvent.params["mode"])
         assertEquals(3, remoteConfigEvent.params["app_launch_interval"])
 

@@ -31,6 +31,7 @@ public class FakePandaUpdate(
     )
     private var policySource: PolicySource = PolicySource.Default
     private var lastTrackedTargetVersionCode: Long = FakeUpdateEvaluator.MIN_VERSION_CODE
+    private var storeReportedVersionCode: Long = FakeUpdateEvaluator.MIN_VERSION_CODE
     private var dialogSessionState: DialogSessionState = DialogSessionState.Idle
     private var activeDialogRenderer: PandaUpdateDialogRenderer? = null
 
@@ -41,6 +42,9 @@ public class FakePandaUpdate(
     public val recordedEvents: List<UpdateEvent>
         get() = mutableRecordedEvents.toList()
     public var forcedError: PandaKitError? = null
+
+    /** The versionCode Google Play offers this device; 0 means it has nothing to offer. */
+    public var storeVersionCode: Long = FakeUpdateEvaluator.MIN_VERSION_CODE
     public var lastShownContent: UpdateDialogContent? = null
         private set
     public var lastShownPriorityMode: UpdatePriorityMode? = null
@@ -95,8 +99,6 @@ public class FakePandaUpdate(
                     suffix = "remote_config_applied",
                     params = mapOf(
                         "is_enabled" to sanitizedPolicy.isEnabled,
-                        "min_version_code" to sanitizedPolicy.minSupportedVersionCode,
-                        "latest_version_code" to sanitizedPolicy.latestVersionCode,
                         "mode" to sanitizedPolicy.mode.name.lowercase(Locale.ROOT),
                         "app_launch_interval" to effectiveLaunchInterval,
                     ),
@@ -127,6 +129,14 @@ public class FakePandaUpdate(
     ): UpdateEvaluation {
         val effectiveInstalledVersion = (installedVersionCodeOverride ?: installedVersionCode)
             .coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE)
+        // Like the real SDK, this uses the last version the store reported instead of asking it again.
+        return evaluateWith(effectiveInstalledVersion, storeReportedVersionCode)
+    }
+
+    private fun evaluateWith(
+        effectiveInstalledVersion: Long,
+        offeredVersionCode: Long,
+    ): UpdateEvaluation {
         return FakeUpdateEvaluator.evaluate(
             effectiveInstalledVersion = effectiveInstalledVersion,
             statusSnapshot = statusSnapshot,
@@ -134,6 +144,7 @@ public class FakePandaUpdate(
             configuredConfig = configuredConfig,
             nowMillis = nowMillisProvider(),
             isDialogShowing = dialogSessionState is DialogSessionState.Showing,
+            storeVersionCode = offeredVersionCode,
         )
     }
 
@@ -158,9 +169,13 @@ public class FakePandaUpdate(
             return PandaKitResult.Success(false)
         }
 
-        val evaluation = evaluateEligibility(context = activity)
+        val offeredVersionCode = resolveOfferedVersionCode(activity)
+        trackStoreVersion(offeredVersionCode, canFollowStore(activity))
+        val evaluation = evaluateWith(installedVersionCode, offeredVersionCode)
         val requiredUpdate = evaluation.requirement as? UpdateRequirement.Required
-        val skipReason = evaluation.skipReason
+        val isStoreUnavailable = evaluation.skipReason == UpdateSkipReason.UP_TO_DATE &&
+            canFollowStore(activity)
+        val skipReason = if (isStoreUnavailable) UpdateSkipReason.STORE_UPDATE_UNAVAILABLE else evaluation.skipReason
 
         if (
             requiredUpdate != null &&
@@ -221,9 +236,7 @@ public class FakePandaUpdate(
             return PandaKitResult.Success(false)
         }
 
-        val policy = resolveActivePolicy()
-        val targetVersionCode = maxOf(policy.latestVersionCode, policy.minSupportedVersionCode)
-            .coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE)
+        val targetVersionCode = storeReportedVersionCode
 
         presentSimulatedDialog(
             context = activity,
@@ -256,7 +269,9 @@ public class FakePandaUpdate(
             return PandaKitResult.Success(true)
         }
 
-        val evaluation = evaluateEligibility(context = activity)
+        val offeredVersionCode = resolveOfferedVersionCode(activity)
+        trackStoreVersion(offeredVersionCode, canFollowStore(activity))
+        val evaluation = evaluateWith(installedVersionCode, offeredVersionCode)
         val requiredUpdate = evaluation.requirement as? UpdateRequirement.Required
         if (
             evaluation.skipReason == null &&
@@ -300,17 +315,13 @@ public class FakePandaUpdate(
     }
 
     public override fun skipCurrentLatestVersion(context: Context) {
-        val policy = resolveActivePolicy()
-        val targetVersion = maxOf(
-            policy.latestVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-            policy.minSupportedVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-        )
+        val targetVersion = storeReportedVersionCode
         if (targetVersion > FakeUpdateEvaluator.MIN_VERSION_CODE) {
             statusSnapshot = statusSnapshot.copy(skippedVersionCode = targetVersion)
         }
         trackAnalytics(
             suffix = "version_skipped",
-            params = mapOf("latest_version_code" to policy.latestVersionCode),
+            params = mapOf("latest_version_code" to targetVersion),
         )
     }
 
@@ -331,8 +342,8 @@ public class FakePandaUpdate(
             installedVersionCode = installedVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
             activePolicy = activeDefaultPolicy,
         )
-        lastTrackedTargetVersionCode = activeDefaultPolicy.latestVersionCode
-            .coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE)
+        lastTrackedTargetVersionCode = FakeUpdateEvaluator.MIN_VERSION_CODE
+        storeReportedVersionCode = FakeUpdateEvaluator.MIN_VERSION_CODE
         dialogSessionState = DialogSessionState.Idle
         lastShownContent = null
         lastShownPriorityMode = null
@@ -411,11 +422,7 @@ public class FakePandaUpdate(
                 dismissSource = dismissSource,
             ),
         )
-        val policy = resolveActivePolicy()
-        val targetVersionCode = maxOf(
-            policy.latestVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-            policy.minSupportedVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-        )
+        val targetVersionCode = storeReportedVersionCode
         trackAnalytics(
             suffix = "cancel_click",
             params = mapOf(
@@ -430,11 +437,7 @@ public class FakePandaUpdate(
     public fun simulateFlexibleUpdateDownloaded() {
         statusSnapshot = statusSnapshot.copy(isFlexibleUpdateDownloaded = true)
         FakeUpdateEvaluator.invokeSafely { configuredConfig?.callbacks?.onFlexibleUpdateDownloaded?.invoke() }
-        val policy = resolveActivePolicy()
-        val targetVersionCode = maxOf(
-            policy.latestVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-            policy.minSupportedVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
-        )
+        val targetVersionCode = storeReportedVersionCode
         trackAnalytics(
             suffix = "flexible_downloaded",
             params = mapOf(
@@ -453,11 +456,13 @@ public class FakePandaUpdate(
         activeDialogRenderer = null
         policySource = PolicySource.Default
         lastTrackedTargetVersionCode = FakeUpdateEvaluator.MIN_VERSION_CODE
+        storeReportedVersionCode = FakeUpdateEvaluator.MIN_VERSION_CODE
         statusSnapshot = FakeUpdateEvaluator.createInitialSnapshot(
             installedVersionCode = installedVersionCode.coerceAtLeast(FakeUpdateEvaluator.MIN_VERSION_CODE),
         )
         dialogSessionState = DialogSessionState.Idle
         forcedError = null
+        storeVersionCode = FakeUpdateEvaluator.MIN_VERSION_CODE
         lastShownContent = null
         lastShownPriorityMode = null
         checkAndShowCallCount = 0
@@ -483,13 +488,39 @@ public class FakePandaUpdate(
     }
 
     private fun syncStatusSnapshotPolicy() {
-        val (updatedSnapshot, updatedTrackedVersion) = FakeUpdateEvaluator.applyVersionTrackingToSnapshot(
-            currentSnapshot = statusSnapshot,
-            rawPolicy = resolveActivePolicy(),
-            previousTrackedVersionCode = lastTrackedTargetVersionCode,
+        statusSnapshot = statusSnapshot.copy(activePolicy = resolveActivePolicy())
+    }
+
+    /** Mirrors the real SDK: a custom store destination or disabled verification never asks Play. */
+    private fun canFollowStore(context: Context): Boolean {
+        val config = configuredConfig ?: PandaUpdateConfig()
+        val policy = resolveActivePolicy()
+        val targetPackageName = policy.customPackageName.trim()
+            .ifBlank { config.customPackageNameForStore.trim() }
+        return config.shouldVerifyStoreAvailability &&
+            policy.customStoreUrl.isBlank() &&
+            config.customStoreUrl.isBlank() &&
+            (targetPackageName.isBlank() || targetPackageName == context.packageName.orEmpty())
+    }
+
+    private fun resolveOfferedVersionCode(context: Context): Long =
+        if (canFollowStore(context)) storeVersionCode else FakeUpdateEvaluator.MIN_VERSION_CODE
+
+    private fun trackStoreVersion(
+        offeredVersionCode: Long,
+        canAskStore: Boolean,
+    ) {
+        val isNewer = offeredVersionCode > installedVersionCode
+        if (canAskStore) {
+            storeReportedVersionCode = if (isNewer) offeredVersionCode else FakeUpdateEvaluator.MIN_VERSION_CODE
+        }
+        if (!isNewer || offeredVersionCode == lastTrackedTargetVersionCode) return
+        lastTrackedTargetVersionCode = offeredVersionCode
+        statusSnapshot = statusSnapshot.copy(
+            appLaunchCount = FakeUpdateEvaluator.DEFAULT_APP_LAUNCH_COUNT,
+            dismissCount = FakeUpdateEvaluator.DEFAULT_DISMISS_COUNT,
+            isFlexibleUpdateDownloaded = false,
         )
-        statusSnapshot = updatedSnapshot
-        lastTrackedTargetVersionCode = updatedTrackedVersion
     }
 
     private fun presentSimulatedDialog(

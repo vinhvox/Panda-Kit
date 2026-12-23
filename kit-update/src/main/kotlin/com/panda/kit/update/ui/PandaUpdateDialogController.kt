@@ -55,6 +55,7 @@ internal class PandaUpdateDialogController(
         policy: UpdatePolicy,
         priorityMode: UpdatePriorityMode,
         installedVersionCode: Long,
+        targetVersionCode: Long,
         contentOverride: UpdateDialogContent?,
         onUpdateClicked: ((priorityMode: UpdatePriorityMode) -> Unit)?,
         onCancelled: (() -> Unit)?,
@@ -99,11 +100,6 @@ internal class PandaUpdateDialogController(
                 return PandaKitResult.Success(false)
             }
         }
-
-        val targetVersionCode = maxOf(
-            policy.latestVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
-            policy.minSupportedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
-        )
 
         return try {
             val presented = buildAndPresentDialog(
@@ -385,7 +381,6 @@ internal class PandaUpdateDialogController(
 
     private companion object {
         private const val ACTION_DEBOUNCE_MILLIS: Long = 400L
-        private const val MIN_NON_NEGATIVE_LONG: Long = 0L
         private const val LOG_TAG: String = "PandaUpdateDialog"
     }
 }

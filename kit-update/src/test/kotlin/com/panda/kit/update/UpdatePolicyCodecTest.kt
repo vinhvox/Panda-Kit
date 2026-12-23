@@ -40,8 +40,6 @@ public class UpdatePolicyCodecTest {
         val policy = requireNotNull(result.getOrNull())
 
         assertTrue(policy.isEnabled)
-        assertEquals(120L, policy.minSupportedVersionCode)
-        assertEquals(145L, policy.latestVersionCode)
         assertEquals("2.4.5", policy.latestVersionName)
         assertEquals(UpdatePolicyMode.FLEXIBLE, policy.mode)
         assertEquals(UpdateDeliveryMode.PLAY_IN_APP_THEN_CUSTOM_DIALOG, policy.deliveryMode)
@@ -82,8 +80,6 @@ public class UpdatePolicyCodecTest {
         val policy = requireNotNull(result.getOrNull())
 
         assertFalse(policy.isEnabled)
-        assertEquals(0L, policy.minSupportedVersionCode)
-        assertEquals(200L, policy.latestVersionCode)
         assertEquals("3.0.0", policy.latestVersionName)
         assertEquals(UpdatePolicyMode.FORCE, policy.mode)
         assertEquals(UpdateDeliveryMode.CUSTOM_DIALOG_THEN_STORE, policy.deliveryMode)
@@ -157,11 +153,9 @@ public class UpdatePolicyCodecTest {
 
         val shorthandVersionDecoded = requireNotNull(
             UpdatePolicyCodec.decodePolicy(
-                """{"minVersionCode": 110, "versionCode": 130, "versionName": "1.3.0"}""",
+                """{"versionName": "1.3.0"}""",
             ).getOrNull(),
         )
-        assertEquals(110L, shorthandVersionDecoded.minSupportedVersionCode)
-        assertEquals(130L, shorthandVersionDecoded.latestVersionCode)
         assertEquals("1.3.0", shorthandVersionDecoded.latestVersionName)
     }
 
@@ -169,8 +163,6 @@ public class UpdatePolicyCodecTest {
     public fun `round-trips policy through encodePolicy and decodePolicy`() {
         val originalPolicy = UpdatePolicy(
             isEnabled = true,
-            minSupportedVersionCode = 50L,
-            latestVersionCode = 75L,
             latestVersionName = "1.7.5",
             mode = UpdatePolicyMode.OPTION,
             appLaunchIntervalOverride = 3,

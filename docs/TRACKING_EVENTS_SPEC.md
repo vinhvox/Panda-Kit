@@ -80,11 +80,11 @@ Các sự kiện chuẩn hoá dành cho Host App thông qua `PandaKitAnalytics.t
 
 | Event Name | Độ dài | Điều kiện bắn | Params (`key`: `type` & giá trị) |
 | :--- | :---: | :--- | :--- |
-| `panda_update_remote_config_applied` | 34 | Nạp JSON Remote Config thành công | `is_enabled` (`Boolean`), `min_version_code` (`Long`), `latest_version_code` (`Long`), `mode` (`String`: `"off"` \| `"auto"` \| `"option"` \| `"flexible"` \| `"force"`), `app_launch_interval` (`Int`) |
+| `panda_update_remote_config_applied` | 34 | Nạp JSON Remote Config thành công | `is_enabled` (`Boolean`), `mode` (`String`: `"off"` \| `"auto"` \| `"option"` \| `"flexible"` \| `"force"`), `app_launch_interval` (`Int`) |
 | `panda_update_dialog_shown` | 25 | Hộp thoại Update hiển thị thành công | `priority_mode` (`String`: `"flexible"` \| `"force"`), `latest_version_code` (`Long`), `installed_version_code` (`Long`), `ui_mode` (`String`: `"default_xml"` \| `"custom_xml"` \| `"compose_renderer"`) |
 | `panda_update_cta_click` | 22 | Người dùng bấm nút Cập nhật | `priority_mode` (`String`: `"flexible"` \| `"force"`), `delivery_mode` (`String`), `routed_to_store` (`Boolean`), `ui_mode` (`String`) |
 | `panda_update_cancel_click` | 25 | Người dùng bỏ qua hộp thoại Update | `dismiss_source` (`String`: `"later_button"` \| `"back_press"` \| `"touch_outside"`), `dismiss_count` (`Int`), `latest_version_code` (`Long`), `ui_mode` (`String`) |
-| `panda_update_skipped` | 20 | Bỏ qua khi gọi `checkAndShow(...)` | `reason` (`String`: `"disabled"` \| `"up_to_date"` \| `"version_skipped"` \| `"launch_interval_not_reached"` \| `"max_dismiss_count_reached"` \| `"cooldown_active"` \| `"activity_not_ready"` \| `"dialog_already_showing"`) |
+| `panda_update_skipped` | 20 | Bỏ qua khi gọi `checkAndShow(...)` | `reason` (`String`: `"disabled"` \| `"up_to_date"` \| `"version_skipped"` \| `"launch_interval_not_reached"` \| `"max_dismiss_count_reached"` \| `"cooldown_active"` \| `"activity_not_ready"` \| `"dialog_already_showing"` \| `"store_update_unavailable"`) |
 | `panda_update_flexible_downloaded` | 32 | Gói cập nhật nền Flexible tải hoàn tất | `latest_version_code` (`Long`) |
 | `panda_update_store_result` | 25 | Luồng Play In-App Update / mở Store hoàn tất | `flow_type` (`String`: `"play_in_app_immediate"` \| `"play_in_app_flexible"` \| `"play_store_listing"`), `is_success` (`Boolean`) |
 

@@ -78,6 +78,7 @@ internal object SamplePlaygroundStore {
     private const val DEMO_RATE_MIN_STARS_FOR_STORE: Int = PandaRateConfig.DEFAULT_MIN_STARS_FOR_STORE
     private const val DEMO_RATE_MAX_DISMISS_COUNT: Int = PandaRateConfig.DEFAULT_MAX_DISMISS_COUNT
     private const val DEMO_UPDATE_APP_LAUNCH_INTERVAL: Int = PandaUpdateConfig.DEFAULT_APP_LAUNCH_INTERVAL
+    private const val DEMO_UPDATE_STORE_VERSION_CODE: Long = 999L
     private const val DEMO_UPDATE_MAX_DISMISS_COUNT: Int = PandaUpdateConfig.DEFAULT_MAX_DISMISS_COUNT
 
     private val entrySequence: AtomicLong = AtomicLong(1L)
@@ -279,6 +280,8 @@ internal object SamplePlaygroundStore {
             themeMode = UpdateThemeMode.SYSTEM
             appLaunchInterval = DEMO_UPDATE_APP_LAUNCH_INTERVAL
             maxDismissCount = DEMO_UPDATE_MAX_DISMISS_COUNT
+            // The sample is never installed from Google Play; this only works in the debug build.
+            debugStoreVersionCode = DEMO_UPDATE_STORE_VERSION_CODE
             defaultContent = UpdateDialogContent(
                 logoResId = R.drawable.ic_sample_launcher,
             )

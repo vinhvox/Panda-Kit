@@ -32,12 +32,6 @@ internal object UpdatePolicyJsonParser {
             keys = KEYS_IS_ENABLED,
             fallback = defaultPolicy.isEnabled,
         )
-        val resolvedMinSupportedVersion = parsedEntries.readNullableLong(KEYS_MIN_SUPPORTED_VERSION_CODE)
-            ?.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
-            ?: MIN_NON_NEGATIVE_LONG
-        val resolvedLatestVersionCode = parsedEntries.readNullableLong(KEYS_LATEST_VERSION_CODE)
-            ?.coerceAtLeast(MIN_NON_NEGATIVE_LONG)
-            ?: MIN_NON_NEGATIVE_LONG
         val resolvedLatestVersionName = parsedEntries.readTrimmedString(KEYS_LATEST_VERSION_NAME)
         val resolvedMode = parsePolicyMode(parsedEntries.readTrimmedString(KEYS_MODE))
         val resolvedAppLaunchIntervalOverride = parsedEntries
@@ -61,8 +55,6 @@ internal object UpdatePolicyJsonParser {
         return PandaKitResult.Success(
             UpdatePolicy(
                 isEnabled = resolvedIsEnabled,
-                minSupportedVersionCode = resolvedMinSupportedVersion,
-                latestVersionCode = resolvedLatestVersionCode,
                 latestVersionName = resolvedLatestVersionName,
                 mode = resolvedMode,
                 appLaunchIntervalOverride = resolvedAppLaunchIntervalOverride,
@@ -82,8 +74,6 @@ internal object UpdatePolicyJsonParser {
     }
 
     internal fun sanitizePolicy(policy: UpdatePolicy): UpdatePolicy = policy.copy(
-        minSupportedVersionCode = policy.minSupportedVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
-        latestVersionCode = policy.latestVersionCode.coerceAtLeast(MIN_NON_NEGATIVE_LONG),
         latestVersionName = policy.latestVersionName.trim(),
         appLaunchIntervalOverride = policy.appLaunchIntervalOverride
             ?.coerceAtLeast(UpdatePolicy.DEFAULT_APP_LAUNCH_INTERVAL),
@@ -271,18 +261,6 @@ internal object UpdatePolicyJsonParser {
     private const val MIN_NON_NEGATIVE_INT: Int = 0
 
     private val KEYS_IS_ENABLED: List<String> = listOf("enabled", "isEnabled", "is_enabled")
-    private val KEYS_MIN_SUPPORTED_VERSION_CODE: List<String> = listOf(
-        "min_supported_version_code",
-        "minSupportedVersionCode",
-        "min_version_code",
-        "minVersionCode",
-    )
-    private val KEYS_LATEST_VERSION_CODE: List<String> = listOf(
-        "latest_version_code",
-        "latestVersionCode",
-        "version_code",
-        "versionCode",
-    )
     private val KEYS_LATEST_VERSION_NAME: List<String> = listOf(
         "latest_version_name",
         "latestVersionName",

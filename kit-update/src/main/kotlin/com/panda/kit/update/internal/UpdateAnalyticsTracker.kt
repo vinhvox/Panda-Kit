@@ -32,7 +32,6 @@ internal object UpdateAnalyticsTracker {
     private const val SUFFIX_ERROR: String = "error"
 
     private const val PARAM_IS_ENABLED: String = "is_enabled"
-    private const val PARAM_MIN_VERSION_CODE: String = "min_version_code"
     private const val PARAM_LATEST_VERSION_CODE: String = "latest_version_code"
     private const val PARAM_INSTALLED_VERSION_CODE: String = "installed_version_code"
     private const val PARAM_MODE: String = "mode"
@@ -62,8 +61,6 @@ internal object UpdateAnalyticsTracker {
             eventName = resolveEventName(config, SUFFIX_REMOTE_CONFIG_APPLIED),
             params = mapOf(
                 PARAM_IS_ENABLED to policy.isEnabled,
-                PARAM_MIN_VERSION_CODE to policy.minSupportedVersionCode,
-                PARAM_LATEST_VERSION_CODE to policy.latestVersionCode,
                 PARAM_MODE to policy.mode.name.lowercase(Locale.ROOT),
                 PARAM_APP_LAUNCH_INTERVAL to effectiveLaunchInterval,
             ),

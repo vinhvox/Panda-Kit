@@ -32,32 +32,8 @@ internal class UpdateStore(
     ) {
         synchronized(updateLock) {
             configRef.set(config)
-            val preferences = resolvePreferencesLocked(context) ?: return
-            try {
-                val persistedPolicyJson = preferences.getString(KEY_PERSISTED_POLICY_JSON, null)
-                if (persistedPolicyJson.isNullOrBlank()) {
-                    val defaultLatestVersionCode = config.defaultPolicy.latestVersionCode
-                        .coerceAtLeast(DEFAULT_VERSION_CODE)
-                    val previousTrackedVersionCode = preferences
-                        .getLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, DEFAULT_VERSION_CODE)
-                        .coerceAtLeast(DEFAULT_VERSION_CODE)
-                    if (defaultLatestVersionCode > previousTrackedVersionCode) {
-                        preferences.edit()
-                            .putLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, defaultLatestVersionCode)
-                            .putInt(KEY_APP_LAUNCH_COUNT, DEFAULT_APP_LAUNCH_COUNT)
-                            .putInt(KEY_DISMISS_COUNT, DEFAULT_DISMISS_COUNT)
-                            .putBoolean(KEY_IS_FLEXIBLE_UPDATE_DOWNLOADED, DEFAULT_IS_FLEXIBLE_DOWNLOADED)
-                            .apply()
-                    }
-                }
-            } catch (throwable: Throwable) {
-                if (throwable is CancellationException) throw throwable
-                PandaKitLog.warn(
-                    tag = LOG_TAG,
-                    message = "Failed to sync defaultPolicy version tracking in UpdateStore.",
-                    throwable = throwable,
-                )
-            }
+            // Caches the preferences for later calls that have no Context.
+            resolvePreferencesLocked(context)
         }
     }
 
@@ -72,22 +48,9 @@ internal class UpdateStore(
             val preferences = resolvePreferencesLocked(context) ?: return
             try {
                 val encodedPolicyJson = UpdatePolicyCodec.encodePolicy(sanitizedPolicy)
-                val previousTrackedVersionCode = preferences
-                    .getLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, DEFAULT_VERSION_CODE)
-                    .coerceAtLeast(DEFAULT_VERSION_CODE)
-                val incomingLatestVersionCode = sanitizedPolicy.latestVersionCode
-                    .coerceAtLeast(DEFAULT_VERSION_CODE)
-
-                val editor = preferences.edit()
+                preferences.edit()
                     .putString(KEY_PERSISTED_POLICY_JSON, encodedPolicyJson)
-
-                if (incomingLatestVersionCode > previousTrackedVersionCode) {
-                    editor.putLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, incomingLatestVersionCode)
-                    editor.putInt(KEY_APP_LAUNCH_COUNT, DEFAULT_APP_LAUNCH_COUNT)
-                    editor.putInt(KEY_DISMISS_COUNT, DEFAULT_DISMISS_COUNT)
-                    editor.putBoolean(KEY_IS_FLEXIBLE_UPDATE_DOWNLOADED, DEFAULT_IS_FLEXIBLE_DOWNLOADED)
-                }
-                editor.apply()
+                    .apply()
             } catch (throwable: Throwable) {
                 if (throwable is CancellationException) throw throwable
                 PandaKitLog.warn(
@@ -97,6 +60,54 @@ internal class UpdateStore(
                 )
             }
         }
+    }
+
+    /**
+     * [versionCode] is what Play offers this device. A different release resets the counters so it is
+     * not muted by dismissals of the previous one.
+     */
+    internal fun trackTargetVersion(
+        versionCode: Long,
+        context: Context? = null,
+        isSimulated: Boolean = false,
+    ) {
+        synchronized(updateLock) {
+            val preferences = resolvePreferencesLocked(context) ?: return
+            try {
+                val previousTrackedVersionCode = preferences
+                    .getLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, DEFAULT_VERSION_CODE)
+                // A simulated version must not outlive the debuggable build that made it up.
+                if (!isSimulated) preferences.edit().putLong(KEY_STORE_REPORTED_VERSION_CODE, versionCode).apply()
+                if (versionCode == previousTrackedVersionCode) return
+                preferences.edit()
+                    .putLong(KEY_LAST_TRACKED_TARGET_VERSION_CODE, versionCode)
+                    .putInt(KEY_APP_LAUNCH_COUNT, DEFAULT_APP_LAUNCH_COUNT)
+                    .putInt(KEY_DISMISS_COUNT, DEFAULT_DISMISS_COUNT)
+                    .putBoolean(KEY_IS_FLEXIBLE_UPDATE_DOWNLOADED, DEFAULT_IS_FLEXIBLE_DOWNLOADED)
+                    .apply()
+            } catch (throwable: Throwable) {
+                if (throwable is CancellationException) throw throwable
+                PandaKitLog.warn(tag = LOG_TAG, message = "Failed to track update target version.", throwable = throwable)
+            }
+        }
+    }
+
+    /** Play answered that it has nothing newer, for example because the rollout was halted. */
+    internal fun clearStoreReportedVersion(
+        context: Context? = null,
+    ) {
+        synchronized(updateLock) {
+            resolvePreferencesLocked(context)?.edit()?.remove(KEY_STORE_REPORTED_VERSION_CODE)?.apply()
+        }
+    }
+
+    internal fun readStoreReportedVersionCode(
+        context: Context? = null,
+    ): Long = synchronized(updateLock) {
+        resolvePreferencesLocked(context)
+            ?.getLong(KEY_STORE_REPORTED_VERSION_CODE, DEFAULT_VERSION_CODE)
+            ?.coerceAtLeast(DEFAULT_VERSION_CODE)
+            ?: DEFAULT_VERSION_CODE
     }
 
     internal fun recordAppLaunch(
@@ -320,6 +331,7 @@ internal class UpdateStore(
                     .putBoolean(KEY_IS_FLEXIBLE_UPDATE_DOWNLOADED, DEFAULT_IS_FLEXIBLE_DOWNLOADED)
                     .remove(KEY_PERSISTED_POLICY_JSON)
                     .remove(KEY_LAST_TRACKED_TARGET_VERSION_CODE)
+                    .remove(KEY_STORE_REPORTED_VERSION_CODE)
                     .apply()
             } catch (throwable: Throwable) {
                 if (throwable is CancellationException) throw throwable
@@ -392,6 +404,9 @@ internal class UpdateStore(
         internal const val KEY_IS_FLEXIBLE_UPDATE_DOWNLOADED: String = "is_flexible_update_downloaded"
         internal const val KEY_PERSISTED_POLICY_JSON: String = "persisted_policy_json"
         internal const val KEY_LAST_TRACKED_TARGET_VERSION_CODE: String = "last_tracked_target_version_code"
+
+        // Separate from the reset marker above: 0.1.0 also wrote remote-config versions into that one.
+        internal const val KEY_STORE_REPORTED_VERSION_CODE: String = "store_reported_version_code"
 
         private const val DEFAULT_IS_ENABLED: Boolean = true
         private const val DEFAULT_APP_LAUNCH_COUNT: Int = 0

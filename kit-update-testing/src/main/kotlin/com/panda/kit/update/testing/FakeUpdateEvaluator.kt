@@ -36,6 +36,7 @@ internal object FakeUpdateEvaluator {
         configuredConfig: PandaUpdateConfig?,
         nowMillis: Long,
         isDialogShowing: Boolean,
+        storeVersionCode: Long = MIN_VERSION_CODE,
     ): UpdateEvaluation {
         if (!statusSnapshot.isEnabled || !policy.isEnabled || policy.mode == UpdatePolicyMode.OFF) {
             return UpdateEvaluation(
@@ -48,6 +49,7 @@ internal object FakeUpdateEvaluator {
         val requirement = resolveRequirement(
             policy = policy,
             effectiveInstalledVersion = effectiveInstalledVersion,
+            storeVersionCode = storeVersionCode,
         )
 
         val requiredUpdate = requirement as? UpdateRequirement.Required
@@ -92,37 +94,24 @@ internal object FakeUpdateEvaluator {
     internal fun resolveRequirement(
         policy: UpdatePolicy,
         effectiveInstalledVersion: Long,
+        storeVersionCode: Long,
     ): UpdateRequirement {
         if (!policy.isEnabled || policy.mode == UpdatePolicyMode.OFF) {
             return UpdateRequirement.None
         }
-        val minSupportedVersion = policy.minSupportedVersionCode.coerceAtLeast(MIN_VERSION_CODE)
-        val latestVersion = policy.latestVersionCode.coerceAtLeast(MIN_VERSION_CODE)
-        val highestTargetVersion = maxOf(latestVersion, minSupportedVersion)
-        if (highestTargetVersion <= MIN_VERSION_CODE) {
+        val offeredVersion = storeVersionCode.coerceAtLeast(MIN_VERSION_CODE)
+        if (effectiveInstalledVersion >= offeredVersion) {
             return UpdateRequirement.None
         }
-
-        return when {
-            effectiveInstalledVersion < minSupportedVersion -> UpdateRequirement.Required(
-                priorityMode = UpdatePriorityMode.FORCE,
-                targetVersionCode = highestTargetVersion,
-                targetVersionName = policy.latestVersionName,
-            )
-            effectiveInstalledVersion < latestVersion -> {
-                val priorityMode = if (policy.mode == UpdatePolicyMode.FORCE) {
-                    UpdatePriorityMode.FORCE
-                } else {
-                    UpdatePriorityMode.FLEXIBLE
-                }
-                UpdateRequirement.Required(
-                    priorityMode = priorityMode,
-                    targetVersionCode = highestTargetVersion,
-                    targetVersionName = policy.latestVersionName,
-                )
-            }
-            else -> UpdateRequirement.None
-        }
+        return UpdateRequirement.Required(
+            priorityMode = if (policy.mode == UpdatePolicyMode.FORCE) {
+                UpdatePriorityMode.FORCE
+            } else {
+                UpdatePriorityMode.FLEXIBLE
+            },
+            targetVersionCode = offeredVersion,
+            targetVersionName = policy.latestVersionName,
+        )
     }
 
     internal fun resolveEffectiveContent(
@@ -306,26 +295,6 @@ internal object FakeUpdateEvaluator {
         lastShownAtMillis = UNSET_TIMESTAMP_MILLIS,
         isFlexibleUpdateDownloaded = false,
     )
-
-    internal fun applyVersionTrackingToSnapshot(
-        currentSnapshot: UpdateStatusSnapshot,
-        rawPolicy: UpdatePolicy,
-        previousTrackedVersionCode: Long,
-    ): Pair<UpdateStatusSnapshot, Long> {
-        val sanitizedPolicy = UpdatePolicyJsonParser.sanitizePolicy(rawPolicy)
-        val incomingLatestVersionCode = sanitizedPolicy.latestVersionCode
-            .coerceAtLeast(MIN_VERSION_CODE)
-        return if (incomingLatestVersionCode > previousTrackedVersionCode) {
-            currentSnapshot.copy(
-                activePolicy = sanitizedPolicy,
-                appLaunchCount = DEFAULT_APP_LAUNCH_COUNT,
-                dismissCount = DEFAULT_DISMISS_COUNT,
-                isFlexibleUpdateDownloaded = false,
-            ) to incomingLatestVersionCode
-        } else {
-            currentSnapshot.copy(activePolicy = sanitizedPolicy) to previousTrackedVersionCode
-        }
-    }
 
     internal fun notifyStoreDestinationOpened(
         effectiveConfig: PandaUpdateConfig,
